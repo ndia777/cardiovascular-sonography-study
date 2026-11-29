@@ -577,8 +577,15 @@
   .srcline .srccourse{font-weight:600;
     font-family:"Red Hat Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  /* A <button> centres its content vertically, and no value of display on the
+     button itself changes that — it takes an explicit flex column. This went
+     unnoticed while every card in a row was the same height. A card carrying
+     a saved round is taller, and the plain cards beside it then floated their
+     text against its middle. Reading starts at the title, so they all start
+     at the top. */
   .mode{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:16px;text-align:left;transition:.13s}
+    padding:16px;text-align:left;transition:.13s;
+    display:flex;flex-direction:column;justify-content:flex-start}
   @media (hover: hover){ .mode:hover{border-color:var(--accent);background:var(--card2)} }
   /* The diagram mode carries the accent border so it reads as the priority
      one before anything is clicked. */
@@ -725,6 +732,22 @@
   @media (hover: hover){ .mode.hot:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)} }
   .mode strong{display:block;font-size:15px;margin-bottom:4px}
   .mode span{font-size:12.5px;color:var(--dim);line-height:1.45}
+  /* A mode with a round waiting in it. The padding moves off the card and
+     onto the two controls inside, so the card measures the same as every
+     other one in the grid and Start over can take the full width of its own
+     strip rather than floating in the corner. */
+  .mode.resumable{padding:0;display:flex;flex-direction:column}
+  .modego{flex:1;background:none;border:0;padding:16px;text-align:left;
+    color:inherit;font:inherit;border-radius:var(--radius) var(--radius) 0 0}
+  /* Accent, because this is the same kind of small standing label as the one
+     over a deck name. Not the teal, which means the current chapter and
+     nothing else. */
+  .resumetag{display:block;margin-top:10px;font-size:12px;font-weight:600;
+    color:var(--accent);letter-spacing:.01em}
+  .modereset{background:none;border:0;border-top:1px solid var(--line);
+    padding:9px 16px;text-align:left;font-size:12px;color:var(--dim);
+    border-radius:0 0 var(--radius) var(--radius);transition:.13s}
+  @media (hover: hover){ .modereset:hover{color:var(--text);background:var(--card2)} }
 
   /* ---- shared session chrome ---- */
   /* The progress bar takes the slack, so the row fits any label — until a
@@ -1455,6 +1478,29 @@ function resumeLearn(d){
   if (!total) return null;
   return { queue, total, done: count(p.done, total), flipped: !!p.flipped,
            mastered: new Set(got), seenAgain: new Set(again), resumed: true };
+}
+
+/* What the deck menu says about a saved round, and it asks by BUILDING the
+   session it would resume rather than reading the stored numbers. The two
+   could otherwise disagree: a place whose positions no longer fit the deck is
+   refused on the way into the mode, and a menu that had read the numbers
+   straight out of the store would still be promising a resume that then does
+   not happen. Going through the same door guarantees the menu and the mode
+   agree about what is there. */
+const RESUMERS = { recall: resumeRecall, learn: resumeLearn };
+function placeProgress(d, mode){
+  const build = RESUMERS[mode];
+  if (!build) return null;
+  const s = build(d);
+  if (!s || !s.queue.length) return null;
+  return { done: Math.max(0, s.total - s.queue.length), total: s.total };
+}
+/* Throwing a saved round away from the deck menu, without entering it first.
+   The same thing Start over does inside the round, reachable before you have
+   committed to picking it back up. */
+function forgetPlace(id, mode){
+  clearPlace(id, mode);
+  render();
 }
 
 /* Shown only on a round that was picked up rather than started, so a reader
@@ -2429,8 +2475,23 @@ function screenDeck(){
     <div class="srcline"><span class="srccourse">${esc(d.course)}</span> · ${deckSize(d)}</div>
     ${d.note ? `<div class="decknote">${esc(d.note)}</div>` : ''}
     <div class="modes">
-      ${offered.map(([m,t,s,cls]) => `<button class="mode ${cls || ''}" onclick="go('run','${d.id}','${m}')">
-        <strong>${t}</strong><span>${s}</span></button>`).join('')}
+      ${offered.map(([m,t,s,cls]) => {
+        /* A mode holding a half-finished round says so here, where the reader
+           is choosing what to do, rather than only once they are back inside
+           it. The card stops being one button and becomes a container, since
+           a button cannot be nested in a button and Start over has to be its
+           own control. Every other mode renders exactly as it always has. */
+        const p = placeProgress(d, m);
+        if (!p) return `<button class="mode ${cls || ''}" onclick="go('run','${d.id}','${m}')">
+          <strong>${t}</strong><span>${s}</span></button>`;
+        return `<div class="mode ${cls || ''} resumable">
+          <button class="modego" onclick="go('run','${d.id}','${m}')">
+            <strong>${t}</strong><span>${s}</span>
+            <span class="resumetag">Resume · ${p.done} of ${p.total}</span>
+          </button>
+          <button class="modereset" onclick="forgetPlace('${d.id}','${m}')">Start over</button>
+        </div>`;
+      }).join('')}
     </div>`;
 }
 

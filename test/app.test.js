@@ -3901,6 +3901,96 @@ function suite(s, label, srcCss) {
         }
       }
 
+
+      /* ---- the deck menu says a round is waiting ----
+         The saving was invisible before this: you left a round, came back to
+         a page of identical mode cards, and had to enter one on faith. The
+         menu now marks the mode and offers the way out of it without going
+         in first.
+
+         Two things to hold. The menu must not advertise a resume the mode
+         would then refuse, which is why it asks by building the session
+         rather than reading the stored count. And the mode card stops being
+         one button and becomes a container, because Start over cannot be a
+         button nested inside a button, so the list of ways into a mode must
+         still be exactly one per mode. */
+      {
+        const runs = () => [...s.__app.innerHTML
+          .matchAll(/onclick="go\('run','[^']*','([^']*)'\)"/g)].map(m => m[1]);
+        const tags = () => (s.__app.innerHTML.match(/class="resumetag"/g) || []).length;
+
+        wipe();
+        go('deck', d.id);
+        const clean = runs();
+        check(`[${label}] a deck with nothing saved marks no mode`,
+              tags() === 0 && !/class="modereset"/.test(s.__app.innerHTML),
+              'the menu marked a round that does not exist');
+
+        go('run', d.id, 'recall');
+        answer(true); answer(true); answer(true); answer(true);
+        const stoppedAt = `${$('session.total') - $('session.queue.length')} of ${$('session.total')}`;
+        go('deck', d.id);
+
+        const tag = (/class="resumetag">([^<]*)</.exec(s.__app.innerHTML) || [, ''])[1];
+        check(`[${label}] the menu marks the mode holding a round`, tags() === 1,
+              `${tags()} modes marked`);
+        check(`[${label}] the mark says Resume and where the round stopped`,
+              /Resume/.test(tag) && tag.includes(stoppedAt),
+              `reads "${tag}", round stopped at ${stoppedAt}`);
+        check(`[${label}] the marked mode offers Start over on the menu`,
+              /class="modereset"/.test(s.__app.innerHTML), 'no way to discard it');
+        check(`[${label}] marking a mode does not change which modes are offered`,
+              JSON.stringify(runs()) === JSON.stringify(clean),
+              `${runs().join(', ')}  !=  ${clean.join(', ')}`);
+        check(`[${label}] a marked mode still has exactly one way into it`,
+              runs().filter(m => m === 'recall').length === 1,
+              'the card offers the mode more than once');
+        check(`[${label}] no button is nested inside a button`,
+              !/<button[^>]*>(?:(?!<\/button>)[\s\S])*<button/.test(s.__app.innerHTML),
+              'a nested button would swallow one of the two controls');
+
+        /* the menu must never promise what the mode will refuse */
+        check(`[${label}] the menu's claim and the mode agree`,
+              (() => {
+                go('run', d.id, 'recall');
+                const real = `${$('session.total') - $('session.queue.length')} of ${$('session.total')}`;
+                return tag.includes(real);
+              })(), `menu said "${tag}"`);
+
+        /* discarding from the menu */
+        go('deck', d.id);
+        $(`forgetPlace(${JSON.stringify(d.id)}, 'recall')`);
+        check(`[${label}] discarding from the menu unmarks the mode`, tags() === 0,
+              'the mark survived');
+        check(`[${label}] discarding from the menu stays on the deck page`,
+              $('view.screen') === 'deck', `landed on ${$('view.screen')}`);
+        go('run', d.id, 'recall');
+        check(`[${label}] and the mode then deals a clean round`,
+              $('session.right') === 0 && !$('session.resumed'),
+              'the discarded round came back anyway');
+
+        /* both modes can be marked at once, and a finished one is not */
+        wipe();
+        go('run', d.id, 'recall'); answer(true);
+        go('run', d.id, 'learn'); s.flip(); s.grade(true);
+        go('deck', d.id);
+        check(`[${label}] two saved rounds mark two modes`, tags() === 2,
+              `${tags()} marked`);
+        go('run', d.id, 'learn');
+        let g = 0;
+        while ($('session && session.queue.length') && g++ < 3000){ s.flip(); s.grade(true); }
+        go('deck', d.id);
+        check(`[${label}] a round played to the end is no longer marked`, tags() === 1,
+              `${tags()} still marked after finishing one`);
+
+        /* every mode card reads from the top, whether or not it carries a
+           round. A button centres its content, so a taller neighbour used to
+           float the short cards' text against its middle. */
+        check(`[${label}] mode cards align their text to the top`,
+              /\.mode\{[^}]*flex-direction:column[^}]*justify-content:flex-start/.test(srcCss),
+              'a mode card still centres its content vertically');
+      }
+
       wipe();
     }
   }
