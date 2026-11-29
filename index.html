@@ -727,9 +727,22 @@
   .mode span{font-size:12.5px;color:var(--dim);line-height:1.45}
 
   /* ---- shared session chrome ---- */
-  .bar{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:13px;color:var(--dim)}
-  .prog{flex:1;height:5px;background:var(--card2);border-radius:3px;overflow:hidden}
+  /* The progress bar takes the slack, so the row fits any label — until a
+     fourth item joins it. At phone width "Recall · 9 correct · 2 missed",
+     the count and a "Start over" leave the progress bar about ten pixels,
+     which is a bar in name only. A floor on its width means the row runs out
+     of room honestly and the last item wraps to its own line instead. */
+  .bar{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+  .prog{flex:1;min-width:64px;height:5px;background:var(--card2);border-radius:3px;overflow:hidden}
   .prog i{display:block;height:100%;background:var(--now);transition:width .3s}
+  /* "Start over" at the end of the session bar, after the count, because the
+     count is the thing it resets. Dim like the rest of the bar's chrome, since
+     it is an escape hatch and not something to invite. Underlined where .back
+     is not: at the page edge a line of dim text reads as a control, but in the
+     middle of a bar of dim text it needs the hint. */
+  .redo{border:0;background:none;padding:0;color:var(--dim);font-size:13px;
+    text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+  @media (hover: hover){ .redo:hover{color:var(--text);text-decoration-color:var(--dim)} }
 
   /* ---- flashcards ---- */
   .fc{background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -1315,6 +1328,146 @@ function record(deckId, patch){
   save(s);
 }
 
+/* ---------- where you left off ----------
+
+   Recall and Flashcards save their position. Both are long and strictly
+   sequential, so being eleven cards into a deck of thirty-four is real work,
+   and until now walking away lost all of it: the round lived in `session`,
+   which is memory and nothing else, so the next load started again from the
+   top. That happened to people who never closed anything deliberately, because
+   Chrome discards a backgrounded tab on its own and reloads it from scratch.
+
+   The other modes deliberately do not. A quiz is twenty questions and runs to
+   the end in one sitting. Match is raced against a stopwatch, so pausing it
+   would be cheating the clock it scores you on. Beat is a player, with nothing
+   to be partway through.
+
+   WHAT IS STORED IS POSITIONS, never cards. The queue holds references to the
+   card objects in DECKS, and the tally of first attempts is a Set of those same
+   objects. Writing those out as JSON would turn one card into two unrelated
+   copies, and the Set would stop recognising the card in front of you, quietly
+   letting a second attempt score as a first. An index into d.cards survives the
+   round trip; object identity does not.
+
+   A DECK THAT HAS CHANGED SINCE throws its place away, which is what the
+   signature is for. An index only means anything against the list it was taken
+   from, and these decks get edited between sittings. The signature covers every
+   term and which cards are facts, so adding, removing, renaming or re-flagging
+   one drops the place and starts a clean round rather than resuming into a list
+   that has shifted underneath it. */
+const PLACE = 'cvs-place-v1';
+const PLACE_MAX = 20;      /* places kept at once, oldest dropped first */
+
+/* Order-sensitive, so two cards swapping position counts as a change. Cheap
+   because it runs on every render of a saving mode. */
+function deckSig(d){
+  let h = 0;
+  for (const c of d.cards){
+    const t = c.term + (c.fact ? '!' : '');
+    for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+  }
+  return h + ':' + d.cards.length;
+}
+const places = () => { try { return JSON.parse(localStorage.getItem(PLACE)) || {}; } catch { return {}; } };
+const putPlaces = o => { try { localStorage.setItem(PLACE, JSON.stringify(o)); } catch {} };
+const placeKey = (id, mode) => id + ':' + mode;
+
+function savePlace(d, mode, packed){
+  const all = places();
+  all[placeKey(d.id, mode)] = { sig: deckSig(d), at: Date.now(), s: packed };
+  const keys = Object.keys(all);
+  if (keys.length > PLACE_MAX)
+    keys.sort((a, b) => (all[a].at || 0) - (all[b].at || 0))
+        .slice(0, keys.length - PLACE_MAX).forEach(k => { delete all[k]; });
+  putPlaces(all);
+}
+function clearPlace(id, mode){
+  const all = places();
+  if (!(placeKey(id, mode) in all)) return;
+  delete all[placeKey(id, mode)];
+  putPlaces(all);
+}
+/* Every saved place for these decks. The chapter reset uses it: erasing a
+   chapter's scores and leaving a half-finished round standing would resume
+   into progress toward a score that is no longer there. */
+function dropPlaces(ids){
+  const all = places(), want = new Set(ids);
+  let hit = false;
+  for (const k of Object.keys(all))
+    if (want.has(k.slice(0, k.lastIndexOf(':')))) { delete all[k]; hit = true; }
+  if (hit) putPlaces(all);
+}
+function readPlace(d, mode){
+  const p = places()[placeKey(d.id, mode)];
+  if (!p || p.sig !== deckSig(d) || !p.s) return null;
+  return p.s;
+}
+
+/* Cards to positions and back. The map is built per call rather than kept,
+   since it is used once per save or restore and the deck can be edited. */
+const cardIx = d => { const m = new Map(); d.cards.forEach((c, i) => m.set(c, i)); return m; };
+const ixList = (cards, m) => cards.map(c => m.get(c)).filter(i => i != null);
+/* Null rather than a partial list, so one bad index discards the whole place.
+   Guarded even though the signature should already have caught it, because an
+   index past the end would render `undefined.term` rather than fail cleanly. */
+const cardList = (ix, d) => Array.isArray(ix)
+  && ix.every(i => Number.isInteger(i) && i >= 0 && i < d.cards.length)
+  ? ix.map(i => d.cards[i]) : null;
+const count = (v, max) => Number.isInteger(v) && v >= 0 && v <= max ? v : 0;
+const VERDICTS = ['exact', 'twin', 'wrong'];
+
+function packRecall(d, s){
+  const m = cardIx(d);
+  return { q: ixList(s.queue, m), seen: ixList([...s.attempted], m),
+           miss: ixList(s.missed.map(x => x.c), m),
+           total: s.total, right: s.right, wrong: s.wrong,
+           typed: s.typed, verdict: s.verdict };
+}
+/* Returns a session or null, and null simply means a fresh round. Everything
+   read back is re-checked, because localStorage is editable by hand and a
+   round rebuilt from nonsense would throw mid-render. */
+function resumeRecall(d){
+  const p = readPlace(d, 'recall');
+  if (!p) return null;
+  const queue = cardList(p.q, d), seen = cardList(p.seen, d), miss = cardList(p.miss, d);
+  if (!queue || !seen || !miss || !queue.length) return null;
+  const total = count(p.total, d.cards.length);
+  if (!total) return null;
+  return { queue, total, right: count(p.right, total), wrong: count(p.wrong, total),
+           typed: typeof p.typed === 'string' ? p.typed : '',
+           verdict: VERDICTS.includes(p.verdict) ? p.verdict : null,
+           missed: miss.map(c => ({ c, q: defHtml(c.def), a: c.term })),
+           attempted: new Set(seen), resumed: true };
+}
+
+function packLearn(d, s){
+  const m = cardIx(d);
+  return { q: ixList(s.queue, m), got: ixList([...s.mastered], m),
+           again: ixList([...(s.seenAgain || [])], m),
+           total: s.total, done: s.done, flipped: !!s.flipped };
+}
+function resumeLearn(d){
+  const p = readPlace(d, 'learn');
+  if (!p) return null;
+  const queue = cardList(p.q, d), got = cardList(p.got, d), again = cardList(p.again, d);
+  if (!queue || !got || !again || !queue.length) return null;
+  const total = count(p.total, d.cards.length);
+  if (!total) return null;
+  return { queue, total, done: count(p.done, total), flipped: !!p.flipped,
+           mastered: new Set(got), seenAgain: new Set(again), resumed: true };
+}
+
+/* Shown only on a round that was picked up rather than started, so a reader
+   who never left one half-finished sees the bar exactly as it was. Its being
+   there at all is the signal that the count beside it was not just earned. */
+const redoBtn = s => s.resumed
+  ? '<button class="redo" onclick="startOver()">Start over</button>' : '';
+function startOver(){
+  clearPlace(view.deck, view.mode);
+  session = null;
+  render();
+}
+
 /* ---------- theme ---------- */
 /* Dark by default — these get used at night. The toggle sticks once it's set. */
 /* Two choices that do not interfere: which palette, and day or night. Picking
@@ -1684,9 +1837,11 @@ function resetScores(btn){
     return;
   }
   disarmReset();
+  const ids = (btn.dataset.ids || '').split(' ').filter(Boolean);
   const s = load();
-  (btn.dataset.ids || '').split(' ').filter(Boolean).forEach(id => { delete s[id]; });
+  ids.forEach(id => { delete s[id]; });
   save(s);
+  dropPlaces(ids);
   render();
 }
 
@@ -2281,10 +2436,12 @@ function screenDeck(){
 
 /* ═══════════════ FLASHCARDS ═══════════════ */
 function runLearn(d){
-  if (!session) session = { queue: shuffle(d.cards), done: 0, total: d.cards.length, flipped: false, mastered: new Set() };
+  if (!session) session = resumeLearn(d)
+    || { queue: shuffle(d.cards), done: 0, total: d.cards.length, flipped: false, mastered: new Set() };
   const s = session;
 
   if (!s.queue.length){
+    clearPlace(d.id, 'learn');
     record(d.id, { learned: s.mastered.size });
     return results(d, `${s.mastered.size}/${s.total}`, 'cards you got on the first try', [], 'learn');
   }
@@ -2293,7 +2450,8 @@ function runLearn(d){
   const missed = s.seenAgain ? s.seenAgain.size : 0;
   app.innerHTML = `
     ${sessionBar(d, s.total - s.queue.length, s.total,
-       `Flashcards · <span style="color:var(--good)">${s.mastered.size} got</span> · <span style="color:var(--bad)">${missed} to redo</span>`)}
+       `Flashcards · <span style="color:var(--good)">${s.mastered.size} got</span> · <span style="color:var(--bad)">${missed} to redo</span>`,
+       redoBtn(s))}
     <div class="fc" onclick="flip()">
       <div class="side">${s.flipped ? 'Definition' : 'Term'}</div>
       ${s.flipped
@@ -2311,6 +2469,10 @@ function runLearn(d){
     else if (s.flipped && (e.key === '1')) grade(false);
     else if (s.flipped && (e.key === '2' || e.key === ' ' || e.key === 'Enter')){ e.preventDefault(); grade(true); }
   };
+  /* Nothing is saved until a card has actually been graded. Opening the mode,
+     looking at the first term and leaving is not a place worth keeping, and
+     storing it would put a "Start over" on a round where nothing was done. */
+  if (s.total - s.queue.length > 0) savePlace(d, 'learn', packLearn(d, s));
 }
 function flip(){ session.flipped = true; render(); }
 function grade(ok){
@@ -2490,11 +2652,13 @@ const askPart = card => {
 };
 function runRecall(d){
   const pool = recallable(d);
-  if (!session) session = { queue: shuffle(pool), total: pool.length, right: 0, wrong: 0,
-                            typed: '', verdict: null, missed: [], attempted: new Set() };
+  if (!session) session = resumeRecall(d)
+    || { queue: shuffle(pool), total: pool.length, right: 0, wrong: 0,
+         typed: '', verdict: null, missed: [], attempted: new Set() };
   const s = session;
 
   if (!s.queue.length){
+    clearPlace(d.id, 'recall');
     record(d.id, { recallBest: Math.max((load()[d.id] || {}).recallBest || 0,
                                         Math.round(s.right / s.total * 100)) });
     return results(d, `${s.right}/${s.total}`,
@@ -2506,7 +2670,8 @@ function runRecall(d){
 
   app.innerHTML = `
     ${sessionBar(d, s.total - s.queue.length, s.total,
-       `Recall · <span style="color:var(--good)">${s.right} correct</span> · <span style="color:var(--bad)">${s.wrong} missed</span>`)}
+       `Recall · <span style="color:var(--good)">${s.right} correct</span> · <span style="color:var(--bad)">${s.wrong} missed</span>`,
+       redoBtn(s))}
     <div class="q" style="font-weight:400">${
       askFor(c) ? `<span class="asks">Which ${esc(askFor(c))} —</span> ` : ''
     }${defHtml(c.def)}</div>
@@ -2538,6 +2703,11 @@ function runRecall(d){
     box.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); checkRecall(); } };
   }
   keyHandler = e => { if (v && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); nextRecall(); } };
+  /* Saved per card rather than per keystroke. A tab discarded mid-word loses
+     the word, which is a keypress of work, and typing stays free of writes.
+     Nothing at all is saved until a card has been answered, so arriving and
+     leaving again does not leave a place behind. */
+  if (s.attempted.size) savePlace(d, 'recall', packRecall(d, s));
 }
 /* Only the FIRST attempt at a card moves the tally — a card you missed and then
    got right on its second pass shouldn't quietly inflate the score. */
@@ -2545,7 +2715,10 @@ function score(card, wrong){
   const s = session;
   if (s.attempted.has(card)) return;
   s.attempted.add(card);
-  if (wrong){ s.wrong++; s.missed.push({ q: defHtml(card.def), a: card.term }); }
+  /* The card itself rides along beside the rendered strings, so a saved place
+     can store the miss as a position and rebuild it, instead of persisting
+     markup and injecting it back. The results screen reads q and a only. */
+  if (wrong){ s.wrong++; s.missed.push({ c: card, q: defHtml(card.def), a: card.term }); }
   else s.right++;
 }
 function checkRecall(){
@@ -5386,11 +5559,11 @@ function runBrowse(d){
 }
 
 /* ═══════════════ SHARED PIECES ═══════════════ */
-function sessionBar(d, done, total, label){
+function sessionBar(d, done, total, label, extra){
   return `<button class="back" onclick="go('deck','${d.id}')">← Back</button>
     <div class="bar"><span>${label}</span>
       <div class="prog"><i style="width:${total ? Math.max(0, Math.min(100, done / total * 100)) : 0}%"></i></div>
-      <span>${Math.max(0, done)}/${total}</span></div>`;
+      <span>${Math.max(0, done)}/${total}</span>${extra || ''}</div>`;
 }
 function results(d, big, lbl, missed, mode){
   app.innerHTML = `

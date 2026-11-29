@@ -3649,6 +3649,262 @@ function suite(s, label, srcCss) {
     }
   }
 
+
+  /* ── Saving your place ─────────────────────────────────────────────────────
+     Recall and Flashcards are the only two modes that remember where a round
+     got to. Both are long and strictly sequential, so losing a half-finished
+     one costs real work, and a browser that discards a backgrounded tab used
+     to do exactly that without anyone touching anything.
+
+     The round is thrown away here the way a discarded tab throws it away: by
+     nulling `session` and entering the mode again. Everything that comes back
+     has to come back through the store, so these checks exercise the real pack
+     and unpack rather than a copy of the session object.
+
+     The thing most worth guarding is CARD IDENTITY. What is written out is
+     positions in d.cards, not cards, because the first-attempt tally is a Set
+     of card objects: hand it a JSON copy and it stops recognising the card on
+     screen, and a second attempt scores as a first. A round that merely looks
+     right can be wrong in exactly that way, so the restored queue is checked
+     against the deck's own card objects and the tally is made to refuse a card
+     it already saw. */
+  {
+    const PLACE = 'cvs-place-v1';
+    const raw = () => $(`localStorage.getItem(${JSON.stringify(PLACE)})`);
+    const wipe = () => $(`localStorage.removeItem(${JSON.stringify(PLACE)})`);
+    const placeFor = (id, mode) => {
+      const r = raw();
+      return r ? (JSON.parse(r)[`${id}:${mode}`] || null) : null;
+    };
+    const resumed = () => /class="redo"/.test(s.__app.innerHTML);
+
+    /* Derived, not named, so this holds against any deck file. Needs enough
+       recallable cards that a few answers still leave a queue behind. */
+    const d = DECKS.find(x => recallableCards(x).length >= 10
+      && !(x.only && !x.only.includes('recall'))
+      && !(x.only && !x.only.includes('learn')));
+    check(`[${label}] a deck exists to test resuming on`, !!d,
+          'no deck has 10 recallable cards and both card modes');
+
+    if (d) {
+      const D = `DECKS.find(x => x.id === ${JSON.stringify(d.id)})`;
+      const answer = right => {
+        const term = $('session.queue[0].term');
+        $(`session.typed = ${JSON.stringify(right ? term : 'definitely not the answer')}`);
+        s.checkRecall(); s.nextRecall();
+        return term;
+      };
+      const snap = () => JSON.stringify({
+        right: $('session.right'), wrong: $('session.wrong'), total: $('session.total'),
+        left: $('session.queue.length'), head: $('session.queue[0].term'),
+        missed: $('session.missed.length'), seen: $('session.attempted.size'),
+      });
+
+      /* ---- Recall ---- */
+      wipe();
+      go('run', d.id, 'recall');
+      check(`[${label}] a round nobody has answered leaves no place behind`,
+            raw() === null, 'arriving in the mode already wrote a place');
+      check(`[${label}] a fresh round offers no Start over`, !resumed(),
+            'Start over rendered on a round that was not resumed');
+
+      answer(true); const missedTerm = answer(false); answer(true); answer(false);
+      const want = snap();
+      check(`[${label}] answering a card saves the place`, !!placeFor(d.id, 'recall'),
+            'four answered cards stored nothing');
+
+      /* positions, not words: no card's term may appear in what was written */
+      {
+        const blob = JSON.stringify((placeFor(d.id, 'recall') || {}).s || {});
+        const leaked = d.cards.find(c => blob.includes(c.term));
+        check(`[${label}] a saved place holds positions, not card text`, !leaked,
+              leaked ? `"${leaked.term}" was written into the store` : '');
+        check(`[${label}] every saved position is a whole number`,
+              (JSON.parse(blob).q || []).every(i => Number.isInteger(i)),
+              `queue stored as ${JSON.stringify((JSON.parse(blob).q || []).slice(0, 6))}`);
+      }
+
+      /* the tab goes away, the store does not */
+      $('session = null');
+      go('run', d.id, 'recall');
+      check(`[${label}] a discarded Recall round comes back as it was`, snap() === want,
+            `${snap()}  !=  ${want}`);
+      check(`[${label}] a resumed round offers Start over`, resumed(),
+            'no Start over on a round that was picked up');
+      check(`[${label}] the restored queue holds the deck's own cards`,
+            $(`session.queue.every(c => ${D}.cards.includes(c))`),
+            'a queue entry came back as a copy, so notes and twins would differ');
+      check(`[${label}] the first-attempt tally holds the deck's own cards`,
+            $(`[...session.attempted].every(c => ${D}.cards.includes(c))`),
+            'Set identity broke, so an answered card could score twice');
+      check(`[${label}] a miss keeps the answer it was missed on`,
+            $('session.missed[0].a') === missedTerm,
+            `${$('session.missed[0].a')} != ${missedTerm}`);
+
+      /* the identity guarantee, stated as behaviour */
+      {
+        const seenAlready = $('session.attempted.has(session.queue[0])');
+        const before = `${$('session.right')}/${$('session.wrong')}`;
+        $('session.typed = session.queue[0].term');
+        s.checkRecall();
+        const moved = `${$('session.right')}/${$('session.wrong')}` !== before;
+        check(`[${label}] a card attempted before the reload cannot score again`,
+              seenAlready ? !moved : moved,
+              seenAlready ? `the tally moved from ${before} on a card already attempted`
+                          : 'a card never attempted failed to score');
+      }
+
+      s.startOver();
+      check(`[${label}] Start over erases the place`, !placeFor(d.id, 'recall'),
+            'the place survived Start over');
+      check(`[${label}] Start over deals a whole clean round`,
+            $('session.right') === 0 && $('session.wrong') === 0
+            && $('session.queue.length') === recallableCards(d).length,
+            `${$('session.queue.length')} of ${recallableCards(d).length} cards, `
+            + `${$('session.right')} already right`);
+      check(`[${label}] the round Start over deals offers no Start over`, !resumed(),
+            'a fresh round claims to have been resumed');
+
+      /* ---- Flashcards ---- */
+      wipe();
+      go('run', d.id, 'learn');
+      check(`[${label}] an ungraded Flashcards round leaves no place behind`,
+            raw() === null, 'arriving in the mode already wrote a place');
+      s.flip();
+      check(`[${label}] turning one card over is not a place worth keeping`,
+            raw() === null, 'a flip with no grade was stored');
+      s.grade(true); s.flip(); s.grade(false); s.flip(); s.grade(true);
+      const lsnap = () => JSON.stringify({
+        got: $('session.mastered.size'), again: $('session.seenAgain.size'),
+        left: $('session.queue.length'), head: $('session.queue[0].term'),
+        total: $('session.total'),
+      });
+      const lwant = lsnap();
+      $('session = null');
+      go('run', d.id, 'learn');
+      check(`[${label}] a discarded Flashcards round comes back as it was`,
+            lsnap() === lwant, `${lsnap()}  !=  ${lwant}`);
+      check(`[${label}] a resumed Flashcards round offers Start over`, resumed(),
+            'no Start over on a round that was picked up');
+      check(`[${label}] mastered holds the deck's own cards`,
+            $(`[...session.mastered].every(c => ${D}.cards.includes(c))`),
+            'mastered came back holding copies');
+      check(`[${label}] a card sent round again is still kept out of mastered`,
+            $('[...session.seenAgain].every(c => !session.mastered.has(c))'),
+            'a card that needed a second look counted as got on the first try');
+
+      /* finishing is not a place: the round is over, there is nothing to resume */
+      {
+        let guard = 0;
+        while ($('session.queue.length') && guard++ < 3000){ s.flip(); s.grade(true); }
+        check(`[${label}] the resumed round plays through to its result`,
+              guard < 3000 && /class="score"/.test(s.__app.innerHTML),
+              `guard hit ${guard}`);
+        check(`[${label}] finishing a round clears its place`,
+              !placeFor(d.id, 'learn'), `left behind: ${raw()}`);
+      }
+
+      /* ---- only these two modes ----
+         Stated as a check because the saving is wired per mode by hand. A quiz
+         runs to the end in one sitting, Match is raced against the clock it
+         scores you on, and Beat is a player: none of them has a place to keep,
+         and a later change that saved one everywhere would pass every check
+         above. */
+      {
+        wipe();
+        const other = DECKS.find(x => x.cards.length >= 4
+          && !(x.only && !x.only.includes('quiz')));
+        if (other) {
+          go('run', other.id, 'quiz');
+          s.answer($('session.qs[session.i].answer')); s.nextQ();
+          check(`[${label}] a quiz saves no place`, raw() === null,
+                `quiz wrote ${raw()}`);
+        }
+        const matchable = DECKS.find(x => x.cards.length >= 4
+          && !(x.only && !x.only.includes('match')));
+        if (matchable) {
+          go('run', matchable.id, 'match');
+          check(`[${label}] Match saves no place`, raw() === null, `match wrote ${raw()}`);
+        }
+      }
+
+      /* ---- the chapter reset takes half-finished rounds with it ----
+         Erasing a chapter's scores and leaving the round that was feeding one
+         standing would resume into progress toward a score no longer there. */
+      wipe();
+      go('run', d.id, 'recall');
+      answer(true); answer(true); answer(true);
+      check(`[${label}] a place exists before the reset`, !!placeFor(d.id, 'recall'),
+            'nothing stored to reset');
+      $(`dropPlaces([${JSON.stringify(d.id)}])`);
+      check(`[${label}] resetting a chapter's scores drops its saved rounds`,
+            !placeFor(d.id, 'recall'), 'the place survived the reset');
+
+      /* ---- a deck that has changed since ----
+         The signature is the whole guard, since a position only means anything
+         against the list it was taken from and these decks get edited between
+         sittings. Tested on deck-shaped objects rather than by editing a real
+         deck, because a mutation that outlived a thrown check would corrupt
+         every deck assertion after it. */
+      {
+        const sig = c => $('deckSig')({ cards: c });
+        const base = [{ term: 'alpha' }, { term: 'beta' }];
+        check(`[${label}] a renamed card changes the signature`,
+              sig(base) !== sig([{ term: 'alpha' }, { term: 'gamma' }]), 'signature held');
+        check(`[${label}] a reordered deck changes the signature`,
+              sig(base) !== sig([{ term: 'beta' }, { term: 'alpha' }]), 'signature held');
+        check(`[${label}] an added card changes the signature`,
+              sig(base) !== sig(base.concat({ term: 'gamma' })), 'signature held');
+        check(`[${label}] a card newly marked a fact changes the signature`,
+              sig(base) !== sig([{ term: 'alpha' }, { term: 'beta', fact: true }]),
+              'signature held, so a card that left Recall would stay in a resumed queue');
+        check(`[${label}] the same deck keeps its signature`,
+              sig(base) === sig([{ term: 'alpha' }, { term: 'beta' }]),
+              'signature is not stable, so no place would ever be resumed');
+      }
+
+      /* ---- a store that has been edited by hand ----
+         localStorage is a text field anyone can open, and the engine reads it
+         on the way into a mode. Every one of these has to land on a clean
+         round rather than a thrown error or a half-built one. */
+      {
+        const good = $(`deckSig(${D})`);
+        const place = body => `{"${d.id}:recall":{"sig":"${good}","at":1,"s":${body}}}`;
+        const cases = [
+          ['a signature from another deck',
+           `{"${d.id}:recall":{"sig":"nope","at":1,"s":{"q":[0]}}}`],
+          ['text that is not JSON at all', 'not json'],
+          ['a position past the end of the deck',
+           place('{"q":[99999],"seen":[],"miss":[],"total":5,"right":0,"wrong":0,"typed":"","verdict":null}')],
+          ['an empty queue', place('{"q":[],"seen":[],"miss":[],"total":0}')],
+          ['a fraction where a position belongs',
+           place('{"q":[1.5],"seen":[],"miss":[],"total":5}')],
+          ['a negative position', place('{"q":[-2],"seen":[],"miss":[],"total":5}')],
+          ['a tally bigger than the deck',
+           place('{"q":[0,1],"seen":[],"miss":[],"total":5,"right":9999,"wrong":0,"typed":"","verdict":null}')],
+          ['a verdict the judge never returns',
+           place('{"q":[0,1],"seen":[],"miss":[],"total":5,"right":0,"wrong":0,"typed":"","verdict":"<img onerror=x>"}')],
+          ['a queue that is not a list', place('{"q":"all of them","total":5}')],
+        ];
+        for (const [name, body] of cases) {
+          $(`localStorage.setItem(${JSON.stringify(PLACE)}, ${JSON.stringify(body)})`);
+          $('session = null');
+          let threw = null;
+          try { go('run', d.id, 'recall'); } catch (e) { threw = e.message; }
+          const sound = !threw
+            && $('session.queue.length') > 0
+            && $('session.right') <= $('session.total')
+            && $('session.wrong') <= $('session.total')
+            && !/onerror/.test(s.__app.innerHTML);
+          check(`[${label}] a store holding ${name} still deals a sound round`,
+                sound, threw || 'the round that came back was not sound');
+        }
+      }
+
+      wipe();
+    }
+  }
+
   /* Put the term back, in case the home checks borrowed a populated one. The
      next caller gets the sandbox in the state the data describes, not the
      state these checks found convenient. */
