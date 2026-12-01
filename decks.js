@@ -22639,6 +22639,7 @@ window.DECKS = [
 },
 {
   id: 'bio201-ch20-guide',
+  retired: true,
   exam: true,
   group: 'Chapter 20 — Urinary System',
   added: '2026-11-17',
@@ -22916,6 +22917,7 @@ window.DECKS = [
 
 {
   id: 'bio201-ch20-hw',
+  retired: true,
   exam: true,
   group: 'Chapter 20 — Urinary System',
   added: '2026-11-17',

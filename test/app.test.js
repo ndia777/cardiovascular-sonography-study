@@ -397,6 +397,27 @@ function suite(s, label, srcCss) {
     check(`[${label}] a retired study guide is off the page`, !lingering.length,
           lingering.join(', '));
 
+    /* The gap both of those left, found the hard way on 2026-12-01. Retiring a
+       chapter means dropping `current` from its decks, and for an ordinary deck
+       that is the whole job. A STUDY GUIDE needs `retired` as well, because
+       pinning asks `exam && !retired` and never consults `current`. So the two
+       Chapter 20 guides kept leading BIO201 from the top of the page in a
+       yellow border, long after the chapter they belong to was put away, and he
+       had to point it out.
+
+       Neither check above could see it. They only ever look at guides that ARE
+       retired, and the defect is a guide that is neither retired nor current —
+       a chapter half put away. This asserts the pair move together: no guide
+       leads a course whose chapter has nothing current left in it. */
+    const byGroup = {};
+    for (const d of DECKS) (byGroup[d.group || d.id] = byGroup[d.group || d.id] || []).push(d);
+    const orphanPinned = DECKS
+      .filter(d => d.exam && !d.retired)
+      .filter(d => !(byGroup[d.group || d.id] || []).some(s => s.current))
+      .map(d => `${d.id} still pinned, but nothing in "${d.group}" is current`);
+    check(`[${label}] no study guide leads a chapter that has been put away`,
+          !orphanPinned.length, orphanPinned.join('\n      '));
+
     /* Every deck must still be reachable — folded is fine, dropped is not.
        This is the check that catches a filtering slip turning "collapse" into
        "lose". Since finished chapters moved into the archive, reachable now
