@@ -17219,9 +17219,9 @@ window.DECKS = [
       answer: 0,
       why: 'Misbilling a patient is treated as a crime, not as a bookkeeping mistake.' },
     { q: 'Supplemental insurance bought alongside Medicare exists to pay:',
-      choices: ['The twenty percent the program does not', 'The hospital portion of a long admission', 'Prescription drugs inside the coverage gap', 'The deductible on an employer’s plan'],
+      choices: ['The share of the approved charge Medicare does not', 'The hospital portion of a long admission', 'Prescription drugs inside the coverage gap', 'The deductible on an employer’s plan'],
       answer: 0,
-      why: 'That single purpose is why a patient holding both never sees a bill.' },
+      why: 'That share is twenty percent, and covering it is why a patient holding both never sees a bill.' },
     { q: 'Money owed to the practice, most of it by insurers, is:',
       choices: ['Accounts receivable', 'Accounts payable', 'The running total', 'The day sheet'],
       answer: 0,
@@ -23844,9 +23844,9 @@ window.DECKS = [
       answer: 0,
       why: 'What is lost is the sensation of fullness and voluntary control. The local circuit still fills, stretches and empties on its own.' },
     { q: 'First-line treatment for stress incontinence is:',
-      choices: ['At least two months of Kegel exercises', 'Collagen injections around the urethra', 'A tamponlike cone inserted into the vagina', 'Surgery to raise the pelvic floor'],
+      choices: ['Kegel exercises to strengthen the pelvic floor', 'Collagen injections around the urethra', 'A tamponlike cone inserted into the vagina', 'Surgery to raise the pelvic floor'],
       answer: 0,
-      why: 'The others are reserved for severe cases. Strengthening the pelvic floor muscles that support the bladder is what is tried first.' },
+      why: 'Kept up for at least two months. The others are reserved for severe cases. Strengthening the pelvic floor muscles that support the bladder is what is tried first.' },
     { q: 'Which developmental abnormality describes a small kidney with fewer nephrons but otherwise normal development?',
       choices: ['Renal hypoplasia', 'Renal dysplasia', 'Renal agenesis', 'Oligomeganephronia'],
       answer: 0,
@@ -26286,13 +26286,47 @@ function distractors(pool, n, keyOf, taken, nearTo){
    Nothing generated here may be true. Every candidate is checked against every
    real definition in the app, so a decoy can never be a fact borrowed from
    another card, and never the right answer wearing different rounding. */
-const NUM_RE = /\d[\d,]*(?:\.\d+)?/g;
+/* A figure the book spells out is still a figure. "four to eight hours" held no
+   digit, so it failed valueAnswer, took the prose route, and was offered
+   against three paragraph-long definitions — the only length of time on a list
+   of four, pickable without reading it. Matching words as well as digits is
+   what keeps the four choices the same shape. */
+const DIGIT_SRC = '\\d[\\d,]*(?:\\.\\d+)?';
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen',
+  'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+/* "twenty-four" and "twenty four" are one figure, so the compound comes first;
+   the simple words follow longest-first so "nineteen" is never read as "nine". */
+const WORD_SRC = '(?:' + TENS.slice(2).join('|') + ')(?:[- ](?:' + ONES.slice(1, 10).join('|') + '))?' +
+  '|' + ONES.slice().sort((a, b) => b.length - a.length).join('|');
+const NUM_RE = new RegExp(DIGIT_SRC + '|\\b(?:' + WORD_SRC + ')\\b', 'gi');
 const numTokens = s => String(s).match(NUM_RE) || [];
-const numKey = s => numTokens(s).map(t => t.replace(/,/g, '')).join('|');
-const asNum = t => parseFloat(String(t).replace(/,/g, ''));
+const isWordNum = t => /[a-z]/i.test(t);
+const W2N = {};
+ONES.forEach((w, i) => (W2N[w] = i));
+TENS.forEach((w, i) => w && (W2N[w] = i * 10));
+const asNum = t => {
+  const s = String(t).toLowerCase();
+  return isWordNum(s) ? s.split(/[- ]/).reduce((a, w) => a + (W2N[w] || 0), 0)
+                      : parseFloat(s.replace(/,/g, ''));
+};
+/* Compared by VALUE, not by spelling, so "4.70" cannot slip past "4.7" and
+   "twenty-four" cannot slip past "24". */
+const numKey = s => numTokens(s).map(asNum).join('|');
 const decimalsOf = t => (String(t).split('.')[1] || '').length;
-/* keep the written form: decimal places, and thousands separators if it had them */
+/* Write a moved figure back in the form it was given in: words for words, and
+   for digits the same decimal places and thousands separators it had. A value
+   that cannot be written in words — a fraction, or past ninety-nine — returns
+   null, and the caller drops that move rather than print "4.5 hours" into an
+   answer that said "three". */
+function toWords(v){
+  if (!Number.isInteger(v) || v < 0 || v > 99) return null;
+  if (v < 20) return ONES[v];
+  return TENS[Math.floor(v / 10)] + (v % 10 ? '-' + ONES[v % 10] : '');
+}
 function likeNumber(v, model){
+  if (isWordNum(model)) return toWords(v);
   let s = v.toFixed(decimalsOf(model));
   if (String(model).includes(',')) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return s;
@@ -26311,23 +26345,102 @@ function realDefs(){
 /* A value answer is one where the figures carry the meaning: at least one
    number, and little enough prose around it that the number is the point.
    Ordinals are left alone — shifting "the 37th week" only produces "the 42th". */
-function valueAnswer(def){
+/* A written-out number is only a MEASUREMENT when a unit follows it. "the
+   fibrous band connecting one bone to another" is prose that happens to contain
+   "one", and moving the figure produces "connecting three bone to another".
+   "four to eight hours" is a quantity, and every option offered against it has
+   to be one too. The unit is the test because the unit is what a reader sees
+   without knowing the answer.
+
+   Checked after EVERY figure, not just the last: the unit can sit after the
+   first one ("three times a day, four before administration") or after the last
+   ("four to eight hours"). */
+const UNIT_RE = new RegExp('^[\\s,]*(?:a|an|of|more)?\\s*(?:' + [
+  'second', 'minute', 'hour', 'day', 'week', 'month', 'year', 'decade',
+  /* "inches" needs spelling out — the trailing s? that pluralises the rest
+     cannot turn "inch" into it. */
+  'inch(?:es)?', 'foot', 'feet', 'centimet(?:re|er)', 'millimet(?:re|er)', 'met(?:re|er)', 'mm', 'cm',
+  'gram', 'kilogram', 'kg', 'mg', 'litre', 'liter', 'mL', 'pound', 'ounce',
+  'percent', 'time', 'degree', '°\\s*[FC]?', 'pair', 'molecule', 'beat', 'breath', 'mmHg',
+  'in\\s+(?:' + ONES.slice(1).join('|') + '|a\\s+hundred)'
+].join('|') + ')s?\\b', 'i');
+const SCAN_RE = new RegExp(NUM_RE.source, 'gi');
+function measured(def){
+  const s = String(def);
+  SCAN_RE.lastIndex = 0;
+  for (let m; (m = SCAN_RE.exec(s)); )
+    if (UNIT_RE.test(s.slice(m.index + m[0].length))) return true;
+  return false;
+}
+/* A unit is not the only thing that shows a written-out number is being used as
+   a figure. A RANGE does too — two figures with nothing but a connector
+   between them, as in "seven TO twenty minor calyces" — and prose does not
+   have that shape.
+
+   Counting two or more different figures was tried as a third signal and taken
+   back out. It reads English idiom as arithmetic: "one of the two internal
+   chemicals named here" and "between the outer two coverings of the brain or at
+   the base of the outer one" are both two figures, and it cost those two cards
+   their questions in the Chapter 7 decks for nothing. It would have bought
+   "three in the right lung and two in the left", which is a genuine giveaway
+   and is now left to the written-question auditor instead.
+
+   A single bare number stays prose either way: "paralysis of all four
+   extremities" and "connecting one bone to another" are about the paralysis and
+   the bone, not about four or one. */
+const RANGE_RE = /^\s*(?:to|or|and|through|[-–—])\s*$/;
+const SCAN2_RE = new RegExp(NUM_RE.source, 'gi');
+function spelledQuantity(def){
+  const s = String(def);
+  if (measured(s)) return true;
+  const hits = [];
+  SCAN2_RE.lastIndex = 0;
+  for (let m; (m = SCAN2_RE.exec(s)); ) hits.push([m[0], m.index]);
+  for (let i = 0; i + 1 < hits.length; i++)
+    if (RANGE_RE.test(s.slice(hits[i][1] + hits[i][0].length, hits[i + 1][1]))) return true;
+  return false;
+}
+/* These are two different questions, and running them together is what let a
+   giveaway through for months.
+
+   hasFigure — does a reader SEE a quantity here? That is what decides which
+   cards may be offered against each other, because one number on a list of
+   three paragraphs can be picked without reading any of them.
+
+   valueAnswer — is the figure the thing being ASKED, so that moving it makes an
+   honest wrong answer? That needs more than a number being present. */
+function hasFigure(def){
   const toks = numTokens(def);
   if (!toks.length) return false;
+  /* A digit welded to a letter is a name, not a quantity — V1, C5, T4, and
+     with a hyphen Interleukin-6, IL-6, Type-2. It reads as a label, and moving
+     it gives "V2 through V12", a lead that does not exist, or Interleukin-12,
+     a different molecule. A digit-hyphen-digit range ("5-8 sacs") is not
+     caught by this, and a "2-week course" is not either. */
+  if (/[A-Za-z]-?\d/.test(def)) return false;
+  /* A digit is a figure at face value, as it always was. A definition whose
+     figures are all spelled out has to show that they are figures. */
+  return toks.some(t => !isWordNum(t)) || spelledQuantity(def);
+}
+function valueAnswer(def){
+  if (!hasFigure(def)) return false;
   if (/\d(st|nd|rd|th)\b/i.test(def)) return false;
-  /* A digit hanging off a letter is a name, not a quantity — V1, C5, T4. Move
-     it and you get "V2 through V12", a lead that does not exist. */
-  if (/[A-Za-z]\d/.test(def)) return false;
   const words = String(def).replace(NUM_RE, ' ').split(/\s+/).filter(w => /[a-z]/i.test(w));
-  return words.length <= 8;
+  /* The figure is the point when little else is said — or when a unit of
+     measure hangs off it, however much else is said. "the right, by 1.5 to 2.0
+     centimetres, to make room for the liver" is a dozen words long and the
+     centimetres are still what the question is about. */
+  return words.length <= 8 || measured(def);
 }
 
 function valueDecoys(def, n){
   const toks = numTokens(def);
   const vals = toks.map(asNum);
   if (!vals.length || vals.some(v => !isFinite(v))) return null;
-  /* a percentage that starts under 100 must stay under it */
-  const capAt100 = def.includes('%') && vals.every(v => v <= 100);
+  /* A percentage that starts under 100 must stay under it. The word counts as
+     much as the sign: looking for "%" alone produced "about 38 percent, so
+     venous blood still carries 113 percent of what it started with". */
+  const capAt100 = /%|\bper\s?cents?\b/i.test(def) && vals.every(v => v <= 100);
   /* Which move suits depends on the shape, and getting this wrong is what
      separates an exam-grade decoy from a silly one.
 
@@ -26344,23 +26457,49 @@ function valueDecoys(def, n){
     ? String(def).slice(String(def).indexOf(toks[0]) + toks[0].length, String(def).lastIndexOf(toks[1]))
     : '';
   const isRange = vals.length === 2 && /^\s*(to|–|—|-|and)\s*$/.test(between);
+  /* A proportion must move its TOP figure only. Scaling both preserves the
+     proportion, so "about two in ten" would come back as "about one in five" —
+     a wrong answer that is arithmetically the right one, which is the worst
+     kind of decoy there is. */
+  const isProportion = vals.length === 2 && /^\s*(in|out of)\s*$/.test(between);
   const width = isRange ? Math.abs(vals[1] - vals[0]) : 0;
-  const step = width || Math.max(Math.pow(10, -decimalsOf(toks[0])), Math.abs(vals[0]) * 0.15);
+  let step = width || Math.max(Math.pow(10, -decimalsOf(toks[0])), Math.abs(vals[0]) * 0.15);
+  /* A figure written out in words can only come back as a whole number, so the
+     step has to be one. Left fractional, "about seven times faster" slid to
+     8.05 and 5.95, neither of which can be spelled, every move was rejected,
+     and the question was dropped instead of asked. */
+  if (toks.every(isWordNum)) step = Math.max(1, Math.round(step));
 
   const slides = shuffle([1, -1, 2, -2]).concat(shuffle([3, -3, 4, -4]))
     .map(k => v => v + k * step);
   const scales = shuffle([0.5, 1.5, 2, 0.75, 1.25, 3, 0.25]).map(f => v => v * f);
   /* the fitting strategy first, the other only if the deck leaves no choice */
-  const moves = isRange ? slides.concat(scales) : scales.concat(slides);
+  const plan = isProportion ? slides : isRange ? slides.concat(scales) : scales.concat(slides);
+  /* A proportion moves ONE of its two figures. The top one first, since that is
+     what a reader is being asked for — but "one in two" has no room above or
+     below, so the bottom one is tried after, which gives "one in three" and
+     "one in four". Moving both is the one thing that must never happen: it
+     preserves the proportion, and "about one in five" is "about two in ten"
+     with the arithmetic hidden. */
+  const moves = isProportion
+    ? plan.map(f => ({ f, only: 0 })).concat(plan.map(f => ({ f, only: 1 })))
+    : plan.map(f => ({ f, only: -1 }));
 
   const banned = realDefs();
   const out = [];
-  for (const move of moves){
-    let ok = true;
+  for (const { f: move, only } of moves){
+    let ok = true, at = -1;
     const s = String(def).replace(NUM_RE, m => {
-      const v = move(asNum(m));
+      at++;
+      const v = only >= 0 && at !== only ? asNum(m) : move(asNum(m));
       if (!(v > 0) || (capAt100 && v > 100)) ok = false;
-      return likeNumber(v, m);
+      /* a numerator may not reach its denominator, nor a denominator fall to
+         its numerator — either way the proportion stops being one */
+      if (isProportion && (at === 0 ? v >= vals[1] : v <= vals[0])) ok = false;
+      const written = likeNumber(v, m);
+      /* no way to write this value in the form the answer used */
+      if (written === null) { ok = false; return m; }
+      return written;
     });
     if (!ok) continue;
     if (numKey(s) === numKey(def)) continue;          /* rounded back to the truth */
@@ -26389,11 +26528,49 @@ const termKind = term => {
   const head = t.split(',')[0].trim();
   const part = partKind(head);
   if (part) return part;
+  /* A term that is nothing but a figure and its unit — "10 mm", "0.04 s" — is
+     a different kind of thing from a named concept, the same way an
+     abbreviation is, and offering it against three named concepts gives the
+     question away without a word being read. A figure inside a name does not
+     count: "Chapter 7" and "12-lead ECG" are names. */
+  if (/^\d[\d.,]*\s*[a-z%°µμ/]{0,5}$/i.test(head)) return 'measurement';
   if (/^[A-Z][A-Z0-9]{1,7}$/.test(head)) return 'abbreviation';
   const cat = ASK_CATEGORY.exec(t);
   if (cat) return cat[1].toLowerCase().replace(/s$/, '');
   return 'term';
 };
+/* WHAT KIND OF STATEMENT a definition is, which is a different question from
+   what kind of thing its term is. Most definitions name something and stand on
+   their own. A few answer their own card's question and nothing else, opening
+   with the join to a question that is no longer there — "because the potential
+   for permanent injury is great", "it progresses without remission over ten to
+   twenty-five years". Dropped under another card's stem one of those reads as
+   nonsense and gets struck out without knowing any of the material, which is
+   the giveaway this filter exists to stop: "What does lobotomy mean?" was being
+   offered the surgical risk answer as a choice.
+   Yes/no answers split off again, because nothing marks an option as foreign
+   more plainly than being the only one answering a question no stem asked.
+
+   Judged on the WORDING, never on the card's `fact` flag. Plenty of fact cards
+   carry an ordinary definition — "Hand, foot and mouth disease" is one, and "a
+   viral illness producing sores in the mouth and throat with a rash on the
+   hands and feet" belongs beside the other rash definitions. Matching on the
+   flag cost 120 questions and a fair number of them were good.
+
+   A short gloss is a definition, not a clause, which is why the pronoun and
+   adverb openers only count past three words: "-desis" means "to bind or tie
+   together" and "post-" means "after, behind". */
+/* A bare yes or no, standing as the whole verdict before the explanation. The
+   word has to be followed by a break, or "no urine output" and "no more than
+   0.1 mL" get read as verdicts when they are a definition and a quantity. */
+const POLAR_RE   = /^\s*(?:yes|no)\s*(?:[,;:.—–-]|$)/i;
+const CONJ_RE    = /^\s*(?:because|since|when|whenever|while|if|unless|although|though)\b/i;
+const COMMENT_RE = /^\s*(?:it|they|he|she|we|you|there|only|usually|often|always|never|rarely|mostly|typically)\b/i;
+const answerKind = def =>
+  POLAR_RE.test(def) ? 'polar'
+  : CONJ_RE.test(def) ||
+    (COMMENT_RE.test(def) && String(def).trim().split(/\s+/).length > 3) ? 'joined'
+  : 'phrase';
 function autoQuestions(d){
   const out = [];
   d.cards.forEach(card => {
@@ -26405,16 +26582,29 @@ function autoQuestions(d){
        injection is given: wrong in a way that needs no knowledge to see, which
        hands the question away. Match on shape and the siblings win, because
        the other routes' sites are then the only things left to choose from. */
-    const shape = valueAnswer(card.def);
-    /* everything that does not clash with the answer, which is what decides
-       whether the reverse question has exactly one right answer */
-    const clean = d.cards.filter(c => c !== card && !conflicts(c.def, card.def)
-                                   && valueAnswer(c.def) === shape);
-    /* and, out of those, the ones of the same kind, which are the only
-       honest wrong answers */
+    const shape = hasFigure(card.def);
+    /* Everything that does not clash with the answer. This is about MEANING
+       only, and it is what decides whether the reverse question has exactly one
+       right answer, so no filter about the shape of an option belongs in it —
+       mixing the two in here suppressed 1,863 reverse questions in one go,
+       because a single long definition carrying a digit was enough to make a
+       whole deck look as though its meanings clashed. */
+    const unclashed = d.cards.filter(c => c !== card && !conflicts(c.def, card.def));
+    /* and, out of those, the ones that look like the answer and are the same
+       kind of thing, which are the only honest wrong answers */
+    /* Matching valueAnswer as a third axis was tried here and taken back out.
+       It does stop "What does Plasma mean?" drawing "2 to 8 months after
+       birth", but it also split "a brief episode of 160–250 BPM" from "a heart
+       rate between 60 and 100 BPM", and those two are exactly the siblings an
+       EKG rhythm question wants. valueAnswer decides whether decoys can be
+       MANUFACTURED; it was never a statement about what an option looks like,
+       and borrowing it for that cost 23 forward questions, several of them
+       good. */
+    const says = answerKind(card.def);
+    const clean = unclashed.filter(c => hasFigure(c.def) === shape &&
+                                        answerKind(c.def) === says);
     const kind = termKind(card.term);
     const kin = clean.filter(c => termKind(c.term) === kind);
-    if (kin.length < 3) return;
 
     /* Each question carries its source card so the quiz can avoid asking the
        same card twice — see runQuiz. */
@@ -26422,7 +26612,16 @@ function autoQuestions(d){
        gives nothing away. Anything else keeps drawing from the deck, where the
        other cards are the best wrong answers there are. */
     const made = valueAnswer(card.def) ? valueDecoys(card.def, 3) : null;
-    const fwd = made || distractors(kin, 3, c => c.def, [card.def], card.def);
+    /* Three siblings are needed only when the wrong answers come OUT of the
+       deck. A manufactured set needs none, and requiring them was throwing
+       away good questions — a deck with one measurement in it lost that
+       question rather than asking it against moved figures. */
+    /* Guard the forward question only. This was a `return`, which abandoned the
+       card outright and so took the reverse question down with it, even though
+       the reverse direction draws from a different pool and shows only terms.
+       The two directions stand or fall separately. */
+    const fwd = made || (kin.length >= 3 &&
+                         distractors(kin, 3, c => c.def, [card.def], card.def));
     if (fwd){
       const ch = shuffle([card.def, ...(made ? made : fwd.map(c => c.def))]);
       /* "What does Parts of ATP mean?" reads badly — a fact card is a topic, so
@@ -26439,8 +26638,16 @@ function autoQuestions(d){
     /* A fact card has a topic where a term would be, and a topic is not an
        answer to "which term means this" — not for the card being asked, and
        not as a wrong answer either. */
-    const revKin = kin.filter(c => !c.fact);
-    if (!card.fact && clean.length === d.cards.length - 1 && revKin.length >= 3){
+    /* Drawn from `unclashed` rather than `kin`, because only the TERMS are
+       shown here — whether a candidate's definition carries a figure decides
+       nothing a reader can see in this direction. The shape rule still applies,
+       but through termKind: a term that is purely a measurement is its own kind
+       of thing, which is what keeps "10 mm" from being offered against Cardiac
+       cycle, Normal sinus rhythm and Unipolar leads. A figure INSIDE a name —
+       "Chapter 7", "Title 7", "12-lead ECG" — is part of the name and no clue
+       at all, so it is left alone. */
+    const revKin = unclashed.filter(c => !c.fact && termKind(c.term) === kind);
+    if (!card.fact && unclashed.length === d.cards.length - 1 && revKin.length >= 3){
       /* Ranked on definitions even though the choices are terms: two terms are
          related when what they MEAN is related, which their names often do not
          show ("Tricuspid valve" and "Mitral valve" share no words at all). */

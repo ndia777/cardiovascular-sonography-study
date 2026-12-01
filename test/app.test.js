@@ -130,7 +130,13 @@ const norm = x => x.toLowerCase().trim();
 const clashes = (a, b) => {
   a = norm(a); b = norm(b);
   if (a === b) return true;
-  const edge = ch => ch === '' || /[^a-z0-9]/.test(ch);
+  /* A hyphen is INSIDE a word, not an edge of one. Written-out figures made
+     this matter: "six weeks, and unpaid" sits inside "thirty-six weeks, and
+     unpaid", and reading that as containment called four plainly different
+     lengths of leave interchangeable, 26 times over. Same reason the digit
+     version requires a boundary at all — "5 mL, a teaspoon" must not read as a
+     clash with "15 mL, a teaspoon". */
+  const edge = ch => ch === '' || /[^a-z0-9-]/.test(ch);
   const within = (hay, needle) => {
     for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + 1)){
       const before = i === 0 ? '' : hay[i - 1];
@@ -2157,7 +2163,95 @@ function suite(s, label, srcCss) {
      Random selection makes those two numbers equal, so a real margin is the
      only thing that can produce a pass here. */
   const sim = s.similarity;
-  const numsOf = t => (String(t).match(/\d[\d,]*(?:\.\d+)?/g) || []).join('|');
+  /* Written-out figures count. This test used to look for digits only, which is
+     the SAME blind spot the generator had, so it could never catch it: asked
+     whether a value answer's options were all values, it agreed with the engine
+     that "four to eight hours" was not a value at all. The whole point of a
+     test is to hold an opinion the code does not, so the figures are recognised
+     here independently rather than by importing the app's own test for one. */
+  const WORDNUM = ('twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|nineteen|eighteen|' +
+    'seventeen|sixteen|fifteen|fourteen|thirteen|twelve|eleven|seven|eight|three|four|five|' +
+    'nine|zero|six|ten|one|two');
+  const FIG = new RegExp('\\d[\\d,]*(?:\\.\\d+)?|\\b(?:' + WORDNUM + ')(?:[- ](?:one|two|three|' +
+    'four|five|six|seven|eight|nine))?\\b', 'gi');
+  const UNIT = /^[\s,]*(?:a|an|of|more)?\s*(?:second|minute|hour|day|week|month|year|decade|inch(?:es)?|foot|feet|centimet(?:re|er)|millimet(?:re|er)|met(?:re|er)|mm|cm|gram|kilogram|kg|mg|litre|liter|mL|pound|ounce|percent|time|degree|°\s*[FC]?|pair|molecule|beat|breath|mmHg|in\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|a\s+hundred))s?\b/i;
+  /* The figures in an option, by value, so "6.40" and "6.4" and "twenty-four"
+     and "24" cannot slip past one another. Digits only here would call
+     "eight to twelve hours" figureless, which is the original bug. */
+  const W2N = {};
+  'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'
+    .split(' ').forEach((w, i) => (W2N[w] = i));
+  'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')
+    .forEach((w, i) => (W2N[w] = (i + 2) * 10));
+  const valOf = t => /^\d/.test(t) ? parseFloat(t.replace(/,/g, ''))
+    : String(t).toLowerCase().split(/[- ]/).reduce((a, w) => a + (W2N[w] || 0), 0);
+  const numsOf = t => {
+    FIG.lastIndex = 0;
+    const out = [];
+    for (let m; (m = FIG.exec(String(t))); ) out.push(valOf(m[0]));
+    return out.join('|');
+  };
+  /* Does a reader see a quantity here before reading the words? A digit always.
+     A written-out number when a unit of measure follows it, so that
+     "connecting one bone to another" stays the prose it is — or when two of
+     them form a range, a shape prose does not have ("seven to twenty minor
+     calyces"). */
+  const RANGE = /^\s*(?:to|or|and|through|[-–—])\s*$/;
+  const quantity = t => {
+    const s2 = String(t);
+    if (/[A-Za-z]-?\d/.test(s2)) return false;            /* V1, C5, IL-6 — a name */
+    FIG.lastIndex = 0;
+    const hits = [];
+    for (let m; (m = FIG.exec(s2)); ) hits.push([m[0], m.index]);
+    if (hits.some(h => /^\d/.test(h[0]))) return true;
+    if (hits.some(h => UNIT.test(s2.slice(h[1] + h[0].length)))) return true;
+    for (let i = 0; i + 1 < hits.length; i++)
+      if (RANGE.test(s2.slice(hits[i][1] + hits[i][0].length, hits[i + 1][1]))) return true;
+    return false;
+  };
+  /* Can this option be read on its own, or only as the answer to the one
+     question it was written for? Worked out here from scratch rather than by
+     asking the engine, for the same reason the quantity rule is: a test that
+     borrows the engine's definition can never disagree with it, which is how
+     the dialysis question survived a passing suite.
+
+     The tell is a lead-in that points back at a question: a bare verdict
+     ("no, operating on the eye falls outside their scope"), a subordinating
+     conjunction ("because of their size"), or a bare subject or adverb where a
+     definition would name a thing ("it progresses without remission over ten
+     to twenty-five years"). Two or three words are a gloss, not a clause —
+     "post-" means "after, behind" and "mostly T cells" is an answer anyone can
+     read — so the loose openers only count in something sentence-length. */
+  const VERDICT = /^\s*(?:yes|no)\s*(?:[,;:.—–-]|$)/i;
+  const SUBORD = /^\s*(?:because|since|when|whenever|while|if|unless|although|though)\b/i;
+  const LOOSE = /^\s*(?:it|they|he|she|we|you|there|only|usually|often|always|never|rarely|mostly|typically)\b/i;
+  const standalone = t => {
+    const s2 = String(t).replace(/<[^>]+>/g, '').trim();
+    if (VERDICT.test(s2)) return 'verdict';
+    if (SUBORD.test(s2)) return 'clause';
+    if (LOOSE.test(s2) && s2.split(/\s+/).length > 3) return 'clause';
+    return 'phrase';
+  };
+  {
+    let mixed = '', clauseQs = 0;
+    for (const d of DECKS) {
+      for (let r = 0; r < 6; r++) {
+        for (const q of autoQuestions(d)) {
+          if (!q.choices.includes(q.card.def)) continue;      /* forward only */
+          const want = standalone(q.card.def);
+          if (want !== 'phrase') clauseQs++;
+          for (const ch of q.choices) {
+            if (standalone(ch) === want || mixed) continue;
+            mixed = `${d.id} / "${q.card.term}": the answer is a ${want} but ` +
+                    `"${ch}" is a ${standalone(ch)}`;
+          }
+        }
+      }
+    }
+    check(`[${label}] question-bound answers are still being asked`, clauseQs > 20, `only ${clauseQs}`);
+    check(`[${label}] every option stands alone, or none of them does`, !mixed, mixed);
+  }
+
   check(`[${label}] the engine exposes a similarity measure`, typeof sim === 'function');
 
   /* ---- value answers ----
@@ -2183,16 +2277,59 @@ function suite(s, label, srcCss) {
             if (!numsOf(ch) && !shapeMismatch)
               shapeMismatch = `${d.id} / "${q.card.term}": wrong answer "${ch}" carries no figure`;
             if (numsOf(ch) === numsOf(q.card.def) && !sameNumbers)
-              sameNumbers = `${d.id} / "${q.card.term}": "${ch}" repeats the right answer's figures`;
-            const k = String(ch).toLowerCase().replace(/\s+/g, ' ').replace(/[.,;]+$/, '').trim();
-            if (realDef.has(k) && !trueDecoy)
-              trueDecoy = `${d.id} / "${q.card.term}": "${ch}" is a real definition elsewhere`;
+              sameNumbers = `${d.id} / "${q.card.term}": option "${ch}" repeats the right answer's figures`;
+          }
+        }
+      }
+    }
+    /* The "never true somewhere else" guarantee belongs on the MANUFACTURED
+       sets, so it is checked against valueDecoys directly rather than against
+       whatever a question ended up offering. A value answer may now fall back
+       to sibling definitions out of the deck when its figures cannot be moved
+       three distinct ways — "99.9% of the sequence is identical between any two
+       people" offered against "3.2 billion bits of information" is two real
+       facts about the genome, one of which answers the question, which is how
+       every other question in the app works. Reading the assembled choices
+       instead called that a broken guarantee. */
+    const norm = x => String(x).toLowerCase().replace(/\s+/g, ' ').replace(/[.,;]+$/, '').trim();
+    for (const d of DECKS) {
+      for (const c of (d.cards || [])) {
+        if (!c.def || !s.valueAnswer(c.def)) continue;
+        for (let r = 0; r < 4 && !(trueDecoy && sameNumbers); r++) {
+          for (const made of (s.valueDecoys(c.def, 3) || [])) {
+            if (realDef.has(norm(made)) && !trueDecoy)
+              trueDecoy = `${d.id} / "${c.term}": manufactured "${made}" is a real definition elsewhere`;
+            if (numsOf(made) === numsOf(c.def) && !sameNumbers)
+              sameNumbers = `${d.id} / "${c.term}": manufactured "${made}" repeats the answer's figures`;
           }
         }
       }
     }
     check(`[${label}] value answers are actually being asked`, valueQs > 40, `only ${valueQs}`);
     check(`[${label}] a value answer's wrong answers are values too`, !shapeMismatch, shapeMismatch);
+
+    /* The same rule again, judged independently of what the engine thinks a
+       value is. This is the check that would have caught the dialysis question:
+       "four to eight hours" against three paragraphs about kidney function. */
+    {
+      let mixed = '', quantityQs = 0;
+      for (const d of DECKS) {
+        for (let r = 0; r < 6; r++) {
+          for (const q of autoQuestions(d)) {
+            if (!q.choices.includes(q.card.def)) continue;      /* forward only */
+            const want = quantity(q.card.def);
+            if (want) quantityQs++;
+            for (const ch of q.choices) {
+              if (quantity(ch) === want || mixed) continue;
+              mixed = `${d.id} / "${q.card.term}": answer ${want ? 'is' : 'is not'} a quantity ` +
+                      `but "${ch}" ${want ? 'is not' : 'is'}`;
+            }
+          }
+        }
+      }
+      check(`[${label}] quantity answers are being asked`, quantityQs > 40, `only ${quantityQs}`);
+      check(`[${label}] every option is a quantity, or none of them is`, !mixed, mixed);
+    }
     check(`[${label}] no manufactured value repeats the right answer's figures`, !sameNumbers, sameNumbers);
     check(`[${label}] no manufactured value is true somewhere else`, !trueDecoy, trueDecoy);
   }
@@ -3264,13 +3401,26 @@ function suite(s, label, srcCss) {
      nothing to add — and an abbreviation IS its expansion. So both are exempt,
      and what is left is ordinary terms, where one word is never enough. Two is
      the floor rather than something more ambitious: "Clavicle — the collarbone"
-     is a good card, and a rule that forced it to grow would be churn. */
+     is a good card, and a rule that forced it to grow would be churn.
+
+     FACT CARDS ARE EXEMPT TOO, added 2026-12-01. The defect this rule exists to
+     catch is a TERM glossed with another name, where the reader who did not know
+     the first will not know the second. A fact card has no term — it has a
+     question — and the answer to a question is sometimes one word. "What the
+     sodium-potassium pump requires a constant supply of" is answered by "ATP",
+     and there is nothing to add to that.
+
+     The rule did fire on nine such cards in the nervous system decks, and the
+     expansions written to satisfy it were padding. His instruction: "if an
+     answer is one word and it's the correct answer, then you can just leave it,
+     adding more words to an answer that only needs one word is doing work we
+     don't need to." */
   const partLike = t => /\/|^-|-$/.test(t);
   const abbrevLike = t => { const first = String(t).split(',')[0].trim();
     return first.length <= 5 && !/\s/.test(first); };
   const thin = [];
   for (const d of DECKS) for (const c of d.cards) {
-    if (partLike(c.term) || abbrevLike(c.term)) continue;
+    if (c.fact || partLike(c.term) || abbrevLike(c.term)) continue;
     if (String(c.def).trim().split(/\s+/).length < 2)
       thin.push(`${d.id} / "${c.term}" — defined only as "${c.def}"`);
   }
