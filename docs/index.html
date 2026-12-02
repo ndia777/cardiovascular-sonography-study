@@ -741,13 +741,37 @@
     color:inherit;font:inherit;border-radius:var(--radius) var(--radius) 0 0}
   /* Accent, because this is the same kind of small standing label as the one
      over a deck name. Not the teal, which means the current chapter and
-     nothing else. */
-  .resumetag{display:block;margin-top:10px;font-size:12px;font-weight:600;
-    color:var(--accent);letter-spacing:.01em}
-  .modereset{background:none;border:0;border-top:1px solid var(--line);
-    padding:9px 16px;text-align:left;font-size:12px;color:var(--dim);
+     nothing else. A filled chip rather than a coloured line of text, since
+     picking the round back up is the point of the card and a caption does
+     not look pressable. The fill is a tint of the accent over whatever sits
+     underneath, not a solid accent with fixed ink: the dark ink that reads on
+     a dark theme's accent vanishes on a light theme's, and a tint lands
+     correctly on both .card and the .hot card's .card2.
+
+     Qualified with .mode, which is why the accent was not showing before:
+     .resumetag is a span inside the card, so the earlier .mode span rule
+     above outranked a bare .resumetag on specificity and painted it --dim.
+     The chip needs .mode .resumetag to win. */
+  .mode .resumetag{display:inline-block;margin-top:11px;padding:4px 11px;
+    border-radius:999px;font-size:12px;font-weight:650;letter-spacing:.01em;
+    color:var(--accent);
+    background:color-mix(in srgb,var(--accent) 14%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+  @media (hover: hover){ .modego:hover .resumetag{
+    background:color-mix(in srgb,var(--accent) 22%,transparent);
+    border-color:var(--accent)} }
+  /* Start over gets a filled strip, so it reads as the card's footer button
+     rather than a line of small print under it, but stays neutral grey
+     against the accent chip above: it is the escape hatch, not the
+     invitation. The wash is mixed from --text so it tells against --card and
+     --card2 alike. */
+  .modereset{background:color-mix(in srgb,var(--text) 7%,transparent);
+    border:0;border-top:1px solid var(--line);
+    padding:10px 16px;text-align:left;font-size:12px;font-weight:600;
+    color:var(--text);
     border-radius:0 0 var(--radius) var(--radius);transition:.13s}
-  @media (hover: hover){ .modereset:hover{color:var(--text);background:var(--card2)} }
+  @media (hover: hover){ .modereset:hover{
+    background:color-mix(in srgb,var(--text) 13%,transparent)} }
 
   /* ---- shared session chrome ---- */
   /* The progress bar takes the slack, so the row fits any label — until a
@@ -759,13 +783,14 @@
   .prog{flex:1;min-width:64px;height:5px;background:var(--card2);border-radius:3px;overflow:hidden}
   .prog i{display:block;height:100%;background:var(--now);transition:width .3s}
   /* "Start over" at the end of the session bar, after the count, because the
-     count is the thing it resets. Dim like the rest of the bar's chrome, since
-     it is an escape hatch and not something to invite. Underlined where .back
-     is not: at the page edge a line of dim text reads as a control, but in the
-     middle of a bar of dim text it needs the hint. */
-  .redo{border:0;background:none;padding:0;color:var(--dim);font-size:13px;
-    text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
-  @media (hover: hover){ .redo:hover{color:var(--text);text-decoration-color:var(--dim)} }
+     count is the thing it resets. A pill, borrowing the .lpage chip the app
+     already uses, because an underline in the middle of a bar of dim text was
+     too quiet to read as a control. Dim rather than coloured even so, since it
+     is an escape hatch and not something to invite. */
+  .redo{border:1px solid var(--line);background:var(--card2);
+    padding:4px 11px;border-radius:999px;color:var(--dim);
+    font-size:12px;font-weight:600;text-decoration:none;transition:.13s}
+  @media (hover: hover){ .redo:hover{color:var(--text);border-color:var(--dim)} }
 
   /* ---- flashcards ---- */
   .fc{background:var(--card);border:1px solid var(--line);border-radius:16px;
