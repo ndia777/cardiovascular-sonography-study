@@ -739,27 +739,39 @@
   .mode.resumable{padding:0;display:flex;flex-direction:column}
   .modego{flex:1;background:none;border:0;padding:16px;text-align:left;
     color:inherit;font:inherit;border-radius:var(--radius) var(--radius) 0 0}
-  /* Accent, because this is the same kind of small standing label as the one
-     over a deck name. Not the teal, which means the current chapter and
-     nothing else. A filled chip rather than a coloured line of text, since
-     picking the round back up is the point of the card and a caption does
-     not look pressable. The fill is a tint of the accent over whatever sits
-     underneath, not a solid accent with fixed ink: the dark ink that reads on
-     a dark theme's accent vanishes on a light theme's, and a tint lands
-     correctly on both .card and the .hot card's .card2.
+  /* Neutral, mixed from --text. It used to be the accent, which reads as a
+     red on the default theme, and red carries a warning that a half-finished
+     round has not earned: coming back to it is the ordinary thing to do, not
+     a problem to be dealt with. Nicholas asked for neutral on 2026-12-05.
+     Not the teal either, which means the current chapter and nothing else.
 
-     Qualified with .mode, which is why the accent was not showing before:
+     A filled chip rather than a coloured line of text, since picking the
+     round back up is the point of the card and a caption does not look
+     pressable. The fill is a tint over whatever sits underneath, not a solid
+     with fixed ink: a tint lands correctly on both .card and the .hot card's
+     .card2, and mixing from --text rather than a literal grey keeps it
+     legible on the light themes and on all eleven palettes, whatever their
+     accent happens to be.
+
+     It still outweighs the Start over strip below it, which is a bare 7%
+     wash of the same colour with no border at all. Both now being neutral,
+     the ranking rests on the border and on a fill more than twice as strong,
+     not on hue: the chip is the invitation and the strip is the escape
+     hatch. The two percentages are a pair, so moving one means looking at
+     the other.
+
+     Qualified with .mode, which is why the chip was not showing before:
      .resumetag is a span inside the card, so the earlier .mode span rule
      above outranked a bare .resumetag on specificity and painted it --dim.
      The chip needs .mode .resumetag to win. */
   .mode .resumetag{display:inline-block;margin-top:11px;padding:4px 11px;
     border-radius:999px;font-size:12px;font-weight:650;letter-spacing:.01em;
-    color:var(--accent);
-    background:color-mix(in srgb,var(--accent) 14%,transparent);
-    border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+    color:var(--text);
+    background:color-mix(in srgb,var(--text) 16%,transparent);
+    border:1px solid color-mix(in srgb,var(--text) 42%,transparent)}
   @media (hover: hover){ .modego:hover .resumetag{
-    background:color-mix(in srgb,var(--accent) 22%,transparent);
-    border-color:var(--accent)} }
+    background:color-mix(in srgb,var(--text) 24%,transparent);
+    border-color:color-mix(in srgb,var(--text) 65%,transparent)} }
   /* Start over gets a filled strip, so it reads as the card's footer button
      rather than a line of small print under it, but stays neutral grey
      against the accent chip above: it is the escape hatch, not the
