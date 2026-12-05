@@ -1175,6 +1175,14 @@
   .eg{color:var(--accent);font-weight:650}
   /* names the category Recall is asking for, where the term declares one */
   .asks{color:var(--accent);font-weight:650}
+  /* The label a definition opens with, where it names the thing being defined
+     before describing it. First use is the cranial nerve numbering: a
+     definition reading "cranial nerve VII, both sensory and motor, involved
+     with taste…" is really a label and then a description, and running them
+     together in one weight buried the half that identifies the nerve.
+     Same treatment as .eg and .asks, since all three are a coloured lead-in
+     to prose rather than a word being emphasised inside it. */
+  .lead{color:var(--accent);font-weight:650}
   .note{display:block;margin-top:6px;font-size:12.5px;color:var(--warn);line-height:1.5}
   /* the arithmetic behind a dosage step: shown every time, so it stays quiet
      and unflagged, unlike .note which exists to raise an eyebrow */
@@ -28515,10 +28523,22 @@ const byAdded = (a, b) => String(a.added || '9999-99-99').localeCompare(String(b
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* Definitions read as prose, so a trailing "Example: …" gets its own line and a
-   label. Applied AFTER escaping, so the <br> is the only markup that survives.
-   Used where a definition is read (recall, flashcards, review) — not in
-   multiple-choice options or matching tiles, which stay compact. */
-const defHtml = s => esc(s).replace(/\s*Example:\s*/g, '<br><span class="eg">Example:</span> ');
+   label. Applied AFTER escaping, so the spans and the <br> are the only markup
+   that survives. Used where a definition is read (recall, flashcards, review)
+   — not in multiple-choice options or matching tiles, which stay compact.
+
+   CRANIAL_NERVE picks out the label a definition opens with, so "cranial nerve
+   VII, both sensory and motor, involved with taste…" shows which nerve it is
+   before what it does. Anchored to the start and closed with \b, so it marks
+   the lead-in only: "the severing of the tenth cranial nerve" is prose about a
+   nerve rather than a label, and is left alone, as is the other wording in use
+   app-wide, "the seventh pair of cranial nerves, mixed, …". The numeral class
+   is literally I, V and X, so a definition opening "cranial nerve injury…"
+   cannot match. Twelve cards carry this today, all in Ch. 7.1. */
+const CRANIAL_NERVE = /^cranial nerve [IVX]+\b/i;
+const defHtml = s => esc(s)
+  .replace(CRANIAL_NERVE, m => `<span class="lead">${m}</span>`)
+  .replace(/\s*Example:\s*/g, '<br><span class="eg">Example:</span> ');
 const deckById = id => DECKS.find(d => d.id === id);
 
 let view = { screen:'home', deck:null, mode:null };
