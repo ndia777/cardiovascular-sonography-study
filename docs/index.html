@@ -28529,13 +28529,22 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
    CRANIAL_NERVE picks out the label a definition opens with, so "cranial nerve
    VII, both sensory and motor, involved with taste…" shows which nerve it is
-   before what it does. Anchored to the start and closed with \b, so it marks
-   the lead-in only: "the severing of the tenth cranial nerve" is prose about a
-   nerve rather than a label, and is left alone, as is the other wording in use
-   app-wide, "the seventh pair of cranial nerves, mixed, …". The numeral class
-   is literally I, V and X, so a definition opening "cranial nerve injury…"
-   cannot match. Twelve cards carry this today, all in Ch. 7.1. */
-const CRANIAL_NERVE = /^cranial nerve [IVX]+\b/i;
+   before what it does. Two courses name the same twelve nerves in their own
+   wording, so the rule carries both: the Roman numeral form of medical
+   terminology, and the ordinal form of anatomy, "the seventh pair of cranial
+   nerves, mixed, …". Trochlear and trigeminal slip an aside into that phrase
+   ("the fourth and smallest pair"), so one is allowed between the ordinal and
+   the noun.
+
+   Anchored to the start and closed with \b, so it marks a lead-in label only.
+   Left alone, correctly: "the severing of the tenth cranial nerve" is prose
+   about a nerve, "twelve pairs of cranial nerves and thirty-one pairs of spinal
+   nerves" is a count, and "the nerves branching from the central nervous
+   system, namely the cranial nerves…" is a definition of the division rather
+   than of one nerve. The numeral class is literally I, V and X, so a definition
+   opening "cranial nerve injury…" cannot match either. Twenty-four cards carry
+   this today, the twelve in Ch. 7.1 and the twelve in Ch. 11.6. */
+const CRANIAL_NERVE = /^(?:cranial nerve [IVX]+|the (?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)(?: and (?:smallest|largest))? pair of cranial nerves)\b/i;
 const defHtml = s => esc(s)
   .replace(CRANIAL_NERVE, m => `<span class="lead">${m}</span>`)
   .replace(/\s*Example:\s*/g, '<br><span class="eg">Example:</span> ');
