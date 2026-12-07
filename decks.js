@@ -29,7 +29,6 @@ window.DECKS = [
 {
   id: 'mt1-roots',
   group: 'Chapter 1 — Word Parts',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -63,7 +62,7 @@ window.DECKS = [
       note: 'pneumon/o and pulmon/o both mean lung — a good example of two roots sharing one meaning.' },
     { term: 'ten/o',     def: 'tendon' },
     { term: 'thorac/o',  def: 'chest' },
-    { term: 'tonsill/o', def: 'tonsils' }
+    { term: 'tonsill/o', def: 'tonsils' },
   ],
   questions: [
     { q: 'Which statement about word roots is TRUE?',
@@ -116,14 +115,12 @@ window.DECKS = [
         'A combining form',
         'An adjectival suffix'
       ], answer: 0,
-      why: 'Contrast with "unique" terms like virus or toxin, which are solid words that simply cannot be broken into elements.' }
-  ]
+      why: 'Contrast with "unique" terms like virus or toxin, which are solid words that simply cannot be broken into elements.' },
+  ],
 },
-
 {
   id: 'mt1-suffixes',
   group: 'Chapter 1 — Word Parts',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -157,7 +154,7 @@ window.DECKS = [
     { term: '-ac, -al, -ar, -ary, -ic, -ous', def: 'pertaining to (adjectival suffixes)',
       note: 'There are 28 of these. Full list: -ac, -al, -an, -ar, -ary, -eal, -ical, -ial, -ic, -ine, -ior, -ory, -ous, -tic.' },
     { term: '-a, -um, -y, -e, -us', def: 'noun endings (turn the root into a noun)',
-      note: 'e.g. crani- (skull) + -um = cranium.' }
+      note: 'e.g. crani- (skull) + -um = cranium.' },
   ],
   questions: [
     { q: 'A suffix that produces a term describing a symptom or SIGN of a disease process is classified as:',
@@ -183,14 +180,12 @@ window.DECKS = [
 
     { q: 'Which term means "abnormal narrowing"?',
       choices: ['-stenosis', '-sclerosis', '-malacia', '-necrosis'], answer: 0,
-      why: 'Worth locking in for sonography: aortic stenosis = narrowed valve, atherosclerosis = hardening.' }
-  ]
+      why: 'Worth locking in for sonography: aortic stenosis = narrowed valve, atherosclerosis = hardening.' },
+  ],
 },
-
 {
   id: 'mt1-prefixes',
   group: 'Chapter 1 — Word Parts',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -219,7 +214,7 @@ window.DECKS = [
     { term: 'pre-',           def: 'before' },
     { term: 'post-',          def: 'after, behind' },
     { term: 'sub-',           def: 'under, less or below' },
-    { term: 'super-, supra-', def: 'above or excessive' }
+    { term: 'super-, supra-', def: 'above or excessive' },
   ],
   questions: [
     { q: 'Which is TRUE of prefixes?',
@@ -250,14 +245,12 @@ window.DECKS = [
 
     { q: 'A patient chart says the finding is "supracostal." Where is it?',
       choices: ['Above or outside the ribs', 'Below the ribs', 'Between the ribs', 'Behind the sternum'], answer: 0,
-      why: 'supra- = above; cost/o = rib. Compare intercostal (between the ribs) — the space you count for V1 and V2 electrodes.' }
-  ]
+      why: 'supra- = above; cost/o = rib. Compare intercostal (between the ribs) — the space you count for V1 and V2 electrodes.' },
+  ],
 },
-
 {
   id: 'mt1-terms',
   group: 'Chapter 1 — Word Parts',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -322,7 +315,7 @@ window.DECKS = [
     { term: 'tonsillitis',      def: 'inflammation of the tonsils' },
     { term: 'trauma',           def: 'a wound or injury' },
     { term: 'triage',           def: 'medical screening of patients to determine relative priority of need and proper place of treatment' },
-    { term: 'viral',            def: 'pertaining to a virus' }
+    { term: 'viral',            def: 'pertaining to a virus' },
   ],
   questions: [
     { q: 'A patient reports a headache and rates it 7/10. The nurse records a temperature of 101.4°F. Which is the SIGN?',
@@ -376,14 +369,12 @@ window.DECKS = [
 
     { q: 'The plural of "vertebra" is:',
       choices: ['vertebrae', 'vertebras', 'vertebri', 'vertebrices'], answer: 0,
-      why: 'Singular -a becomes plural -ae (bursa → bursae).' }
-  ]
+      why: 'Singular -a becomes plural -ae (bursa → bursae).' },
+  ],
 },
-
 {
   id: 'mt2-parts',
   group: 'Chapter 2 — Body Structure',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -425,14 +416,12 @@ window.DECKS = [
     { term: '-ior',      def: 'pertaining to (as in anterior and posterior)' },
     { term: '-eal',      def: 'pertaining to (as in retroperitoneal)' },
     { term: '-plasm',    def: 'formative material of cells' },
-    { term: '-tics',     def: 'pertaining to (as in genetics)' }
-  ]
+    { term: '-tics',     def: 'pertaining to (as in genetics)' },
+  ],
 },
-
 {
   id: 'mt2-terms',
   group: 'Chapter 2 — Body Structure',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -548,7 +537,7 @@ window.DECKS = [
     { term: 'graft versus host disease', def: 'the rejection that can follow when transplanted stem cells come from another individual' },
     { term: 'gene',             def: 'the fundamental physical and functional unit of heredity, controlling hereditary disease and physical traits such as hair, skin and eye colour' },
     { term: 'genetics',         def: 'the study of how genes pass from parents to their children, and the part genes play in health and disease' },
-    { term: 'geneticist',       def: 'a specialist in genetics' }
+    { term: 'geneticist',       def: 'a specialist in genetics' },
   ],
   questions: [
     { q: 'A patient develops a wound infection three days after being admitted to the hospital. This is best described as:',
@@ -597,14 +586,12 @@ window.DECKS = [
 
     { q: 'Which gland type secretes hormones directly into the bloodstream with no ducts?',
       choices: ['Endocrine', 'Exocrine', 'Both', 'Neither'], answer: 0,
-      why: 'endo- = within. Exocrine (exo- = outside) uses ducts — sweat and salivary glands.' }
-  ]
+      why: 'endo- = within. Exocrine (exo- = outside) uses ducts — sweat and salivary glands.' },
+  ],
 },
-
 {
   id: 'mt2-overview',
   group: 'Chapter 2 — Body Structure',
-
   added: '2026-07-31',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -793,7 +780,7 @@ window.DECKS = [
     /* ---- abbreviations ---- */
     { term: 'GP', def: 'general practitioner' },
     { term: 'HD', def: 'Huntington’s disease' },
-    { term: 'PA', def: 'physician assistant' }
+    { term: 'PA', def: 'physician assistant' },
   ],
   questions: [
     { q: 'Which plane divides the body into EQUAL left and right halves?',
@@ -909,8 +896,8 @@ window.DECKS = [
         'They are two names for the same document',
         'Only a living will applies to end-of-life care'
       ], answer: 0,
-      why: 'Both are advance directives. A DNR order is narrower still — it addresses CPR specifically.' }
-  ]
+      why: 'Both are advance directives. A DNR order is narrower still — it addresses CPR specifically.' },
+  ],
 },
 
 /* The two instructor study guides are Q-and-A sheets: each line poses a prompt
@@ -919,9 +906,9 @@ window.DECKS = [
    chapter, because being asked the way the exam will ask is the point. */
 {
   id: 'mt1-guide',
+  group: 'Chapter 1 — Word Parts',
   exam: true,
   retired: true,
-  group: 'Chapter 1 — Word Parts',
   added: '2026-08-05',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -960,7 +947,7 @@ window.DECKS = [
     { term: 'melanosis', def: 'any condition of unusual deposits of black pigment',
       note: 'melan/o means black and -osis means abnormal condition.' },
     { term: 'poliomyelitis', def: 'a viral infection of the gray nerve tissue of the spinal cord' },
-    { term: 'dys-', def: 'bad, painful, difficult, or abnormal' }
+    { term: 'dys-', def: 'bad, painful, difficult, or abnormal' },
   ],
   questions: [
     { q: 'Pain is classified as which of these?',
@@ -989,15 +976,14 @@ window.DECKS = [
         'Yellow discoloration of the skin from excess bilirubin',
         'Unusual deposits of black pigment',
         'Discharge of pus from a wound'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
-
 {
   id: 'mt2-guide',
+  group: 'Chapter 2 — Body Structure',
   exam: true,
   retired: true,
-  group: 'Chapter 2 — Body Structure',
   added: '2026-08-05',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -1055,7 +1041,7 @@ window.DECKS = [
     { term: 'proximal', def: 'nearest the midline, or the beginning of a body structure',
       note: 'The opposite of distal.' },
     { term: 'distal', def: 'farthest from the midline, or the beginning of a body structure',
-      note: 'The opposite of proximal.' }
+      note: 'The opposite of proximal.' },
   ],
   questions: [
     { q: 'Hyperplasia and hypertrophy both enlarge a tissue. What is the difference?',
@@ -1098,8 +1084,8 @@ window.DECKS = [
       why: 'Endo- is within: the secretion goes straight into the bloodstream. Exo- is outward, through a duct — sweat, saliva, tears.' },
 
     { q: 'Which cavity contains the major organs of digestion?',
-      choices: ['The abdominal cavity', 'The thoracic cavity', 'The pelvic cavity', 'The spinal cavity'], answer: 0 }
-  ]
+      choices: ['The abdominal cavity', 'The thoracic cavity', 'The pelvic cavity', 'The spinal cavity'], answer: 0 },
+  ],
 },
 
 /* Built from the Chapter 12 lecture slides, which carry an all-rights-reserved
@@ -1138,7 +1124,7 @@ window.DECKS = [
     { term: 'urtic/o', def: 'rash, hives' },
     { term: 'cry/o', def: 'cold' },
     { fact: true, term: 'Two roots that both mean skin', def: 'cutane/o and derm/o (dermat/o)' },
-    { fact: true, term: 'Two roots that both mean nail', def: 'onych/o and ungu/o' }
+    { fact: true, term: 'Two roots that both mean nail', def: 'onych/o and ungu/o' },
   ],
   questions: [
     { q: 'Onychomycosis breaks down into which parts?',
@@ -1168,8 +1154,8 @@ window.DECKS = [
 
     { q: 'Cryosurgery destroys tissue by which means?',
       choices: ['Freezing', 'Burning', 'An electric spark', 'A chemical solution'], answer: 0,
-      why: 'cry/o is cold.' }
-  ]
+      why: 'cry/o is cold.' },
+  ],
 },
 
 /* Chapter 12 runs to roughly 200 terms, which is more than one Recall sitting
@@ -1265,10 +1251,9 @@ window.DECKS = [
         'The band of epidermis attached to the nail surface',
         'The part of the nail not attached to the bed underneath'
       ], answer: 0,
-      why: 'Those describe the nail bed, the cuticle and the free edge.' }
-  ]
+      why: 'Those describe the nail bed, the cuticle and the free edge.' },
+  ],
 },
-
 {
   id: 'mt12-glands-hair-nails',
   group: 'Chapter 12 — The Integumentary System',
@@ -1346,10 +1331,9 @@ window.DECKS = [
         'A comedo appears only on the face',
         'They are two names for the same lesion'
       ], answer: 0,
-      why: 'A whitehead is a closed comedo, a blackhead an open one. Neither is infected — that is what separates them from a pustule.' }
-  ]
+      why: 'A whitehead is a closed comedo, a blackhead an open one. Neither is infected — that is what separates them from a pustule.' },
+  ],
 },
-
 {
   id: 'mt12-lesions',
   group: 'Chapter 12 — The Integumentary System',
@@ -1451,10 +1435,9 @@ window.DECKS = [
         'A crack-like break in the surface',
         'An accidental puncture from a used needle'
       ], answer: 0,
-      why: 'Also called a decubitus ulcer or bedsore. The others are an abrasion, a fissure and a needlestick injury.' }
-  ]
+      why: 'Also called a decubitus ulcer or bedsore. The others are an abrasion, a fissure and a needlestick injury.' },
+  ],
 },
-
 {
   id: 'mt12-conditions',
   group: 'Chapter 12 — The Integumentary System',
@@ -1593,10 +1576,9 @@ window.DECKS = [
         'Thickened, hardened connective tissue',
         'Dry, thickened, scaly skin over the whole body'
       ], answer: 0,
-      why: 'Those describe rosacea, scleroderma and ichthyosis.' }
-  ]
+      why: 'Those describe rosacea, scleroderma and ichthyosis.' },
+  ],
 },
-
 {
   id: 'mt12-procedures',
   group: 'Chapter 12 — The Integumentary System',
@@ -1651,7 +1633,7 @@ window.DECKS = [
     { term: 'SCC', def: 'squamous cell carcinoma' },
     { term: 'SLE', def: 'systemic lupus erythematosus' },
     { term: 'SPF', def: 'sun protection factor' },
-    { term: 'NF', def: 'necrotizing fasciitis' }
+    { term: 'NF', def: 'necrotizing fasciitis' },
   ],
   questions: [
     { q: 'Mohs surgery is distinctive because:',
@@ -1699,14 +1681,22 @@ window.DECKS = [
         'Basal cell carcinoma, sebaceous cell carcinoma, malignant melanoma',
         'Benign cell carcinoma, squamous cell carcinoma, malignant mole',
         'Basal cell carcinoma, squamous cell carcinoma, molluscum'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
 
 /* ─────────────────────────  BIO101 · ANATOMY & PHYSIOLOGY 1  ─────────────── */
 
 {
-  id: "bio-ch3",
+  id: 'bio-ch3',
+  group: 'Chapter 3 — Cells',
+  exam: true,
+  retired: true,
+  added: '2026-07-30',
+  termNo: 1,
+  course: 'BIO101 · Anatomy & Physiology 1',
+  title: 'Ch. 3 — Cells: Study Guide',
+  source: 'Chapter 3 — study guide slides and course notes',
   /* Percentages of the figure box. Two structures take a leader out to legible
      space: the nucleolus, because anything sitting inside the nucleus lands too
      close to the nucleus dot to be a separate target, and the cytoskeleton,
@@ -1733,88 +1723,79 @@ window.DECKS = [
       { id: 'Cytoskeleton', x: 27, y: 47.4, to: [21.2, 43.1], about: 'the protein framework that holds the cell’s shape and moves organelles about' },
     ],
   },
-  exam: true,
-  retired: true,
-  group: 'Chapter 3 — Cells',
-
-  added: "2026-07-30",
-  termNo: 1,
-  course: "BIO101 · Anatomy & Physiology 1",
-  title: "Ch. 3 — Cells: Study Guide",
-  source: "Chapter 3 — study guide slides and course notes",
   cards: [
-    {"term":"Nucleus","def":"the innermost control center, enclosed by a double-layered nuclear envelope"},
-    {"term":"Nuclear envelope","def":"the thin double membrane (inner + outer lipid bilayer) enclosing the nucleus"},
-    {"term":"Nucleolus","def":"small dense body of RNA and protein with NO membrane — the site of ribosome production"},
-    {"term":"Chromatin","def":"extremely long DNA molecules complexed with proteins, wound like thread around spools"},
-    {"term":"Cytoplasm","def":"the cell contents holding the organelles, suspended in a liquid called cytosol"},
-    {"term":"Cytosol","def":"the liquid in which the cytoplasmic organelles are suspended"},
-    {"term":"Cell membrane","def":"the thin, flexible, elastic outermost limit of the cell separating the two major fluid compartments"},
-    {"term":"Phospholipid bilayer","def":"the double layer of phospholipid molecules forming the basic framework of the cell membrane"},
-    {"term":"Ribosomes","def":"tiny spherical structures of protein and RNA that SYNTHESIZE proteins"},
-    {"term":"Rough ER","def":"endoplasmic reticulum studded with ribosomes — makes PROTEINS"},
-    {"term":"Smooth ER","def":"endoplasmic reticulum with no ribosomes — makes FATS (lipids)"},
-    {"term":"Vesicles","def":"membranous sacs that store or transport substances within a cell or between cells"},
-    {"term":"Golgi apparatus","def":"a stack of 5–8 flattened sacs (cisternae) that refines, packages and transports proteins"},
-    {"term":"Mitochondria","def":"the \"powerhouse\" — produces ATP by cellular respiration"},
-    {"term":"ATP","def":"adenosine triphosphate — the cell’s energy currency, supplied by mitochondria"},
-    {"term":"Lysosomes","def":"the \"garbage disposals\" — enzymes inside dismantle cellular debris"},
-    {"term":"Autophagy","def":"literally \"eating self\" — the process by which lysosomes break down the cell’s own debris"},
-    {"term":"Cilia","def":"motile extensions of the cell membrane that beat in a coordinated wave, driving mucus along the respiratory tract and moving an egg toward the uterus","note":"Built from nine groups of three microtubules, the same as a flagellum."},
-    {"term":"Flagellum","def":"a motile extension of the cell membrane that whips to move the WHOLE cell","note":"The sperm tail is the only flagellum in the human body, and a cell has just one."},
-    {"term":"Cytoskeleton","def":"the supporting framework inside the cell, built from thread-like microfilaments, microtubules and intermediate filaments"},
-    {"term":"Centrioles","def":"build the spindle fibres during cell division, which drag the chromosomes into the daughter cells"},
-    {"term":"Selectively permeable","def":"describing a barrier that lets some substances through while blocking others","note":"This is the property that lets the cell membrane regulate entry and exit."},
-    {"fact":true,"term":"What the bilayer admits","def":"lipid-soluble substances cross freely; water-soluble ones cannot and need a channel or carrier"},
-    {"fact":true,"term":"Cell size","def":"measured in micrometers"},
-    {"fact":true,"term":"Faulty ion channels","def":"channel mutations can disturb heart rhythm, impair hearing, or cause cystic fibrosis"},
-    {"term":"Cystic fibrosis","def":"caused by abnormal chloride channels — thick mucus, breathing difficulty, a clogged pancreas and salty sweat"},
-    {"term":"Differentiated","def":"describing a cell that has taken on specialized characteristics"},
-    {"term":"Receptors (membrane protein)","def":"respond to extracellular signals"},
-    {"fact":true,"term":"Pores, channels & carriers","def":"transport small molecules and ions across the membrane","note":"They also transduce signals."},
-    {"term":"Enzymes (membrane protein)","def":"catalyze chemical reactions"},
-    {"term":"Cell surface proteins","def":"establish \"self\" — cellular identity"},
-    {"term":"Cellular adhesion molecules","def":"enable cells to stick to each other"},
-    {"term":"Diffusion","def":"PASSIVE — molecules move through the bilayer from higher to lower concentration. Energy: molecular motion. Example: O₂/CO₂ exchange in the lungs"},
-    {"term":"Facilitated diffusion","def":"PASSIVE — \"helped diffusion\"; ions use channels or carrier proteins to move high → low. Example: glucose entering a cell"},
-    {"term":"Osmosis","def":"PASSIVE — water moves through aquaporins/the bilayer toward the solution with more impermeant solute. Example: distilled water entering a cell"},
-    {"term":"Filtration","def":"PASSIVE — smaller molecules forced through porous membranes from high to low PRESSURE. Energy: hydrostatic pressure. Example: molecules leaving blood capillaries"},
-    {"term":"Active transport","def":"ACTIVE (ATP) — carrier molecules move substances from LOWER to HIGHER concentration, against the gradient"},
-    {"term":"Endocytosis","def":"ACTIVE (ATP) — particles too large to diffuse are brought in by a vesicle that forms from the cell membrane"},
-    {"term":"Pinocytosis","def":"ACTIVE (ATP) — \"cell drinking\"; the membrane engulfs droplets of liquid with dissolved solutes"},
-    {"term":"Phagocytosis","def":"ACTIVE (ATP) — \"cell eating\"; the membrane engulfs SOLID particles. Example: a white blood cell engulfing bacteria"},
-    {"term":"Receptor-mediated endocytosis","def":"ACTIVE (ATP) — the membrane engulfs selected molecules bound to receptor proteins. Example: removing LDL cholesterol particles"},
-    {"term":"Exocytosis","def":"ACTIVE (ATP) — the opposite of endocytosis; vesicles fuse with the membrane and release contents outside. Example: neurotransmitter release"},
-    {"term":"Transcytosis","def":"ACTIVE (ATP) — endocytosis in, through the cytoplasm, then exocytosis out the other side. Example: HIV crossing a cell layer"},
-    {"term":"Isotonic solution","def":"the SAME solute concentration as the cell — equal salt inside and out, so the cell keeps its shape"},
-    {"term":"Hypertonic solution","def":"a HIGHER solute concentration than body fluids — more salt outside, so water leaves and the cell SHRINKS (crenation)"},
-    {"term":"Hypotonic solution","def":"a LOWER solute concentration than body fluids — less salt outside, so water enters and the cell SWELLS or bursts"},
-    {"term":"Crenation","def":"the shrivelling of a cell after water leaves it in a hypertonic solution"},
-    {"term":"Hemolysis","def":"the bursting of a red blood cell that has taken on too much water in a hypotonic solution"},
-    {"term":"Physiological steady state","def":"concentrations of diffusing substances are unequal but STABLE — what organisms reach instead of true equilibrium"},
-    {"term":"Interphase","def":"the cell grows and its genetic material replicates (before mitosis begins)"},
-    {"term":"Prophase","def":"chromatin condenses into visible chromosomes; the nuclear envelope and nucleolus disperse; the spindle apparatus forms"},
-    {"term":"Metaphase","def":"chromosomes align along the MIDLINE of the cell"},
-    {"term":"Anaphase","def":"centromeres separate and sister chromatids are pulled apart — each is now an individual chromosome"},
-    {"term":"Telophase","def":"nuclear envelopes reassemble, chromosomes decondense, the spindle disappears"},
-    {"term":"Cytokinesis","def":"division of the cytoplasm into two separate cells"},
-    {"term":"Stem cells","def":"cells that keep dividing repeatedly WITHOUT specializing, allowing continual growth and renewal"},
-    {"term":"Self-renewal","def":"a stem cell dividing to make two new stem cells, keeping the supply topped up"},
-    {"term":"Progenitor cell","def":"a partly specialized daughter of a stem cell, able to become only a RESTRICTED set of cell types"},
-    {"term":"Differentiation","def":"the process guiding cell specialization, by activating and suppressing the functions of many genes"},
-    {"fact":true,"term":"Cytokinesis vs mitosis","def":"mitosis divides the NUCLEUS; cytokinesis divides the CYTOPLASM into two cells"},
-    {"term":"Apoptosis","def":"PROGRAMMED cell death — the planned option for a cell that does not divide or differentiate"},
-    {"term":"Necrosis","def":"cell death resulting from DAMAGE (unplanned)"},
-    {"fact":true,"term":"Control of cell division","def":"how often a cell divides is tightly regulated, and the rate differs from one cell type to the next"},
-    {"fact":true,"term":"Cells that divide continually","def":"skin, the intestinal lining, and the blood-forming cells of the marrow"},
-    {"fact":true,"term":"Neurons","def":"divide a set number of times and then stop for good"},
-    {"term":"Tumor","def":"a mass produced when cell division escapes its normal controls"},
-    {"term":"Benign tumor","def":"stays put in one local area"},
-    {"term":"Malignant tumor","def":"invasive and cancerous — able to spread beyond its original site"},
-    {"term":"Metastasize","def":"to spread from the original site to somewhere else in the body"},
-    {"term":"Oncogene","def":"a faulty version of a gene that drives the cell cycle, stuck switched ON far too strongly"},
-    {"term":"Tumor suppressor gene","def":"normally puts the BRAKES on mitosis; lose it or switch it off and division runs unchecked"},
-    {"fact":true,"term":"The two gene types behind cancer","def":"oncogenes, which are overactive, and tumor suppressor genes, which are disabled"},
+    { term: 'Nucleus', def: 'the innermost control center, enclosed by a double-layered nuclear envelope' },
+    { term: 'Nuclear envelope', def: 'the thin double membrane (inner + outer lipid bilayer) enclosing the nucleus' },
+    { term: 'Nucleolus', def: 'small dense body of RNA and protein with NO membrane — the site of ribosome production' },
+    { term: 'Chromatin', def: 'extremely long DNA molecules complexed with proteins, wound like thread around spools' },
+    { term: 'Cytoplasm', def: 'the cell contents holding the organelles, suspended in a liquid called cytosol' },
+    { term: 'Cytosol', def: 'the liquid in which the cytoplasmic organelles are suspended' },
+    { term: 'Cell membrane', def: 'the thin, flexible, elastic outermost limit of the cell separating the two major fluid compartments' },
+    { term: 'Phospholipid bilayer', def: 'the double layer of phospholipid molecules forming the basic framework of the cell membrane' },
+    { term: 'Ribosomes', def: 'tiny spherical structures of protein and RNA that SYNTHESIZE proteins' },
+    { term: 'Rough ER', def: 'endoplasmic reticulum studded with ribosomes — makes PROTEINS' },
+    { term: 'Smooth ER', def: 'endoplasmic reticulum with no ribosomes — makes FATS (lipids)' },
+    { term: 'Vesicles', def: 'membranous sacs that store or transport substances within a cell or between cells' },
+    { term: 'Golgi apparatus', def: 'a stack of 5–8 flattened sacs (cisternae) that refines, packages and transports proteins' },
+    { term: 'Mitochondria', def: 'the "powerhouse" — produces ATP by cellular respiration' },
+    { term: 'ATP', def: 'adenosine triphosphate — the cell’s energy currency, supplied by mitochondria' },
+    { term: 'Lysosomes', def: 'the "garbage disposals" — enzymes inside dismantle cellular debris' },
+    { term: 'Autophagy', def: 'literally "eating self" — the process by which lysosomes break down the cell’s own debris' },
+    { term: 'Cilia', def: 'motile extensions of the cell membrane that beat in a coordinated wave, driving mucus along the respiratory tract and moving an egg toward the uterus', note: 'Built from nine groups of three microtubules, the same as a flagellum.' },
+    { term: 'Flagellum', def: 'a motile extension of the cell membrane that whips to move the WHOLE cell', note: 'The sperm tail is the only flagellum in the human body, and a cell has just one.' },
+    { term: 'Cytoskeleton', def: 'the supporting framework inside the cell, built from thread-like microfilaments, microtubules and intermediate filaments' },
+    { term: 'Centrioles', def: 'build the spindle fibres during cell division, which drag the chromosomes into the daughter cells' },
+    { term: 'Selectively permeable', def: 'describing a barrier that lets some substances through while blocking others', note: 'This is the property that lets the cell membrane regulate entry and exit.' },
+    { fact: true, term: 'What the bilayer admits', def: 'lipid-soluble substances cross freely; water-soluble ones cannot and need a channel or carrier' },
+    { fact: true, term: 'Cell size', def: 'measured in micrometers' },
+    { fact: true, term: 'Faulty ion channels', def: 'channel mutations can disturb heart rhythm, impair hearing, or cause cystic fibrosis' },
+    { term: 'Cystic fibrosis', def: 'caused by abnormal chloride channels — thick mucus, breathing difficulty, a clogged pancreas and salty sweat' },
+    { term: 'Differentiated', def: 'describing a cell that has taken on specialized characteristics' },
+    { term: 'Receptors (membrane protein)', def: 'respond to extracellular signals' },
+    { fact: true, term: 'Pores, channels & carriers', def: 'transport small molecules and ions across the membrane', note: 'They also transduce signals.' },
+    { term: 'Enzymes (membrane protein)', def: 'catalyze chemical reactions' },
+    { term: 'Cell surface proteins', def: 'establish "self" — cellular identity' },
+    { term: 'Cellular adhesion molecules', def: 'enable cells to stick to each other' },
+    { term: 'Diffusion', def: 'PASSIVE — molecules move through the bilayer from higher to lower concentration. Energy: molecular motion. Example: O₂/CO₂ exchange in the lungs' },
+    { term: 'Facilitated diffusion', def: 'PASSIVE — "helped diffusion"; ions use channels or carrier proteins to move high → low. Example: glucose entering a cell' },
+    { term: 'Osmosis', def: 'PASSIVE — water moves through aquaporins/the bilayer toward the solution with more impermeant solute. Example: distilled water entering a cell' },
+    { term: 'Filtration', def: 'PASSIVE — smaller molecules forced through porous membranes from high to low PRESSURE. Energy: hydrostatic pressure. Example: molecules leaving blood capillaries' },
+    { term: 'Active transport', def: 'ACTIVE (ATP) — carrier molecules move substances from LOWER to HIGHER concentration, against the gradient' },
+    { term: 'Endocytosis', def: 'ACTIVE (ATP) — particles too large to diffuse are brought in by a vesicle that forms from the cell membrane' },
+    { term: 'Pinocytosis', def: 'ACTIVE (ATP) — "cell drinking"; the membrane engulfs droplets of liquid with dissolved solutes' },
+    { term: 'Phagocytosis', def: 'ACTIVE (ATP) — "cell eating"; the membrane engulfs SOLID particles. Example: a white blood cell engulfing bacteria' },
+    { term: 'Receptor-mediated endocytosis', def: 'ACTIVE (ATP) — the membrane engulfs selected molecules bound to receptor proteins. Example: removing LDL cholesterol particles' },
+    { term: 'Exocytosis', def: 'ACTIVE (ATP) — the opposite of endocytosis; vesicles fuse with the membrane and release contents outside. Example: neurotransmitter release' },
+    { term: 'Transcytosis', def: 'ACTIVE (ATP) — endocytosis in, through the cytoplasm, then exocytosis out the other side. Example: HIV crossing a cell layer' },
+    { term: 'Isotonic solution', def: 'the SAME solute concentration as the cell — equal salt inside and out, so the cell keeps its shape' },
+    { term: 'Hypertonic solution', def: 'a HIGHER solute concentration than body fluids — more salt outside, so water leaves and the cell SHRINKS (crenation)' },
+    { term: 'Hypotonic solution', def: 'a LOWER solute concentration than body fluids — less salt outside, so water enters and the cell SWELLS or bursts' },
+    { term: 'Crenation', def: 'the shrivelling of a cell after water leaves it in a hypertonic solution' },
+    { term: 'Hemolysis', def: 'the bursting of a red blood cell that has taken on too much water in a hypotonic solution' },
+    { term: 'Physiological steady state', def: 'concentrations of diffusing substances are unequal but STABLE — what organisms reach instead of true equilibrium' },
+    { term: 'Interphase', def: 'the cell grows and its genetic material replicates (before mitosis begins)' },
+    { term: 'Prophase', def: 'chromatin condenses into visible chromosomes; the nuclear envelope and nucleolus disperse; the spindle apparatus forms' },
+    { term: 'Metaphase', def: 'chromosomes align along the MIDLINE of the cell' },
+    { term: 'Anaphase', def: 'centromeres separate and sister chromatids are pulled apart — each is now an individual chromosome' },
+    { term: 'Telophase', def: 'nuclear envelopes reassemble, chromosomes decondense, the spindle disappears' },
+    { term: 'Cytokinesis', def: 'division of the cytoplasm into two separate cells' },
+    { term: 'Stem cells', def: 'cells that keep dividing repeatedly WITHOUT specializing, allowing continual growth and renewal' },
+    { term: 'Self-renewal', def: 'a stem cell dividing to make two new stem cells, keeping the supply topped up' },
+    { term: 'Progenitor cell', def: 'a partly specialized daughter of a stem cell, able to become only a RESTRICTED set of cell types' },
+    { term: 'Differentiation', def: 'the process guiding cell specialization, by activating and suppressing the functions of many genes' },
+    { fact: true, term: 'Cytokinesis vs mitosis', def: 'mitosis divides the NUCLEUS; cytokinesis divides the CYTOPLASM into two cells' },
+    { term: 'Apoptosis', def: 'PROGRAMMED cell death — the planned option for a cell that does not divide or differentiate' },
+    { term: 'Necrosis', def: 'cell death resulting from DAMAGE (unplanned)' },
+    { fact: true, term: 'Control of cell division', def: 'how often a cell divides is tightly regulated, and the rate differs from one cell type to the next' },
+    { fact: true, term: 'Cells that divide continually', def: 'skin, the intestinal lining, and the blood-forming cells of the marrow' },
+    { fact: true, term: 'Neurons', def: 'divide a set number of times and then stop for good' },
+    { term: 'Tumor', def: 'a mass produced when cell division escapes its normal controls' },
+    { term: 'Benign tumor', def: 'stays put in one local area' },
+    { term: 'Malignant tumor', def: 'invasive and cancerous — able to spread beyond its original site' },
+    { term: 'Metastasize', def: 'to spread from the original site to somewhere else in the body' },
+    { term: 'Oncogene', def: 'a faulty version of a gene that drives the cell cycle, stuck switched ON far too strongly' },
+    { term: 'Tumor suppressor gene', def: 'normally puts the BRAKES on mitosis; lose it or switch it off and division runs unchecked' },
+    { fact: true, term: 'The two gene types behind cancer', def: 'oncogenes, which are overactive, and tumor suppressor genes, which are disabled' },
 
     /* --- from the full Chapter 3 lecture deck, beyond the study guide --- */
     { term: 'Osmotic pressure', def: 'the pull a solution exerts on water — it rises as the concentration of solutes that cannot cross the membrane rises, and water always moves toward the higher one' },
@@ -1827,39 +1808,90 @@ window.DECKS = [
     { term: 'Telomeres', def: 'the chromosome tips that shorten with every division, acting as a mitotic clock' },
     { term: 'Selectins', def: 'adhesion proteins coating white blood cells, giving them the friction to anchor against a capillary wall' },
     { term: 'Integrins', def: 'the adhesion receptors that bind the anchoring proteins and help a white blood cell squeeze out of a capillary' },
-    { fact: true, term: 'What makes a tumor malignant rather than benign',
-      def: 'loss of contact inhibition, the ability to recruit its own blood supply, invasiveness, and the ability to spread' }
+    { fact: true, term: 'What makes a tumor malignant rather than benign', def: 'loss of contact inhibition, the ability to recruit its own blood supply, invasiveness, and the ability to spread' },
   ],
   questions: [
-    {"q":"The cytoskeleton is built from which three thread-like structures?","choices":["Microfilaments, microtubules and intermediate filaments","Cilia, flagella and centrioles","Ribosomes, vesicles and lysosomes","Actin, keratin and collagen fibres"],"answer":0,"why":"Centrioles are separate — they build the spindle fibres during cell division, not the cytoskeleton."},
-    {"q":"Which organelle has NO surrounding membrane?","choices":["The nucleolus","The Golgi apparatus","A lysosome","A mitochondrion"],"answer":0,"why":"The nucleolus is formed in specialized regions of certain chromosomes and is the site of ribosome production."},
-    {"q":"Rough ER is to ___ as smooth ER is to ___.","choices":["proteins … fats","fats … proteins","ATP … proteins","fats … ATP"],"answer":0},
-    {"q":"Which sequence correctly describes protein handling in the cell?","choices":["Ribosomes on rough ER synthesize it → Golgi refines and packages it → vesicles transport it","Golgi synthesizes it → ribosomes package it → lysosomes transport it","Smooth ER synthesizes it → mitochondria package it → vesicles transport it","Lysosomes synthesize it → rough ER packages it → Golgi transports it"],"answer":0},
-    {"q":"Roughly how much ATP does one glucose molecule yield with oxygen, and what are the byproducts?","choices":["36–38 ATP, with CO₂ and H₂O as byproducts","2 ATP, with lactic acid as the byproduct","100 ATP, with O₂ as the byproduct","12 ATP, with glucose as the byproduct"],"answer":0},
-    {"q":"Skeletal muscle cells contain many thousands of mitochondria, while a typical cell has about 1,700. Why?","choices":["Because they have very high energy requirements","Because they need extra storage for fats","Because they lack a nucleus","Because they divide more often than other cells"],"answer":0},
-    {"q":"What is the single biggest difference between active transport and facilitated diffusion?","choices":["Active transport moves particles from LOW to HIGH concentration and costs ATP","Active transport uses no carrier proteins","Facilitated diffusion only moves water","Facilitated diffusion requires ATP; active transport does not"],"answer":0,"why":"Both use carriers in the membrane. Only active transport pushes against the gradient, which is why it needs energy."},
-    {"q":"A red blood cell is placed in a hypertonic solution. What happens?","choices":["Water leaves the cell and it shrinks — crenation","Water enters the cell and it swells or bursts","Nothing — the cell stays the same size","The cell actively pumps solute inward"],"answer":0,"why":"The rule to hold onto: \"where salt goes, water follows.\" Hypertonic = more salt outside → water follows it out → crenation."},
-    {"q":"A cell is placed in a hypotonic solution. What happens?","choices":["Water enters the cell and it swells, possibly bursting","Water leaves the cell and it shrivels","Nothing — the concentrations are already equal","The cell membrane becomes impermeable to water"],"answer":0,"why":"Hypo = less solute outside than in the cell, so water moves inward. This is the opposite of crenation."},
-    {"q":"Which process is driven by hydrostatic pressure rather than molecular motion?","choices":["Filtration","Osmosis","Diffusion","Facilitated diffusion"],"answer":0,"why":"Filtration forces smaller molecules through a porous membrane from high pressure to low — the way fluid leaves a blood capillary."},
-    {"q":"A white blood cell engulfing a bacterium is an example of:","choices":["Phagocytosis","Pinocytosis","Exocytosis","Filtration"],"answer":0,"why":"Phago = eating (solids). Pino = drinking (liquid droplets)."},
-    {"q":"Why does diffusional equilibrium NOT normally occur in living organisms?","choices":["Organisms maintain a physiological steady state — concentrations stay unequal but stable","Molecules stop moving inside the body","Cell membranes block all diffusion","Body temperature is too high for diffusion"],"answer":0},
-    {"q":"Delivering antibodies from a mother’s milk into the blood of a nursing infant is an example of:","choices":["Transcytosis","Filtration","Osmosis","Active transport"],"answer":0,"why":"Transcytosis moves material into, through, and out of a cell — bridging two different environments."},
-    {"q":"Put the four phases of mitosis in order.","choices":["Prophase → Metaphase → Anaphase → Telophase","Metaphase → Prophase → Telophase → Anaphase","Anaphase → Prophase → Metaphase → Telophase","Telophase → Anaphase → Metaphase → Prophase"],"answer":0,"why":"PMAT. Interphase (growth + DNA replication) comes before all four."},
-    {"q":"During which phase do chromosomes line up along the midline of the cell?","choices":["Metaphase","Prophase","Anaphase","Telophase"],"answer":0,"why":"Metaphase = Middle."},
-    {"q":"What is the key difference between apoptosis and necrosis?","choices":["Apoptosis is programmed cell death; necrosis results from damage","Apoptosis results from damage; necrosis is programmed","Both are programmed; only the speed differs","Apoptosis only occurs in stem cells"],"answer":0,"why":"This distinction shows up again in cardiology — myocardial infarction kills tissue by necrosis."},
-    {"q":"What is the difference between a benign and a malignant tumor?","choices":["A benign tumor stays local; a malignant one is invasive and can metastasize","A malignant tumor stays local; a benign one spreads","Benign tumors are made of oncogenes; malignant ones are not","There is no structural difference, only size"],"answer":0},
-    {"q":"An oncogene and a tumor suppressor gene fail in opposite ways. Which describes it?","choices":["An oncogene is overactive; a tumor suppressor gene is inactivated","An oncogene is inactivated; a tumor suppressor gene is overactive","Both are overactive","Both are inactivated"],"answer":0,"why":"Think accelerator versus brakes: cancer can come from flooring the accelerator OR from cutting the brake line."},
-    {"q":"Which cells keep dividing throughout life?","choices":["Skin, intestinal lining, and blood-forming cells","Neurons and cardiac muscle cells","Only stem cells in the marrow","None — all division stops after development"],"answer":0,"why":"Neurons are the contrast: they divide a set number of times, then stop permanently."},
-    {"q":"How does a progenitor cell differ from a stem cell?","choices":["A progenitor cell is partly specialized and can become only a restricted set of cell types","A progenitor cell can become any cell type; a stem cell cannot","A progenitor cell cannot divide at all","They are two names for the same thing"],"answer":0,"why":"A stem cell self-renews and keeps every option open; a progenitor has already narrowed its choices."}
-  ]
+    { q: 'The cytoskeleton is built from which three thread-like structures?',
+      choices: ['Microfilaments, microtubules and intermediate filaments', 'Cilia, flagella and centrioles', 'Ribosomes, vesicles and lysosomes', 'Actin, keratin and collagen fibres'],
+      answer: 0,
+      why: 'Centrioles are separate — they build the spindle fibres during cell division, not the cytoskeleton.' },
+    { q: 'Which organelle has NO surrounding membrane?',
+      choices: ['The nucleolus', 'The Golgi apparatus', 'A lysosome', 'A mitochondrion'],
+      answer: 0,
+      why: 'The nucleolus is formed in specialized regions of certain chromosomes and is the site of ribosome production.' },
+    { q: 'Rough ER is to ___ as smooth ER is to ___.',
+      choices: ['proteins … fats', 'fats … proteins', 'ATP … proteins', 'fats … ATP'],
+      answer: 0 },
+    { q: 'Which sequence correctly describes protein handling in the cell?',
+      choices: ['Ribosomes on rough ER synthesize it → Golgi refines and packages it → vesicles transport it', 'Golgi synthesizes it → ribosomes package it → lysosomes transport it', 'Smooth ER synthesizes it → mitochondria package it → vesicles transport it', 'Lysosomes synthesize it → rough ER packages it → Golgi transports it'],
+      answer: 0 },
+    { q: 'Roughly how much ATP does one glucose molecule yield with oxygen, and what are the byproducts?',
+      choices: ['36–38 ATP, with CO₂ and H₂O as byproducts', '2 ATP, with lactic acid as the byproduct', '100 ATP, with O₂ as the byproduct', '12 ATP, with glucose as the byproduct'],
+      answer: 0 },
+    { q: 'Skeletal muscle cells contain many thousands of mitochondria, while a typical cell has about 1,700. Why?',
+      choices: ['Because they have very high energy requirements', 'Because they need extra storage for fats', 'Because they lack a nucleus', 'Because they divide more often than other cells'],
+      answer: 0 },
+    { q: 'What is the single biggest difference between active transport and facilitated diffusion?',
+      choices: ['Active transport moves particles from LOW to HIGH concentration and costs ATP', 'Active transport uses no carrier proteins', 'Facilitated diffusion only moves water', 'Facilitated diffusion requires ATP; active transport does not'],
+      answer: 0,
+      why: 'Both use carriers in the membrane. Only active transport pushes against the gradient, which is why it needs energy.' },
+    { q: 'A red blood cell is placed in a hypertonic solution. What happens?',
+      choices: ['Water leaves the cell and it shrinks — crenation', 'Water enters the cell and it swells or bursts', 'Nothing — the cell stays the same size', 'The cell actively pumps solute inward'],
+      answer: 0,
+      why: 'The rule to hold onto: "where salt goes, water follows." Hypertonic = more salt outside → water follows it out → crenation.' },
+    { q: 'A cell is placed in a hypotonic solution. What happens?',
+      choices: ['Water enters the cell and it swells, possibly bursting', 'Water leaves the cell and it shrivels', 'Nothing — the concentrations are already equal', 'The cell membrane becomes impermeable to water'],
+      answer: 0,
+      why: 'Hypo = less solute outside than in the cell, so water moves inward. This is the opposite of crenation.' },
+    { q: 'Which process is driven by hydrostatic pressure rather than molecular motion?',
+      choices: ['Filtration', 'Osmosis', 'Diffusion', 'Facilitated diffusion'],
+      answer: 0,
+      why: 'Filtration forces smaller molecules through a porous membrane from high pressure to low — the way fluid leaves a blood capillary.' },
+    { q: 'A white blood cell engulfing a bacterium is an example of:',
+      choices: ['Phagocytosis', 'Pinocytosis', 'Exocytosis', 'Filtration'],
+      answer: 0,
+      why: 'Phago = eating (solids). Pino = drinking (liquid droplets).' },
+    { q: 'Why does diffusional equilibrium NOT normally occur in living organisms?',
+      choices: ['Organisms maintain a physiological steady state — concentrations stay unequal but stable', 'Molecules stop moving inside the body', 'Cell membranes block all diffusion', 'Body temperature is too high for diffusion'],
+      answer: 0 },
+    { q: 'Delivering antibodies from a mother’s milk into the blood of a nursing infant is an example of:',
+      choices: ['Transcytosis', 'Filtration', 'Osmosis', 'Active transport'],
+      answer: 0,
+      why: 'Transcytosis moves material into, through, and out of a cell — bridging two different environments.' },
+    { q: 'Put the four phases of mitosis in order.',
+      choices: ['Prophase → Metaphase → Anaphase → Telophase', 'Metaphase → Prophase → Telophase → Anaphase', 'Anaphase → Prophase → Metaphase → Telophase', 'Telophase → Anaphase → Metaphase → Prophase'],
+      answer: 0,
+      why: 'PMAT. Interphase (growth + DNA replication) comes before all four.' },
+    { q: 'During which phase do chromosomes line up along the midline of the cell?',
+      choices: ['Metaphase', 'Prophase', 'Anaphase', 'Telophase'],
+      answer: 0,
+      why: 'Metaphase = Middle.' },
+    { q: 'What is the key difference between apoptosis and necrosis?',
+      choices: ['Apoptosis is programmed cell death; necrosis results from damage', 'Apoptosis results from damage; necrosis is programmed', 'Both are programmed; only the speed differs', 'Apoptosis only occurs in stem cells'],
+      answer: 0,
+      why: 'This distinction shows up again in cardiology — myocardial infarction kills tissue by necrosis.' },
+    { q: 'What is the difference between a benign and a malignant tumor?',
+      choices: ['A benign tumor stays local; a malignant one is invasive and can metastasize', 'A malignant tumor stays local; a benign one spreads', 'Benign tumors are made of oncogenes; malignant ones are not', 'There is no structural difference, only size'],
+      answer: 0 },
+    { q: 'An oncogene and a tumor suppressor gene fail in opposite ways. Which describes it?',
+      choices: ['An oncogene is overactive; a tumor suppressor gene is inactivated', 'An oncogene is inactivated; a tumor suppressor gene is overactive', 'Both are overactive', 'Both are inactivated'],
+      answer: 0,
+      why: 'Think accelerator versus brakes: cancer can come from flooring the accelerator OR from cutting the brake line.' },
+    { q: 'Which cells keep dividing throughout life?',
+      choices: ['Skin, intestinal lining, and blood-forming cells', 'Neurons and cardiac muscle cells', 'Only stem cells in the marrow', 'None — all division stops after development'],
+      answer: 0,
+      why: 'Neurons are the contrast: they divide a set number of times, then stop permanently.' },
+    { q: 'How does a progenitor cell differ from a stem cell?',
+      choices: ['A progenitor cell is partly specialized and can become only a restricted set of cell types', 'A progenitor cell can become any cell type; a stem cell cannot', 'A progenitor cell cannot divide at all', 'They are two names for the same thing'],
+      answer: 0,
+      why: 'A stem cell self-renews and keeps every option open; a progenitor has already narrowed its choices.' },
+  ],
 },
-
 {
   id: 'bio-ch4',
+  group: 'Chapter 4 — Cellular Metabolism',
   exam: true,
   retired: true,
-  group: 'Chapter 4 — Cellular Metabolism',
-
   added: '2026-07-30',
   termNo: 1,
   course: 'BIO101 · Anatomy & Physiology 1',
@@ -1943,7 +1975,7 @@ window.DECKS = [
     { term: 'Lactic acid', def: 'what pyruvic acid becomes when oxygen runs short; it builds up, shuts glycolysis down and cuts energy production' },
     { term: 'Codon', def: 'a three-base sequence on the messenger strand that specifies one amino acid' },
     { term: 'Anticodon', def: 'the matching three-base sequence on a transfer molecule, which pairs it to the right spot on the messenger strand' },
-    { term: 'ATP synthase', def: 'the enzyme that takes the energy stripped from electrons and uses it to bolt a third phosphate back onto ADP' }
+    { term: 'ATP synthase', def: 'the enzyme that takes the energy stripped from electrons and uses it to bolt a third phosphate back onto ADP' },
   ],
   questions: [
     { q: 'Which correctly pairs the two halves of metabolism?',
@@ -2056,8 +2088,8 @@ window.DECKS = [
 
     { q: 'How much of the human genome sequence is identical between any two people?',
       choices: ['99.9%', '75%', '50%', '100%'], answer: 0,
-      why: 'The 0.1% that varies covers health, appearance, and a great many differences with no observable effect at all.' }
-  ]
+      why: 'The 0.1% that varies covers health, appearance, and a great many differences with no observable effect at all.' },
+  ],
 },
 
 /* Chapter 5 from the course notes. The notes stop partway through 5.3, so the
@@ -2085,7 +2117,7 @@ window.DECKS = [
     { term: 'Tight junctions', def: 'joins where the membranes of neighbouring cells fuse outright, sealing the gap — as in the lining of the small intestine and the blood-brain barrier' },
     { term: 'Desmosome', def: 'a junction that rivets cells together like a spot weld, letting them act as one reinforced unit' },
     { term: 'Gap junctions', def: 'tubular channels letting molecules pass directly between neighbouring cells, as in cardiac muscle' },
-    { fact: true, term: 'The four major tissue types', def: 'epithelial, connective, muscle and nervous' }
+    { fact: true, term: 'The four major tissue types', def: 'epithelial, connective, muscle and nervous' },
   ],
   questions: [
     { q: 'Which tissue type has no blood vessels of its own?',
@@ -2111,10 +2143,9 @@ window.DECKS = [
     { q: 'Goblet cells, mast cells and neurons each belong to which tissue, in that order?',
       choices: ['Epithelial, connective, nervous', 'Connective, epithelial, nervous',
         'Epithelial, nervous, connective', 'Connective, nervous, epithelial'], answer: 0,
-      why: 'Goblet cells line epithelium, mast cells sit in connective tissue, and neurons are nervous tissue. The three come from three different tissues, so knowing which cell lives where is its own skill.' }
+      why: 'Goblet cells line epithelium, mast cells sit in connective tissue, and neurons are nervous tissue. The three come from three different tissues, so knowing which cell lives where is its own skill.' },
   ],
 },
-
 {
   /* Section 5.2, first half: what makes an epithelium, the two axes it is classified on, and the eight types. */
   id: 'bio-ch5-2',
@@ -2149,7 +2180,7 @@ window.DECKS = [
     { term: 'Stratified columnar epithelium', def: 'several layers, tall cells on top and cube-shaped ones beneath, found in part of the male urethra and the larger ducts of excretory glands' },
     { term: 'Transitional epithelium', def: 'the stretchable lining of the bladder and ureters, bunched into several layers when relaxed and thinned out when the organ fills' },
     { term: 'Metaplasia', def: 'the replacement of one mature tissue by another — as in the airways of smokers, where the ciliated lining gives way to layers of flat cells',
-      note: 'Protective but costly: the replacement has neither cilia nor mucus, so the airway loses the mechanism that sweeps debris out.' }
+      note: 'Protective but costly: the replacement has neither cilia nor mucus, so the airway loses the mechanism that sweeps debris out.' },
   ],
   questions: [
     { q: 'Simple versus stratified describes what about an epithelium?',
@@ -2186,7 +2217,8 @@ window.DECKS = [
         'A stretchable lining — absent from the bladder',
         'A layer of cilia — absent from the respiratory tract'
       ], answer: 0,
-      why: 'Those linings are stratified squamous too, but stay soft, moist and alive at the surface.' },
+      why: 'Those linings are stratified squamous too, but stay soft, moist and alive at the surface.' }
+,
     { q: 'In the airways of smokers, the ciliated lining is replaced by layers of flat cells. Why does that matter?',
       choices: [
         'The replacement has neither cilia nor mucus, so debris is no longer swept out',
@@ -2206,10 +2238,9 @@ window.DECKS = [
     { q: 'Which tissue type is the most thin and delicate epithelial tissue?',
       choices: ['Simple squamous epithelium', 'Simple columnar epithelium',
         'Stratified cuboidal epithelium', 'Transitional epithelium'], answer: 0,
-      why: 'One layer of flat cells — thin enough for diffusion and filtration, and easily damaged. Thinness is the point of it.' }
+      why: 'One layer of flat cells — thin enough for diffusion and filtration, and easily damaged. Thinness is the point of it.' },
   ],
 },
-
 {
   /* Section 5.2, second half. Split from the epithelia because the gland classifications are their own vocabulary — structure, then mode of secretion — and 43 cards in one deck was the complaint that prompted all this. */
   id: 'bio-ch5-3',
@@ -2248,7 +2279,7 @@ window.DECKS = [
     { term: 'Mucin', def: 'the glycoprotein that makes mucus what it is' },
     { fact: true, term: 'The three modes of exocrine secretion', def: 'merocrine, apocrine and holocrine' },
     { fact: true, term: 'Why holocrine cells divide at the base', def: 'the whole cell is destroyed in releasing its product, so new ones must be produced underneath to replace what is lost',
-      note: 'This is what a mitotic figure at the base of that gland is showing, and it appears in no other secretion mode.' }
+      note: 'This is what a mitotic figure at the base of that gland is showing, and it appears in no other secretion mode.' },
   ],
   questions: [
     { q: 'An exocrine gland differs from an endocrine gland how?',
@@ -2269,10 +2300,9 @@ window.DECKS = [
       why: 'Merocrine gives up nothing, apocrine pinches off part of the cell, holocrine sacrifices the whole cell. Sebaceous glands are the holocrine example.' },
     { q: 'On a diagram of exocrine secretion, an intact cell releasing granules identifies which gland?',
       choices: ['Merocrine', 'Apocrine', 'Holocrine', 'Endocrine'], answer: 0,
-      why: 'The three modes are told apart by what happens to the CELL: merocrine stays intact, apocrine loses a pinched-off portion, holocrine disintegrates entirely.' }
+      why: 'The three modes are told apart by what happens to the CELL: merocrine stays intact, apocrine loses a pinched-off portion, holocrine disintegrates entirely.' },
   ],
 },
-
 {
   /* Section 5.3, first half: the cells, the three fibres, and connective tissue proper. */
   id: 'bio-ch5-4',
@@ -2317,7 +2347,6 @@ window.DECKS = [
     { fact: true, term: 'The three dense connective tissues', def: 'dense regular, dense irregular and elastic' },
   ],
 },
-
 {
   /* Section 5.3, second half: the specialised connective tissues. Kept apart from the rest of 5.3 because the vascular contrast running through them — cartilage has no blood supply, bone is rich in it, blood IS the matrix — is easiest to see when they sit together. */
   id: 'bio-ch5-5',
@@ -2357,10 +2386,9 @@ window.DECKS = [
         'Synovial fluid keeps repair cells from reaching the injury',
         'Cartilage cells divide too quickly to organise properly',
       ], answer: 0,
-      why: 'Repair depends on blood delivering cells and nutrients. Cartilage has no blood supply of its own at all — it feeds by diffusion from the perichondrium around it — and dense regular connective tissue is poorly vascular. Little blood means slow healing.' }
+      why: 'Repair depends on blood delivering cells and nutrients. Cartilage has no blood supply of its own at all — it feeds by diffusion from the perichondrium around it — and dense regular connective tissue is poorly vascular. Little blood means slow healing.' },
   ],
 },
-
 {
   /* The last three sections together. Alone they are 4, 7 and 5 cards, and a four-card deck cannot build a quiz — every card would appear as a choice on every question. */
   id: 'bio-ch5-6',
@@ -2384,14 +2412,15 @@ window.DECKS = [
     { term: 'Intercalated discs', def: 'the junctions joining the branching cells of heart muscle end to end' },
     { term: 'Neurons', def: 'the cells specialized for communication, conducting impulses to coordinate, integrate and regulate the body' },
     { term: 'Neuroglia', def: 'the supporting cells that nourish and hold up the impulse-conducting ones, carry on phagocytosis, and link them to blood vessels',
-      note: 'Unlike neurons they divide by mitosis — which is why most brain tumours arise from these rather than from nerve cells.' },
+      note: 'Unlike neurons they divide by mitosis — which is why most brain tumours arise from these rather than from nerve cells.' }
+,
     { term: 'Cell body, soma', def: 'the part of a nerve cell holding the nucleus and most of the organelles' },
     { term: 'Dendrites', def: 'the short, numerous, branching processes that RECEIVE stimuli',
       note: 'From dendro, “tree”. The branching is the giveaway.' },
     { term: 'Axon', def: 'the single long process that carries the signal AWAY toward other cells' },
     { fact: true, term: 'The three types of muscle', def: 'skeletal, smooth and cardiac' },
     { fact: true, term: 'The four membranes', def: 'serous, mucous, cutaneous and synovial' },
-    { fact: true, term: 'The traits unique to skeletal muscle', def: 'voluntary control and many nuclei per cell — striation is shared with cardiac, so it does not identify it on its own' }
+    { fact: true, term: 'The traits unique to skeletal muscle', def: 'voluntary control and many nuclei per cell — striation is shared with cardiac, so it does not identify it on its own' },
   ],
   questions: [
     { q: 'Which description identifies cardiac muscle?',
@@ -2426,7 +2455,7 @@ window.DECKS = [
     { q: 'What are the three types of muscle tissues?',
       choices: ['Smooth, skeletal, cardiac', 'Collagen, elastic, reticular',
         'Tendon, ligament, reticular', 'Visceral, heart, skeleton'], answer: 0,
-      why: '"Visceral, heart, skeleton" names the right three things in the wrong words, and "collagen, elastic, reticular" is the connective tissue FIBRE set. Naming a set is its own kind of question.' }
+      why: '"Visceral, heart, skeleton" names the right three things in the wrong words, and "collagen, elastic, reticular" is the connective tissue FIBRE set. Naming a set is its own kind of question.' },
   ],
 },
 
@@ -2522,7 +2551,6 @@ window.DECKS = [
       why: 'Lucidum appears only in thick skin, on the palms and soles.' },
   ],
 },
-
 {
   /* The rest of 6.1: what lives in the epidermis besides keratinocytes, what decides skin colour, and the conditions that follow from those cells misbehaving. */
   id: 'bio-ch6-2',
@@ -2575,7 +2603,6 @@ window.DECKS = [
       why: 'Bluish means poorly oxygenated blood showing through. The others are the same kind of colour-change term, which is exactly how he builds a distractor list.' },
   ],
 },
-
 {
   /* Nails, hair and glands. Everything the skin grows rather than everything it is. */
   id: 'bio-ch6-3',
@@ -2623,7 +2650,6 @@ window.DECKS = [
       why: 'A small muscle on the follicle. It pulls the hair upright in cold or fright, which reduces heat loss.' },
   ],
 },
-
 {
   /* What the skin does. The four routes of heat loss are the part worth drilling — they are easy to name and easy to mix up. */
   id: 'bio-ch6-4',
@@ -2668,7 +2694,6 @@ window.DECKS = [
       why: 'Conduction is direct contact; radiation needs no contact at all; evaporation is sweat turning to vapour. All four are one set, so learn them against each other.' },
   ],
 },
-
 {
   /* Healing, burns and life-span changes together: one deck about the skin being damaged and the skin wearing out. */
   id: 'bio-ch6-5',
@@ -2739,7 +2764,6 @@ window.DECKS = [
 {
   id: 'heart-anatomy',
   group: 'The Heart',
-
   added: '2026-08-03',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -2817,7 +2841,7 @@ window.DECKS = [
       def: 'superior vena cava, inferior vena cava and coronary sinus — three separate inlets side by side, not a chain feeding one into the next' },
 
     { fact: true, term: 'Path of blood through the heart',
-      def: 'vena cavae → right atrium → tricuspid valve → right ventricle → pulmonic valve → pulmonary artery → lungs → pulmonary veins → left atrium → mitral valve → left ventricle → aortic valve → aorta → body' }
+      def: 'vena cavae → right atrium → tricuspid valve → right ventricle → pulmonic valve → pulmonary artery → lungs → pulmonary veins → left atrium → mitral valve → left ventricle → aortic valve → aorta → body' },
   ],
   questions: [
     { q: 'Blood leaving the right ventricle passes through which valve?',
@@ -2872,14 +2896,12 @@ window.DECKS = [
 
     { q: 'Which layer of the heart wall is in direct contact with the blood in the chambers?',
       choices: ['The endocardium', 'The myocardium', 'The epicardium', 'The pericardium'], answer: 0,
-      why: 'Endo- means within. The myocardium is the muscle in the middle, the epicardium the outer surface.' }
-  ]
+      why: 'Endo- means within. The myocardium is the muscle in the middle, the epicardium the outer surface.' },
+  ],
 },
-
 {
   id: 'blood-flow',
   group: 'The Heart',
-
   added: '2026-08-03',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -2888,7 +2910,6 @@ window.DECKS = [
   /* A sequence rather than a vocabulary list, so this gets the "Put in Order"
      mode. The pathway is the one thing here that is genuinely ORDERED, and
      dragging it into sequence tests it far better than reciting it as a card.
-
      The coronary sinus is deliberately NOT a step. It drains the heart muscle
      straight into the right atrium alongside the venae cavae, so putting it in
      a single-file chain would rebuild the exact error flagged in Notes Check —
@@ -2918,7 +2939,7 @@ window.DECKS = [
       detail: 'The other semilunar valve.' },
     { text: 'Blood enters the ascending aorta.',
       detail: 'The coronary arteries branch off here, at the very base — the heart feeds itself first.' },
-    { text: 'It rounds the aortic arch and out into the systemic circulation.' }
+    { text: 'It rounds the aortic arch and out into the systemic circulation.' },
   ],
   questions: [
     { q: 'Which valve does blood cross immediately BEFORE entering the right ventricle?',
@@ -2960,14 +2981,12 @@ window.DECKS = [
         'Systemic — to the body, at low pressure',
         'Pulmonic — to the lungs, at high pressure',
         'Systemic — to the body, at high pressure'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
-
 {
   id: 'ekg-basics',
   group: 'EKG',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -3058,7 +3077,7 @@ window.DECKS = [
       note: 'Angioplasty is the balloon that treats a narrowing; angiography is the diagnostic picture that finds it — catheter, contrast dye and x-ray. It is easy to call this balloon angiography, but that merges the two. Both go in through the femoral artery, which is probably where the wires crossed.' },
     { term: 'Coronary artery bypass', def: 'grafting a length of vein into the heart’s own circulation to carry blood around a blocked stretch' },
     { term: 'Implantable cardioverter defibrillator', def: 'a small implanted device that watches the rhythm and shocks the heart back into line when it turns dangerous',
-      note: 'Abbreviated ICD. Worth keeping apart from a pacemaker: a pacemaker sends small, regular impulses to set the rate, while an ICD sits quiet and delivers a real shock only when a life-threatening rhythm appears.' }
+      note: 'Abbreviated ICD. Worth keeping apart from a pacemaker: a pacemaker sends small, regular impulses to set the rate, while an ICD sits quiet and delivers a real shock only when a life-threatening rhythm appears.' },
   ],
   questions: [
     { q: 'One cardiac cycle on an ECG consists of:',
@@ -3134,14 +3153,12 @@ window.DECKS = [
         'A single 12-lead tracing taken in the office',
         'A device that delivers countershock during arrhythmias',
         'An exercise test performed on a treadmill'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
-
 {
   id: 'ekg-leads',
   group: 'EKG',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -3221,7 +3238,7 @@ window.DECKS = [
     { term: 'Electrolyte gel', def: 'the conductive medium between electrode and patient, needed because dry skin resists electricity badly enough to swamp the signal',
       note: 'Skin is a POOR conductor, which is the entire reason the gel exists — applying it drops skin impedance from roughly 8,600 ohms to about 2,000.' },
     { fact: true, term: 'Patients needing modified placement',
-      def: 'those who are obese, have a limb amputation, or are in a cast' }
+      def: 'those who are obese, have a limb amputation, or are in a cast' },
   ],
   questions: [
     { q: 'How many electrodes and how many leads are used in a standard 12-lead ECG?',
@@ -3300,9 +3317,8 @@ window.DECKS = [
         'The left arm and a central point between the right arm and left leg',
         'The left leg and the right leg'
       ], answer: 0,
-      why: 'F = Foot. R = Right arm, L = Left arm. Each augmented lead compares its own electrode against the average of the other two.' }
+      why: 'F = Foot. R = Right arm, L = Left arm. Each augmented lead compares its own electrode against the average of the other two.' },
   ],
-
   /* Data for the "Place the Leads" mini-game — all 10 electrodes, 4 limb and 6
      chest. x/y are % of the figure, which is drawn facing the viewer, so the
      patient's RIGHT side is on the LEFT of the graphic. */
@@ -3316,14 +3332,12 @@ window.DECKS = [
     { id: 'V3', x: 58,   y: 39.17, landmark: 'Midway between V2 and V4 (placed after V4)' },
     { id: 'V4', x: 62.5, y: 41.67, landmark: 'Fifth intercostal space, left MIDCLAVICULAR line' },
     { id: 'V5', x: 68,   y: 41.67, landmark: 'Level of V4, left ANTERIOR AXILLARY line' },
-    { id: 'V6', x: 74,   y: 41.67, landmark: 'Level of V4, left MIDAXILLARY line' }
-  ]
+    { id: 'V6', x: 74,   y: 41.67, landmark: 'Level of V4, left MIDAXILLARY line' },
+  ],
 },
-
 {
   id: 'ekg-conduction',
   group: 'EKG',
-
   added: '2026-08-03',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -3372,7 +3386,7 @@ window.DECKS = [
     { term: 'Conductivity', def: 'the ability of a cardiac cell to receive an electrical stimulus and pass it along to the next cell' },
     { term: 'Contractility', def: 'the ability of cardiac cells to shorten, producing muscle contraction in response to an electrical stimulus' },
     { fact: true, term: 'Causes of conduction disturbances',
-      def: 'trauma, drug toxicity, electrolyte disturbances (sodium and potassium), and myocardial ischemia or infarction' }
+      def: 'trauma, drug toxicity, electrolyte disturbances (sodium and potassium), and myocardial ischemia or infarction' },
   ],
   questions: [
     { q: 'Put the conduction pathway in order.',
@@ -3444,14 +3458,12 @@ window.DECKS = [
         'The heart rate climbs above 250 BPM',
         'The atria stop contributing to filling',
         'The P waves disappear from the tracing'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
-
 {
   id: 'ekg-rhythms',
   group: 'EKG',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -3484,7 +3496,7 @@ window.DECKS = [
     { fact: true, term: 'The 1500 method',
       def: 'find an R wave sitting on a heavy line, count the small squares to the next R wave, then divide 1500 by that count. 18 small squares gives about 83 BPM' },
     { fact: true, term: 'Strip lengths on ECG paper',
-      def: '15 large squares span 3 seconds and 30 large squares span 6 seconds — count the complexes across a six-second strip and multiply by 10 for the rate' }
+      def: '15 large squares span 3 seconds and 30 large squares span 6 seconds — count the complexes across a six-second strip and multiply by 10 for the rate' },
   ],
   questions: [
     { q: 'You get a tracing with a wandering baseline. What is the most likely cause?',
@@ -3541,14 +3553,12 @@ window.DECKS = [
         'Document your interpretation in the chart and file the tracing',
         'Repeat the test until the rhythm looks normal',
         'Tell the patient what rhythm they have before they leave'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
-
 {
   id: 'ekg-procedure',
   group: 'EKG',
-
   added: '2026-07-29',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -3589,7 +3599,7 @@ window.DECKS = [
     { text: 'Wash hands.' },
     { text: 'Give the tracing to the provider for interpretation.',
       detail: 'Interpreting the ECG yourself is outside your scope of practice.' },
-    { text: 'Record the appropriate entry in the patient’s chart.' }
+    { text: 'Record the appropriate entry in the patient’s chart.' },
   ],
   questions: [
     { q: 'What is the stated purpose of performing an electrocardiogram?',
@@ -3679,8 +3689,8 @@ window.DECKS = [
         'No food for 12 hours; caffeine is fine',
         'Nothing — there is no preparation required',
         'No exercise for 24 hours beforehand'
-      ], answer: 0 }
-  ]
+      ], answer: 0 },
+  ],
 },
 
 /* ───────────────────────────────  M103 · REVIEW SET  ─────────────────────── */
@@ -3690,7 +3700,6 @@ window.DECKS = [
   group: 'EKG',
   exam: true,
   retired: true,
-
   added: '2026-08-11',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -3698,7 +3707,6 @@ window.DECKS = [
   source: 'the in-class test review',
   /* These are the questions the instructor read out from the test, with the
      answers given in class, so the wording is worth keeping close.
-
      Cards are term-first, because that is the direction this app studies in —
      it shows the description and asks for the name. But the questions asked in
      the negative ("which is NOT true of...") are kept in `questions` in their
@@ -3760,7 +3768,6 @@ window.DECKS = [
       also: ['V-fib'], def: 'the immediately life-threatening arrhythmia — the lower chambers only quiver, so there is no cardiac output' },
     { term: 'PVC, premature ventricular contraction', def: 'the commonest disturbance of rhythm arising from the lower chambers — an early beat, ahead of the one due next' },
   ],
-
   questions: [
     { q: 'Starting at the SA node, what path does the impulse take through the conduction system?',
       choices: [
@@ -3862,7 +3869,6 @@ window.DECKS = [
       why: 'The patient is partly undressed and lying flat. Help them sit up, dress and get down off the table before you go and deal with the tracing.' },
   ],
 },
-
 {
   id: 'mt12-guide',
   group: 'Chapter 12 — The Integumentary System',
@@ -3956,15 +3962,14 @@ window.DECKS = [
     { term: 'Purulent', def: 'producing or containing pus' },
   ],
 },
-
 {
   id: 'bio-osmosis',
-  exam: true,
-  retired: true,
   /* Filed under Chapter 3 rather than standing alone: it is section 3.3 pulled
      out for one test, and once that test is behind us it belongs with the
      chapter it came from rather than holding a shelf of its own. */
   group: 'Chapter 3 — Cells',
+  exam: true,
+  retired: true,
   added: '2026-08-12',
   termNo: 1,
   course: 'BIO101 · Anatomy & Physiology 1',
@@ -4006,7 +4011,6 @@ window.DECKS = [
     { term: 'Molecular size', def: 'why a small particle crosses a membrane faster than a bulky one, all else being equal' },
     { term: 'Surface area', def: 'the more membrane there is to cross, the more can move at once — the reason alveoli and intestinal villi are so folded' },
   ],
-
   questions: [
     { q: 'In osmosis, which way does water move?',
       choices: [
@@ -4090,7 +4094,6 @@ window.DECKS = [
       why: 'That stable-but-unequal condition is the physiological steady state. A cell that reached true equilibrium with its surroundings would be dead.' },
   ],
 },
-
 {
   id: 'mp49-pharmacology',
   group: 'Medications',
@@ -4162,12 +4165,11 @@ window.DECKS = [
       why: 'Both prescription and OTC medications must be proven safe and effective first. Supplements have no such requirement — which is why the provider must know what the patient is taking.' },
   ],
 },
-
 {
   id: 'mp49-test-review',
   group: 'Medications',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-08-31',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -4176,7 +4178,6 @@ window.DECKS = [
   /* The instructor released thirteen questions. Ten had answers written down
      and are built here; the other three are left out on purpose and are worth
      chasing before the test:
-
        - "Abbreviations" is a topic rather than a question. The lecture notes
          do carry the list it points at (Rx, inscription, subscription,
          signature, DAW box, DEA number, and the spoon conversions), so it can
@@ -4187,7 +4188,6 @@ window.DECKS = [
        - "Drugs have to be separated, double locked and verified" is a statement,
          not a question. It reads like the answer to something about storing
          controlled substances, but that question was not written down.
-
      Cards run term-first because that is the direction this app studies in: it
      shows the description and asks for the name. The schedule classifications
      are one question on her list but five separate cards here, since each level
@@ -4207,7 +4207,7 @@ window.DECKS = [
     { term: 'Antibiotic', also: ['Antibacterial'], def: 'the example given of a drug that requires a prescription, used against bacteria' },
     { term: 'Vasodilator', def: 'a drug that widens the vessels to decrease blood pressure' },
     { term: 'Antihistamine', def: 'a drug used to treat allergic reactions' },
-    { fact: true, term: 'Where expired drugs are returned', def: 'to the pharmacy' }
+    { fact: true, term: 'Where expired drugs are returned', def: 'to the pharmacy' },
   ],
   questions: [
     { q: 'Which of the following drugs is used to decrease blood pressure?',
@@ -4227,14 +4227,14 @@ window.DECKS = [
       why: 'The pharmacy handles the disposal. The DEA registers the physician to prescribe controlled substances, which is a separate matter.' },
     { q: 'Giving a patient a medication to take at a later time is called:',
       choices: ['Dispensing', 'Administering', 'Prescribing', 'Compounding'], answer: 0,
-      why: 'Administering means the drug is given now, by whatever route the physician ordered. Prescribing is writing the order in the first place.' }
-  ]
+      why: 'Administering means the drug is given now, by whatever route the physician ordered. Prescribing is writing the order in the first place.' },
+  ],
 },
 {
   id: 'mp49-abbreviations',
   group: 'Medications',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-08-31',
   termNo: 1,
   course: 'M103 · Medical Procedures',
@@ -4243,22 +4243,18 @@ window.DECKS = [
   /* Question 4 on the instructor's list is just the word "Abbreviations", with
      no answer written down. This is that list, taken from the collaborative
      notes the class keeps.
-
      The shared list holds Qid and QID, and Tid and TID, as separate entries.
      They are the same abbreviation, so they are one card each here. Two cards
      with one term are unanswerable in Recall: whatever you type is graded
      against one of them while the other still waits in the queue.
-
      THREE ENTRIES LOOK LIKE TRANSCRIPTION SLIPS, and none is silently
      corrected. Each card carries the class wording as an accepted answer and a
      note saying which form is standard, so nothing is lost if the instructor
      asks for it the way the notes have it. See the notes on H2O2, SUPP and CAPS.
-
      A handful of definitions describe rather than translate: "CAPS", "CONTRA"
      and "SUPP" all appear inside their own expansions, and a prompt that prints
      its own answer tests spelling rather than knowledge. The plain expansion is
      kept in each card's note instead.
-
      Nine of these also appear in the Chapter 51 deck. That is deliberate, the
      same way the other test-review decks repeat their chapter material. */
   cards: [
@@ -4313,7 +4309,7 @@ window.DECKS = [
       note: 'Short for suppository.' },
     { term: 'UNG', def: 'ointment' },
     { term: 'TBSP', also: ['T'], def: '15 mL, a tablespoon' },
-    { term: 'TSP', def: '5 mL, a teaspoon' }
+    { term: 'TSP', def: '5 mL, a teaspoon' },
   ],
   questions: [
     { q: 'A medication ordered QID is given how often?',
@@ -4331,8 +4327,8 @@ window.DECKS = [
       why: 'PRN is the as-needed one, which is the opposite kind of instruction.' },
     { q: 'How much is a tablespoon in millilitres?',
       choices: ['15 mL', '5 mL', '10 mL', '30 mL'], answer: 0,
-      why: 'A teaspoon is 5 mL, so a tablespoon is three teaspoons.' }
-  ]
+      why: 'A teaspoon is 5 mL, so a tablespoon is three teaspoons.' },
+  ],
 },
 {
   id: 'mp51-administration',
@@ -4454,7 +4450,7 @@ window.DECKS = [
     { term: 'Crossing over the sterile field', def: 'a break in technique, because anything falling from you lands on what is below' },
     { term: 'Coughing or sneezing over the sterile field', def: 'a break in technique, because the droplets carry microorganisms onto it' },
     { fact: true, term: 'How many sterile guidelines there are in total',
-      def: 'thirteen, covering body position, what may touch what, and how the field is handled' }
+      def: 'thirteen, covering body position, what may touch what, and how the field is handled' },
   ],
   questions: [
     { q: 'When something non-sterile touches something sterile, it is called:',
@@ -4505,8 +4501,8 @@ window.DECKS = [
       why: 'The guideline is about keeping it under observation, not about the back itself.' },
     { q: 'How many sterile guidelines are there in total?',
       choices: ['Thirteen', 'Eleven', 'Twelve', 'Fifteen'], answer: 0,
-      why: 'They cover body position, what may touch what, and how the field is handled.' }
-  ]
+      why: 'They cover body position, what may touch what, and how the field is handled.' },
+  ],
 },
 {
   id: 'mp52-lab',
@@ -4599,7 +4595,7 @@ window.DECKS = [
     { q: 'Which is a part of the syringe rather than the needle?',
       choices: ['Flange', 'Hilt', 'Lumen', 'Point'], answer: 0,
       why: 'The flange is the flared rim your fingers brace against while pushing the plunger.' },
-  ]
+  ],
 },
 {
   id: 'mp52-injections',
@@ -4715,7 +4711,7 @@ window.DECKS = [
     { q: 'Which sites are used for an intradermal injection?',
       choices: ['Anterior forearm, upper chest and mid back', 'Abdomen, thigh and upper arm', 'Deltoid and ventrogluteal', 'Vastus lateralis only'], answer: 0,
       why: 'They are flat, relatively hairless and easy to read a wheal on. The second list is the subcutaneous one.' },
-  ]
+  ],
 },
 {
   id: 'mp52-equipment',
@@ -4807,7 +4803,7 @@ window.DECKS = [
     { q: 'What is the hub of a needle?',
       choices: ['The wider base that attaches to the syringe', 'The hollow channel through the needle', 'The sharpened end', 'The flared rim of the barrel'], answer: 0,
       why: 'The hollow channel is the lumen, the sharpened end is the point, and the flared rim is the flange on the syringe.' },
-  ]
+  ],
 },
 {
   id: 'mt3-parts',
@@ -4837,7 +4833,7 @@ window.DECKS = [
     { fact: true, term: 'The four roots that all mean bone', def: 'oss/e, oss/i, ost/o and oste/o' },
     { fact: true, term: 'The three curvature roots', def: 'kyph/o hump, lord/o bent backward, scoli/o curved — all three take -osis' },
     { fact: true, term: 'The root with two unrelated meanings', def: 'myel/o, which means both bone marrow and spinal cord',
-      note: 'Worth pinning down now — my/o (muscle) in Chapter 4 looks almost identical and means something else again.' }
+      note: 'Worth pinning down now — my/o (muscle) in Chapter 4 looks almost identical and means something else again.' },
   ],
   questions: [
     { q: 'Arthrodesis breaks down into which parts?',
@@ -4855,8 +4851,8 @@ window.DECKS = [
       why: 'cost/o (rib) + chondr (cartilage) + -itis (inflammation). Two roots stacked before the suffix.' },
     { q: 'A term built on spondyl/o refers to which structure?',
       choices: ['Vertebrae', 'The skull', 'The lower back', 'A bursa'], answer: 0,
-      why: 'Spondylosis, spondylolisthesis and ankylosing spondylitis all concern the vertebrae. Note lumb/o also points at the back, but means the region, not the bones.' }
-  ]
+      why: 'Spondylosis, spondylolisthesis and ankylosing spondylitis all concern the vertebrae. Note lumb/o also points at the back, but means the region, not the bones.' },
+  ],
 },
 {
   id: 'mt3-structure',
@@ -4896,7 +4892,7 @@ window.DECKS = [
     { term: 'Hinge joint', def: 'the type allowing movement primarily in one direction or plane, as at the knees and elbows' },
     { term: 'Bursa', def: 'the fluid-filled sac cushioning an area subject to friction during movement' },
     { fact: true, term: 'The three types of joints', def: 'fibrous, cartilaginous and synovial' },
-    { fact: true, term: 'Two types of synovial joint', def: 'ball-and-socket and hinge' }
+    { fact: true, term: 'Two types of synovial joint', def: 'ball-and-socket and hinge' },
   ],
   questions: [
     { q: 'Which type of joint allows only slight movement?',
@@ -4910,8 +4906,8 @@ window.DECKS = [
       why: 'Its porous structure houses the blood-forming tissue. That is also why spongy bone is lighter and more prone to fracture.' },
     { q: 'The soft spots on a newborn skull are called:',
       choices: ['Fontanelles', 'Sutures', 'Foramina', 'Processes'], answer: 0,
-      why: 'They are fibrous joints that have not yet hardened. In an adult the same joints are sutures.' }
-  ]
+      why: 'They are fibrous joints that have not yet hardened. In an adult the same joints are sutures.' },
+  ],
 },
 {
   id: 'mt3-skeleton',
@@ -4962,7 +4958,7 @@ window.DECKS = [
     { fact: true, term: 'The three auditory ossicles', def: 'malleus, incus and stapes' },
     { fact: true, term: 'The three pelvic girdle bones', def: 'ilium, ischium and pubis' },
     { fact: true, term: 'The three rib categories', def: 'true (7 pairs), false (3 pairs) and floating (2 pairs)' },
-    { fact: true, term: 'How many bones in a typical adult skeleton', def: 'about 206 — 80 axial and 126 appendicular' }
+    { fact: true, term: 'How many bones in a typical adult skeleton', def: 'about 206 — 80 axial and 126 appendicular' },
   ],
   questions: [
     { q: 'Which forearm bone is the larger and longer of the two?',
@@ -4979,8 +4975,8 @@ window.DECKS = [
       why: 'T1 through T12. Cervical form the neck, lumbar the lower back — knowing the order down the spine answers most questions of this shape.' },
     { q: 'How many bones form the wrist?',
       choices: ['Eight', 'Five', 'Fourteen', 'Seven'], answer: 0,
-      why: 'Eight carpals, five metacarpals in the palm, fourteen phalanges in the fingers. The three numbers are worth learning together.' }
-  ]
+      why: 'Eight carpals, five metacarpals in the palm, fourteen phalanges in the fingers. The three numbers are worth learning together.' },
+  ],
 },
 {
   id: 'mt3-pathology',
@@ -5044,7 +5040,7 @@ window.DECKS = [
     { term: 'Fat embolus', def: 'fat cells from yellow marrow released into the bloodstream after a fracture' },
     { fact: true, term: 'The three abnormal curvatures of the spine', def: 'kyphosis, lordosis and scoliosis' },
     { fact: true, term: 'Dislocation versus subluxation', def: 'dislocation is total displacement from the joint, subluxation is partial' },
-    { fact: true, term: 'Osteoporosis versus osteopenia', def: 'the first is marked loss of bone density, the second is thinner-than-average density that has not yet reached that point' }
+    { fact: true, term: 'Osteoporosis versus osteopenia', def: 'the first is marked loss of bone density, the second is thinner-than-average density that has not yet reached that point' },
   ],
   questions: [
     { q: 'An abnormal sideways curvature of the spine is:',
@@ -5061,8 +5057,8 @@ window.DECKS = [
       why: 'The same deficiency in a child is rickets. Estrogen loss after menopause drives osteoporosis, which is a different mechanism.' },
     { q: 'Blood within a joint is called:',
       choices: ['Hemarthrosis', 'Hemophilia', 'Synovitis', 'Bursitis'], answer: 0,
-      why: 'hem (blood) + arthr (joint) + -osis. Building the term from its parts beats memorising it whole.' }
-  ]
+      why: 'hem (blood) + arthr (joint) + -osis. Building the term from its parts beats memorising it whole.' },
+  ],
 },
 {
   id: 'mt3-procedures',
@@ -5110,7 +5106,7 @@ window.DECKS = [
     { term: 'Phantom limb pain', def: 'the post-amputation sensation of pain from a body part that is no longer there' },
     { fact: true, term: 'Allogenic versus autologous', def: 'allogenic marrow comes from a compatible donor, autologous from the patient' },
     { fact: true, term: 'The two bone density tests', def: 'ultrasonic screening at the heel, and dual x-ray absorptiometry of the spine and hips' },
-    { fact: true, term: 'Which fixation stays in the body', def: 'internal — the external kind is removed once the bone has healed' }
+    { fact: true, term: 'Which fixation stays in the body', def: 'internal — the external kind is removed once the bone has healed' },
   ],
   questions: [
     { q: 'Which specialist treats disorders of the foot?',
@@ -5125,14 +5121,14 @@ window.DECKS = [
       why: 'lamin (lamina) + -ectomy (surgical removal). Removing the lamina enlarges the spinal column and relieves pressure on the cord.' },
     { q: 'Which fracture treatment is NOT usually removed after healing?',
       choices: ['Internal fixation', 'External fixation', 'Traction', 'Closed reduction'], answer: 0,
-      why: 'Plates and pins placed into the bone stay put. External appliances come off, and the other two are not implants at all.' }
-  ]
+      why: 'Plates and pins placed into the bone stay put. External appliances come off, and the other two are not implants at all.' },
+  ],
 },
 {
   id: 'mt3-guide',
   group: 'Chapter 3 — The Skeletal System',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-08-26',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -5141,14 +5137,12 @@ window.DECKS = [
   /* The guide is a flat list of 60 "X – Y" lines, so these are near-verbatim,
      only turned around into term/definition and given an article so the
      definition reads as a phrase.
-
      Two terms appear TWICE in the guide with different wording — compression
      fracture ("vertebral crush fracture" / "osteoporosis-related fracture") and
      Paget's disease ("abnormal bone breakdown and formation" / "of unknown
      cause"). Each is merged into one card carrying both halves. Left as two
      cards they would be unanswerable: Recall grades what you type against one
      of them while the other still waits in the queue.
-
      Where the guide gives an alias it is kept as a comma alternate so Recall
      accepts either spelling — crepitation/crepitus, avascular
      necrosis/osteonecrosis. Chapter 3 already has five decks built from the
@@ -5217,8 +5211,8 @@ window.DECKS = [
     { term: 'Osteoarthritis', def: 'wear-and-tear arthritis' },
     { term: 'Rickets', def: 'a vitamin D deficiency disease occurring in children' },
     { term: 'Osteoclasis', def: 'the surgical fracture of a bone to correct a deformity' },
-    { term: 'Open reduction and internal fixation (ORIF)', fact: true, def: 'a repair in which a plate or pins are placed directly into the bone to hold the fragments in place' }
-  ]
+    { term: 'Open reduction and internal fixation (ORIF)', fact: true, def: 'a repair in which a plate or pins are placed directly into the bone to hold the fragments in place' },
+  ],
 },
 {
   id: 'mt4-parts',
@@ -5252,7 +5246,7 @@ window.DECKS = [
     { fact: true, term: 'The degree prefixes for muscle terms', def: 'a- without, dys- bad, hypo- deficient, hyper- excessive, brady- slow' },
     { fact: true, term: 'The number prefixes for muscle terms', def: 'bi- two, tri- three, quadr/i- four, hemi- half' },
     { fact: true, term: 'The two roots most often confused', def: 'my/o is muscle, myel/o is bone marrow or spinal cord',
-      note: 'A myoma is a muscle tumour; a myeloma is a marrow tumour. One letter apart, different systems.' }
+      note: 'A myoma is a muscle tumour; a myeloma is a marrow tumour. One letter apart, different systems.' },
   ],
   questions: [
     { q: 'Bradykinesia breaks down into which parts?',
@@ -5270,8 +5264,8 @@ window.DECKS = [
       why: '-lysis means setting free. Compare tenotomy (cutting), tenodesis (binding) and tenosynovitis (inflammation) — same root, four different suffixes.' },
     { q: 'A patient described as atonic is lacking:',
       choices: ['Normal muscle tone', 'Coordination', 'Any movement at all', 'Muscle mass'], answer: 0,
-      why: 'a- (without) + ton (tone) + -ic. Lack of coordination would be ataxia, from tax/o.' }
-  ]
+      why: 'a- (without) + ton (tone) + -ic. Lack of coordination would be ataxia, from tax/o.' },
+  ],
 },
 {
   id: 'mt4-structure',
@@ -5314,7 +5308,7 @@ window.DECKS = [
     { fact: true, term: 'Which muscle type is striated but involuntary', def: 'myocardial — it looks like skeletal muscle but behaves like smooth' },
     { fact: true, term: 'Tendons versus ligaments', def: 'tendons attach muscle to bone, ligaments join bone to bone' },
     { fact: true, term: 'What percentage of body weight is muscle', def: 'about 40 to 45%, across more than 600 muscles' },
-    { fact: true, term: 'How muscles get their names', def: 'origin and insertion, action, location, fiber direction, number of divisions, and size or shape' }
+    { fact: true, term: 'How muscles get their names', def: 'origin and insertion, action, location, fiber direction, number of divisions, and size or shape' },
   ],
   questions: [
     { q: 'Which muscle type is striated in appearance but involuntary in control?',
@@ -5328,8 +5322,8 @@ window.DECKS = [
       why: 'The origin is the anchor: nearer the midline and less movable. Muscles like the sternocleidomastoid are named for both.' },
     { q: 'A muscle named rectus has fibers running:',
       choices: ['Straight, along the vertical axis', 'At a slant', 'Crosswise', 'In a ring'], answer: 0,
-      why: 'Oblique is slanted, transverse is crosswise, sphincter is ring-like. All four naming words appear in real muscle names.' }
-  ]
+      why: 'Oblique is slanted, transverse is crosswise, sphincter is ring-like. All four naming words appear in real muscle names.' },
+  ],
 },
 {
   id: 'mt4-motions',
@@ -5361,7 +5355,7 @@ window.DECKS = [
     { fact: true, term: 'The four opposing motion pairs', def: 'abduction and adduction, flexion and extension, elevation and depression, supination and pronation' },
     { fact: true, term: 'A memory aid for supination', def: 'the palm turns up, as though carrying a bowl of soup' },
     { fact: true, term: 'The two ankle motions', def: 'dorsiflexion bends the foot upward, plantar flexion bends it downward' },
-    { fact: true, term: 'Rotation versus circumduction', def: 'rotation turns a bone on its own axis, circumduction makes a circle at the far end of a limb' }
+    { fact: true, term: 'Rotation versus circumduction', def: 'rotation turns a bone on its own axis, circumduction makes a circle at the far end of a limb' },
   ],
   questions: [
     { q: 'Movement of a limb away from the midline of the body is:',
@@ -5375,8 +5369,8 @@ window.DECKS = [
       why: 'Straightening a limb opens the angle. Going past the normal limit is hyperextension, which is a third option on this same axis.' },
     { q: 'Rotating the forearm so the palm faces upward is:',
       choices: ['Supination', 'Pronation', 'Circumduction', 'Adduction'], answer: 0,
-      why: 'Pronation is the reverse, palm down. The pair applies to the sole of the foot as well as to the hand.' }
-  ]
+      why: 'Pronation is the reverse, palm down. The pair applies to the sole of the foot as well as to the hand.' },
+  ],
 },
 {
   id: 'mt4-pathology',
@@ -5443,7 +5437,7 @@ window.DECKS = [
     { fact: true, term: 'Sprain versus strain', def: 'a sprain tears a ligament, a strain tears a muscle or tendon attachment' },
     { fact: true, term: 'Tendinitis versus tendinosis', def: 'tendinitis is acute inflammation, tendinosis is a chronic unhealed condition' },
     { fact: true, term: 'Incomplete versus complete spinal cord injury', def: 'some function remains below the injury in an incomplete one; a complete one means total loss of sensation and muscle control below it' },
-    { fact: true, term: 'The two most common forms of muscular dystrophy', def: 'Duchenne and Becker' }
+    { fact: true, term: 'The two most common forms of muscular dystrophy', def: 'Duchenne and Becker' },
   ],
   questions: [
     { q: 'Which term describes paralysis of all four extremities?',
@@ -5463,8 +5457,8 @@ window.DECKS = [
       why: 'Muscular dystrophy is genetic, fibromyalgia is a chronic pain condition. my + -asthenia literally means muscle weakness.' },
     { q: 'Leg pain from poor circulation that appears during exercise and eases with rest is:',
       choices: ['Intermittent claudication', 'A cramp', 'Contracture', 'Shin splint'], answer: 0,
-      why: 'Claudication means limping, and intermittent means coming and going. The exercise-then-rest pattern is the giveaway.' }
-  ]
+      why: 'Claudication means limping, and intermittent means coming and going. The exercise-then-rest pattern is the giveaway.' },
+  ],
 },
 {
   id: 'mt4-procedures',
@@ -5508,7 +5502,7 @@ window.DECKS = [
     { term: 'Myotomy', def: 'a surgical incision into a muscle' },
     { fact: true, term: 'The four tendon procedures', def: 'tenodesis binds, tenolysis frees, tenotomy cuts, and tenorrhaphy sutures' },
     { fact: true, term: 'What RICE stands for', def: 'rest, ice, compression, elevation' },
-    { fact: true, term: 'Physiatrist versus physical therapist', def: 'the physiatrist is a physician specialising in rehabilitation; the therapist delivers the treatment' }
+    { fact: true, term: 'Physiatrist versus physical therapist', def: 'the physiatrist is a physician specialising in rehabilitation; the therapist delivers the treatment' },
   ],
   questions: [
     { q: 'Which procedure measures the electrical activity within muscle fibers?',
@@ -5524,14 +5518,14 @@ window.DECKS = [
     { q: 'RICE, the standard first aid for soft tissue injury, stands for:',
       choices: ['Rest, ice, compression, elevation', 'Rest, immobilise, compress, elevate',
         'Reduce, ice, compress, extend', 'Rest, ice, cast, elevation'], answer: 0,
-      why: 'Each wrong option changes one word, which is how acronym questions are usually built.' }
-  ]
+      why: 'Each wrong option changes one word, which is how acronym questions are usually built.' },
+  ],
 },
 {
   id: 'mt4-guide',
   group: 'Chapter 4 — The Muscular System',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-08-26',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -5539,11 +5533,9 @@ window.DECKS = [
   source: 'Chapter 4 — instructor study guide (muscular system)',
   /* The guide is a flat list of 57 "X – Y" lines with no repeats, so these are
      near-verbatim, only turned around into term/definition.
-
      One definition had to be rewritten rather than copied: the guide defines
      carpal tunnel syndrome as "symptoms from inflamed tendons in the carpal
      tunnel", which prints the answer inside the prompt. Named the wrist instead.
-
      Where the guide gives an alias it is kept as a comma alternate so Recall
      accepts either — heel spur/calcaneal spur. Chapter 4 already has five decks
      built from the course notes; this one repeats that ground on purpose,
@@ -5607,8 +5599,8 @@ window.DECKS = [
     { term: 'Carpal tunnel syndrome', def: 'the symptoms produced when inflamed tendons press on the nerve passing through the wrist' },
     { term: 'Epicondylitis', def: 'inflammation of the tissues surrounding the elbow, such as tennis elbow' },
     { term: 'Pronation', def: 'rotating so that the palm or sole faces downward or backward' },
-    { term: 'Tenosynovitis', def: 'inflammation of the sheath around a tendon' }
-  ]
+    { term: 'Tenosynovitis', def: 'inflammation of the sheath around a tendon' },
+  ],
 },
 {
   id: 'bio-ch7-1',
@@ -5654,7 +5646,7 @@ window.DECKS = [
     { fact: true, term: 'The living tissues found in bone', def: 'bone tissue, blood, nerves, cartilage and other connective tissues' },
     { fact: true, term: 'Where red marrow is found in an adult', def: 'the spongy bone of the skull, ribs, sternum, clavicles, vertebrae and hip bones' },
     { fact: true, term: 'What proportion of bone matter is compact', def: 'more than 75% by weight' },
-    { fact: true, term: 'The two canals of compact bone', def: 'central (Haversian) canals run longitudinally; perforating (Volkmann) canals run transversely between them' }
+    { fact: true, term: 'The two canals of compact bone', def: 'central (Haversian) canals run longitudinally; perforating (Volkmann) canals run transversely between them' },
   ],
   questions: [
     { q: 'Which bone tissue has a continuous extracellular matrix with no gaps?',
@@ -5675,8 +5667,8 @@ window.DECKS = [
       why: 'Central and Haversian are the same thing, and both run longitudinally. Canaliculi are the tiny channels between cells, not vessel passages.' },
     { q: 'The patella is an example of which type of bone?',
       choices: ['Sesamoid', 'Flat', 'Irregular', 'Long'], answer: 0,
-      why: 'It sits inside a tendon crossing the knee. Sesamoid bones are also classed as a special kind of SHORT bone, so a question may accept either framing.' }
-  ]
+      why: 'It sits inside a tendon crossing the knee. Sesamoid bones are also classed as a special kind of SHORT bone, so a question may accept either framing.' },
+  ],
 },
 {
   id: 'bio-ch7-2',
@@ -5724,7 +5716,7 @@ window.DECKS = [
     { fact: true, term: 'The three vitamins affecting bone development', def: 'D for calcium absorption, A for osteoblast and osteoclast activity, C for collagen synthesis' },
     { fact: true, term: 'The hormones affecting bone growth', def: 'growth hormone, thyroxine, parathyroid hormone, testosterone and estrogens' },
     { fact: true, term: 'The order of events in fracture repair', def: 'hematoma, then invading vessels and osteoblasts, then a soft cartilaginous callus, then a hard bony callus, then removal of the excess' },
-    { fact: true, term: 'What proportion of bone protein is collagen', def: 'about 90%' }
+    { fact: true, term: 'What proportion of bone protein is collagen', def: 'about 90%' },
   ],
   questions: [
     { q: 'Which bones develop within sheetlike layers of connective tissue rather than from cartilage?',
@@ -5746,8 +5738,8 @@ window.DECKS = [
       why: 'Blood vessels tear before anything can be rebuilt. The sequence is the question here, and each distractor is a real later stage.' },
     { q: 'Excess growth hormone AFTER the epiphyseal plates have ossified causes:',
       choices: ['Acromegaly', 'Pituitary gigantism', 'Pituitary dwarfism', 'Osteomalacia'], answer: 0,
-      why: 'Once the plates close, bones can no longer lengthen, so the hands, feet and jaw thicken instead. Gigantism is the same excess BEFORE closure.' }
-  ]
+      why: 'Once the plates close, bones can no longer lengthen, so the hands, feet and jaw thicken instead. Gigantism is the same excess BEFORE closure.' },
+  ],
 },
 {
   id: 'bio-ch7-3',
@@ -5912,7 +5904,7 @@ window.DECKS = [
     { term: 'Frontal sinuses', def: 'the pair above each eye, near the midline' },
     { term: 'Sphenoidal sinuses', def: 'the pair lying side by side, separated by a bony septum projecting down into the nasal cavity' },
     { term: 'Ethmoidal sinuses', def: 'the many small air cells within the lateral masses of that bone' },
-    { term: 'Maxillary sinuses', def: 'the largest pair, running from the floor of the orbits to the roots of the upper teeth' }
+    { term: 'Maxillary sinuses', def: 'the largest pair, running from the floor of the orbits to the roots of the upper teeth' },
   ],
   questions: [
     { q: 'Which cranial bone contains the sella turcica?',
@@ -5936,8 +5928,8 @@ window.DECKS = [
       why: 'It may stay open into the second year, while the posterior closes at about two months. The closing ORDER is asked as often as the names.' },
     { q: 'A rounded process that articulates with another bone is a condyle. What sits just above one?',
       choices: ['An epicondyle', 'A tubercle', 'A trochanter', 'A tuberosity'], answer: 0,
-      why: 'The prefix does the work. The other three are all projections too, which is what makes the surface-marking vocabulary its own test.' }
-  ]
+      why: 'The prefix does the work. The other three are all projections too, which is what makes the surface-marking vocabulary its own test.' },
+  ],
 },
 {
   id: 'bio-ch7-4',
@@ -6033,7 +6025,7 @@ window.DECKS = [
     { fact: true, term: 'The three categories of rib', def: 'true (7 pairs), false (5 pairs) and floating (the lowest 2), with floating being a subset of false' },
     { fact: true, term: 'The three parts of the sternum', def: 'manubrium, body and xiphoid process' },
     { fact: true, term: 'The three abnormal spinal curvatures', def: 'kyphosis, scoliosis and lordosis' },
-    { fact: true, term: 'The feature unique to cervical vertebrae', def: 'transverse foramina, which carry arteries to the brain' }
+    { fact: true, term: 'The feature unique to cervical vertebrae', def: 'transverse foramina, which carry arteries to the brain' },
   ],
   questions: [
     { q: 'Which feature is found ONLY in the cervical vertebrae?',
@@ -6059,8 +6051,8 @@ window.DECKS = [
     { q: 'The sternal angle is a clinical landmark found at the level of which structure?',
       choices: ['The second costal cartilage', 'The first rib',
         'The xiphoid process', 'The clavicle'], answer: 0,
-      why: 'It marks where the manubrium meets the body, because the two lie in different planes. Counting ribs in a clinical exam starts from it.' }
-  ]
+      why: 'It marks where the manubrium meets the body, because the two lie in different planes. Counting ribs in a clinical exam starts from it.' },
+  ],
 },
 {
   id: 'bio-ch7-5',
@@ -6122,7 +6114,7 @@ window.DECKS = [
     { fact: true, term: 'The bones of the upper limb', def: 'humerus, radius, ulna, carpals, metacarpals and phalanges' },
     { fact: true, term: 'Which forearm bone is longer, and which side each sits on', def: 'the ulna is longer and medial; the radius is shorter and lateral, on the thumb side' },
     { fact: true, term: 'The two fossae of the humerus and when each is used', def: 'the coronoid fossa anteriorly when the elbow bends, the olecranon fossa posteriorly when it straightens' },
-    { fact: true, term: 'Why the thumb can oppose the fingers', def: 'the lateral metacarpal is the most freely movable of the five' }
+    { fact: true, term: 'Why the thumb can oppose the fingers', def: 'the lateral metacarpal is the most freely movable of the five' },
   ],
   questions: [
     { q: 'The head of the humerus fits into which structure?',
@@ -6146,8 +6138,8 @@ window.DECKS = [
       why: 'Five is the metacarpal count and fourteen the phalanges, so the distractors are the neighbouring bones of the same hand.' },
     { q: 'Which bone braces the scapula and helps hold the shoulder in place?',
       choices: ['Clavicle', 'Humerus', 'Sternum', 'First rib'], answer: 0,
-      why: 'It is the only bony strut between the axial skeleton and the shoulder blade, which is also why breaking it drops the shoulder.' }
-  ]
+      why: 'It is the only bony strut between the axial skeleton and the shoulder blade, which is also why breaking it drops the shoulder.' },
+  ],
 },
 {
   id: 'bio-ch7-6',
@@ -6218,7 +6210,7 @@ window.DECKS = [
     { fact: true, term: 'When height begins to decrease, and by how much', def: 'from about age thirty, roughly 1/16 of an inch a year' },
     { fact: true, term: 'Why the upper femur breaks so often in older people', def: 'it is largely trabecular bone, which weakens sooner than compact bone, so that end is destabilised first' },
     { fact: true, term: 'The most common fractures in older adults', def: 'vertebral compression and hip first, then wrist, leg and pelvis' },
-    { fact: true, term: 'How bone loss differs by sex after menopause', def: 'females lose 15–20% of trabecular bone in the first decade, two to three times the male rate, evening out by about age seventy' }
+    { fact: true, term: 'How bone loss differs by sex after menopause', def: 'females lose 15–20% of trabecular bone in the first decade, two to three times the male rate, evening out by about age seventy' },
   ],
   questions: [
     { q: 'Which part of the hip bone bears body weight when a person is sitting?',
@@ -6244,8 +6236,8 @@ window.DECKS = [
     { q: 'Which structure is the LARGEST opening in the skeleton?',
       choices: ['Obturator foramen', 'Foramen magnum',
         'Greater sciatic notch', 'Pelvic outlet'], answer: 0,
-      why: 'The foramen magnum is the one most people name, which is what makes it the useful wrong answer here.' }
-  ]
+      why: 'The foramen magnum is the one most people name, which is what makes it the useful wrong answer here.' },
+  ],
 },
 {
   id: 'bio-ch7-guide',
@@ -6257,7 +6249,7 @@ window.DECKS = [
   course: 'BIO101 · Anatomy & Physiology 1',
   title: 'Ch. 7 — Skeletal System: Study Guide Slides',
   source: 'Chapter 7 — posted lecture outline slides',
-  note: "This deck only references the ‘study guide PowerPoint’ from Canvas. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only references the ‘study guide PowerPoint’ from Canvas. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { term: 'The tissues that make up a bone', def: 'bone tissue, cartilage, dense connective tissue, blood and nervous tissue', fact: true },
     { term: 'The four things bones do', def: 'support and protect softer tissues, provide points of attachment for muscles, house blood-producing cells, and store inorganic salts', fact: true },
@@ -6301,8 +6293,8 @@ window.DECKS = [
     { term: 'The bones of the lower limb', def: 'femur, patella, tibia, fibula, tarsals, metatarsals and phalanges', fact: true },
     { term: 'Talus', def: 'the ankle bone articulating with the two leg bones' },
     { term: 'Calcaneus', def: 'the largest ankle bone, forming the heel' },
-    { term: 'What happens to bone with age', def: 'osteoclasts come to outnumber osteoblasts, so bone is removed faster than it is replaced', fact: true }
-  ]
+    { term: 'What happens to bone with age', def: 'osteoclasts come to outnumber osteoblasts, so bone is removed faster than it is replaced', fact: true },
+  ],
 },
 {
   id: 'bio-ch8-1',
@@ -6369,7 +6361,7 @@ window.DECKS = [
     { term: 'Multiaxial', def: 'permitting movement in all planes, including rotation' },
     { term: 'Biaxial', def: 'permitting movement in two planes' },
     { term: 'Uniaxial', def: 'permitting movement in one plane only' },
-    { term: 'Nonaxial', def: 'permitting sliding or twisting rather than movement around an axis' }
+    { term: 'Nonaxial', def: 'permitting sliding or twisting rather than movement around an axis' },
   ],
   questions: [
     { q: 'A syndesmosis is functionally classified as:',
@@ -6386,8 +6378,8 @@ window.DECKS = [
       why: 'The cartilage has to stay bare to slide. Everything else inside the capsule gets covered, and the membrane even folds into villi to increase its surface area.' },
     { q: 'What happens to a temporary synchondrosis once ossification is complete?',
       choices: ['It becomes a synostosis', 'It becomes a symphysis', 'It becomes a suture', 'It becomes a synovial joint'], answer: 0,
-      why: 'The epiphyseal plate becomes an epiphyseal line, usually before age twenty-five, and the joint turns bony and immovable.' }
-  ]
+      why: 'The epiphyseal plate becomes an epiphyseal line, usually before age twenty-five, and the joint turns bony and immovable.' },
+  ],
 },
 {
   id: 'bio-ch8-2',
@@ -6427,7 +6419,7 @@ window.DECKS = [
     { term: 'Protraction', def: 'moving a part forward, as in thrusting the head forward' },
     { term: 'Retraction', def: 'moving a part backward, as in pulling the head back' },
     { term: 'Elevation', def: 'raising a part, as in shrugging the shoulders' },
-    { term: 'Depression', def: 'lowering a part, as in drooping the shoulders' }
+    { term: 'Depression', def: 'lowering a part, as in drooping the shoulders' },
   ],
   questions: [
     { q: 'When a muscle contracts, which end moves?',
@@ -6442,8 +6434,8 @@ window.DECKS = [
       why: 'It moves the front of the foot away from the shin. Dorsiflexion is the opposite — rocking back onto the heels brings the foot toward the shin.' },
     { q: 'Which movement carries the end of a limb through a circular path?',
       choices: ['Circumduction', 'Rotation', 'Abduction', 'Supination'], answer: 0,
-      why: 'Rotation is the near-miss: it turns a part around an axis in place, while circumduction sweeps the far end around a circle.' }
-  ]
+      why: 'Rotation is the near-miss: it turns a part around an axis in place, while circumduction sweeps the far end around a circle.' },
+  ],
 },
 {
   id: 'bio-ch8-3',
@@ -6513,7 +6505,7 @@ window.DECKS = [
     { term: 'Pannus', def: 'the mass formed when an inflamed synovial membrane thickens in rheumatoid arthritis' },
     { term: 'Bony ankylosis', def: 'the fusion of articulating bones when a damaged joint ossifies' },
     { term: 'Gout', def: 'the inflammatory arthritis caused by sharp urate crystals collecting in a joint, often the big toe' },
-    { term: 'Lyme arthritis', def: 'intermittent joint inflammation caused by a bacterial infection passed in a tick bite' }
+    { term: 'Lyme arthritis', def: 'intermittent joint inflammation caused by a bacterial infection passed in a tick bite' },
   ],
   questions: [
     { q: 'The cruciate ligaments are named according to their attachment to which bone?',
@@ -6537,8 +6529,8 @@ window.DECKS = [
       choices: ['It is held mainly by muscles rather than by bone shape or strong ligaments',
         'Its capsule is unusually tight', 'Its socket is unusually deep',
         'It has no ligaments at all'], answer: 0,
-      why: 'The loose capsule cannot hold the bones together by itself. The same looseness that gives the shoulder its range is what leaves it vulnerable.' }
-  ]
+      why: 'The loose capsule cannot hold the bones together by itself. The same looseness that gives the shoulder its range is what leaves it vulnerable.' },
+  ],
 },
 {
   id: 'bio-ch8-4',
@@ -6567,7 +6559,7 @@ window.DECKS = [
     { fact: true, term: 'Materials used for joint replacement', def: 'steel and titanium for larger joints, flexible silicone polymers for smaller ones, and ceramic in about 5% of hip replacements' },
     { fact: true, term: 'The two most commonly replaced joints', def: 'the knee, then the hip' },
     { fact: true, term: 'What 3D printing contributes to joint replacement', def: 'a customised model built from CT or MRI scans, shortening surgery and improving recovery and range of motion' },
-    { fact: true, term: 'Training required of a physical therapy assistant', def: 'a two-year college program and a certification exam, working under a physical therapist' }
+    { fact: true, term: 'Training required of a physical therapy assistant', def: 'a two-year college program and a certification exam, working under a physical therapist' },
   ],
   questions: [
     { q: 'Which class of joints actually grows STRONGER over a lifetime?',
@@ -6579,8 +6571,8 @@ window.DECKS = [
     { q: 'Reduced circulation of synovial fluid in an aging joint is caused by:',
       choices: ['Fewer capillaries serving the synovial membrane', 'Thicker articular cartilage',
         'Increased bursa size', 'Loss of the joint capsule'], answer: 0,
-      why: 'The membrane also becomes infiltrated with fibrous material and cartilage, so the joint loses elasticity and stiffens.' }
-  ]
+      why: 'The membrane also becomes infiltrated with fibrous material and cartilage, so the joint loses elasticity and stiffens.' },
+  ],
 },
 {
   id: 'bio-ch8-guide',
@@ -6592,21 +6584,18 @@ window.DECKS = [
   course: 'BIO101 · Anatomy & Physiology 1',
   title: 'Ch. 8 — Joints: Study Guide Slides',
   source: 'Chapter 8 — posted lecture outline slides',
-  note: "This deck only references the ‘study guide PowerPoint’ from Canvas. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only references the ‘study guide PowerPoint’ from Canvas. Be sure to review the other sections for the whole scope of the material.',
   /* Twenty-one slides, and the scope is narrower than the chapter in two ways
      worth knowing rather than quietly filling in.
-
      The slides say there are six types of synovial joint and then detail four:
      ball-and-socket, condylar, hinge and pivot. Plane and saddle are named
      nowhere. They are not added here, because this deck exists to say what the
      slides say; both are covered in Ch. 8.1.
-
      The same goes for the fibrous and cartilaginous joints. The slides show
      only the suture and the symphysis, so syndesmosis, gomphosis and
      synchondrosis are absent, and the movement slides are figures that name
      the movements without defining any of them. One fact card lists the
      movements the slides illustrate; the definitions live in Ch. 8.2.
-
      ONE SLIDE CONTRADICTS THE TEXTBOOK, on which joint is replaced most often.
      Neither is silently preferred; see the note on that card. */
   cards: [
@@ -6679,7 +6668,7 @@ window.DECKS = [
     { fact: true, term: 'Why synovial joints lose function with age',
       def: 'the capillary supply diminishes' },
     { fact: true, term: 'The paradox of disuse',
-      def: 'disuse hampers the nutrient supply to joints and speeds up stiffening, while activity and exercise keep them functional longer' }
+      def: 'disuse hampers the nutrient supply to joints and speeds up stiffening, while activity and exercise keep them functional longer' },
   ],
   questions: [
     { q: 'A suture between the flat bones of the skull is functionally classified as:',
@@ -6701,8 +6690,8 @@ window.DECKS = [
       why: 'The intervertebral discs lose water, so the column shortens and stiffens. The fibrous joints are the distractor worth noting, since those actually strengthen over a lifetime.' },
     { q: 'Which type of arthritis is autoimmune?',
       choices: ['Rheumatoid arthritis', 'Osteoarthritis', 'Lyme arthritis', 'Bursitis'], answer: 0,
-      why: 'Osteoarthritis is degenerative and Lyme arthritis follows a tick-borne infection, so all three have different causes. Bursitis is not arthritis at all, it is inflammation of a bursa.' }
-  ]
+      why: 'Osteoarthritis is degenerative and Lyme arthritis follows a tick-borne infection, so all three have different causes. Bursitis is not arthritis at all, it is inflammation of a bursa.' },
+  ],
 },
 
 /* ---------------------------------------------------------------------------
@@ -6788,7 +6777,7 @@ window.DECKS = [
     { term: 'Patellar tendinitis', def: 'the overuse injury known as jumper’s knee, brought on by frequent jumping followed by lateral movement' },
     { term: 'RICE', def: 'the first-line self-treatment of rest, ice, compression and elevation' },
     { term: 'Massage therapist', def: 'the practitioner who manipulates soft tissues by pressing, stroking, kneading, compressing and vibrating, to relieve pain and reduce stress',
-      note: 'Modern programs run 300 to 1,000 hours of class time and hands-on practice, plus continuing education. The practice dates back 5,000 years across many cultures.' }
+      note: 'Modern programs run 300 to 1,000 hours of class time and hands-on practice, plus continuing education. The practice dates back 5,000 years across many cultures.' },
   ],
   questions: [
     { q: 'Which connective tissue layer surrounds an individual muscle fiber?',
@@ -6811,10 +6800,9 @@ window.DECKS = [
     { q: 'Fluid accumulating inside a fascia-bound space, raising pressure and cutting off blood flow, describes:',
       choices: ['Compartment syndrome', 'Patellar tendinitis',
         'Muscular dystrophy', 'Myasthenia gravis'], answer: 0,
-      why: 'The treatment names the anatomy: a fasciotomy cuts the fascia to release the pressure.' }
-  ]
+      why: 'The treatment names the anatomy: a fasciotomy cuts the fascia to release the pressure.' },
+  ],
 },
-
 {
   id: 'bio-ch9-2',
   group: 'Chapter 9 — Muscles',
@@ -6829,7 +6817,6 @@ window.DECKS = [
      backwards: ATP is needed for relaxation as well as contraction, and in the
      cross-bridge cycle it is ATP BINDING that breaks the linkage while ATP
      BREAKDOWN re-cocks the head.
-
      The lactic acid question is left unsettled here on purpose. The book
      teaches the classic account and then says recent work on hydrogen ion and
      lactate suggests it is not that clear-cut. Both halves are on the card. */
@@ -6893,7 +6880,7 @@ window.DECKS = [
     { term: 'Dystrophin', def: 'the rod-shaped protein, only 0.002% of skeletal muscle protein, that binds the inside face of muscle cell membranes and supports them against the force of contraction' },
     { term: 'Muscular dystrophy', def: 'the disease that results when the protein supporting muscle cell membranes is absent, deficient, shortened or otherwise abnormal, so the cells lose their normal structure and die' },
     { term: 'Botulinum toxin', def: 'the substance produced by Clostridium botulinum growing in an oxygen-poor environment, which prevents the release of acetylcholine from axon terminals',
-      note: 'Symptoms run from nausea, vomiting and diarrhea through headache, dizziness and blurred or double vision to weakness, hoarseness, difficulty swallowing and eventually inability to breathe. An antitoxin inactivates what is still in the bloodstream but does not repair damage already done. Injected in small amounts as Botox, it treats migraine and smooths wrinkles.' }
+      note: 'Symptoms run from nausea, vomiting and diarrhea through headache, dizziness and blurred or double vision to weakness, hoarseness, difficulty swallowing and eventually inability to breathe. An antitoxin inactivates what is still in the bloodstream but does not repair damage already done. Injected in small amounts as Botox, it treats migraine and smooths wrinkles.' },
   ],
   questions: [
     { q: 'In the cross-bridge cycle, what causes a myosin head to release from the thin filament?',
@@ -6928,10 +6915,9 @@ window.DECKS = [
         'Acetylcholine keeps being released after death',
         'The sarcoplasmic reticulum keeps pumping calcium',
         'Lactic acid accumulates in the muscle'], answer: 0,
-      why: 'It is the clearest demonstration that ATP is needed to break cross-bridges. The filaments stay linked until the proteins begin to decompose.' }
-  ]
+      why: 'It is the clearest demonstration that ATP is needed to break cross-bridges. The filaments stay linked until the proteins begin to decompose.' },
+  ],
 },
-
 {
   id: 'bio-ch9-3',
   group: 'Chapter 9 — Muscles',
@@ -6999,7 +6985,7 @@ window.DECKS = [
     { fact: true, term: 'What forceful exercise does not improve',
       def: 'the ability to resist fatigue during aerobic activities such as running or swimming' },
     { term: 'Functional electrical stimulation', def: 'the technique in which electrodes on the skin over an injured muscle trigger action potentials in its motor neurons, preventing atrophy, increasing strength, reducing pain and promoting healing' },
-    { term: 'Targeted muscle reinnervation', def: 'the procedure in which muscles from a severed limb are reattached to the chest wall, so electromyography can detect the activity still reaching them and drive a myoelectric prosthetic' }
+    { term: 'Targeted muscle reinnervation', def: 'the procedure in which muscles from a severed limb are reattached to the chest wall, so electromyography can detect the activity still reaching them and drive a myoelectric prosthetic' },
   ],
   questions: [
     { q: 'Which term describes adding muscle fibers to take part in a contraction?',
@@ -7021,10 +7007,9 @@ window.DECKS = [
       why: 'It is the one packed with mitochondria, capillaries and myoglobin. Fast oxidative fibers are somewhat resistant but have a lesser oxidative capacity.' },
     { q: 'The latent period of a human muscle twitch lasts about:',
       choices: ['2 milliseconds', '2 seconds', '20 milliseconds', '200 milliseconds'], answer: 0,
-      why: 'It is the delay between stimulation and the start of contraction, and it is very short.' }
-  ]
+      why: 'It is the delay between stimulation and the start of contraction, and it is very short.' },
+  ],
 },
-
 {
   id: 'bio-ch9-4',
   group: 'Chapter 9 — Muscles',
@@ -7074,7 +7059,7 @@ window.DECKS = [
     { fact: true, term: 'Which muscle types are striated', def: 'skeletal and cardiac, but not smooth' },
     { fact: true, term: 'Which muscle type has multiple nuclei per cell',
       def: 'skeletal — smooth and cardiac cells each have a single nucleus' },
-    { fact: true, term: 'Which muscle type lacks transverse tubules', def: 'smooth muscle' }
+    { fact: true, term: 'Which muscle type lacks transverse tubules', def: 'smooth muscle' },
   ],
   questions: [
     { q: 'Smooth muscle uses which protein in place of troponin?',
@@ -7094,10 +7079,9 @@ window.DECKS = [
       choices: ['Stays refractory until the contraction ends',
         'Has no transverse tubules', 'Lacks actin and myosin',
         'Cannot be stimulated more than once'], answer: 0,
-      why: 'Being non-responsive during the contraction is exactly what prevents the twitches from summing. Its transverse tubules are in fact larger than those of skeletal muscle.' }
-  ]
+      why: 'Being non-responsive during the contraction is exactly what prevents the twitches from summing. Its transverse tubules are in fact larger than those of skeletal muscle.' },
+  ],
 },
-
 {
   id: 'bio-ch9-5',
   group: 'Chapter 9 — Muscles',
@@ -7136,7 +7120,7 @@ window.DECKS = [
     { fact: true, term: 'Why a muscle’s role has to be learned per movement',
       def: 'the roles reverse with the movement — the biceps brachii is the agonist for elbow flexion and the antagonist for elbow extension, while the triceps brachii is the reverse' },
     { fact: true, term: 'Two muscle pairs whose roles change with the movement',
-      def: 'pectoralis major and latissimus dorsi, synergistic for medial rotation of the arm but antagonistic for flexion and extension of the shoulder; and flexor carpi radialis and extensor carpi radialis longus, synergistic for abduction of the hand but antagonistic for flexion and extension of the wrist' }
+      def: 'pectoralis major and latissimus dorsi, synergistic for medial rotation of the arm but antagonistic for flexion and extension of the shoulder; and flexor carpi radialis and extensor carpi radialis longus, synergistic for abduction of the hand but antagonistic for flexion and extension of the wrist' },
   ],
   questions: [
     { q: 'Bending the upper limb at the elbow is which class of lever?',
@@ -7152,10 +7136,9 @@ window.DECKS = [
     { q: 'Pectoralis major and latissimus dorsi are antagonistic for:',
       choices: ['Flexion and extension of the shoulder', 'Medial rotation of the arm',
         'Adduction of the arm', 'Abduction of the hand'], answer: 0,
-      why: 'They are synergistic for medial rotation, which is the whole point of the example: the relationship depends on the movement, not on the muscles.' }
-  ]
+      why: 'They are synergistic for medial rotation, which is the whole point of the example: the relationship depends on the movement, not on the muscles.' },
+  ],
 },
-
 {
   id: 'bio-ch9-6',
   group: 'Chapter 9 — Muscles',
@@ -7168,7 +7151,6 @@ window.DECKS = [
      included rather than collapsed into their three groups, because table 9.6
      lists all eight by name; each card names its group so the eight stay
      distinguishable in Recall.
-
      Nerve supply sits in `note`. Within the two head tables it is the same
      nerve every time, which makes it useless as a prompt and worth its own set
      card instead. */
@@ -7236,7 +7218,7 @@ window.DECKS = [
     { term: 'Spinalis thoracis', def: 'the medial-group back muscle running from the upper lumbar and lower thoracic vertebrae to the upper thoracic vertebrae; it extends the vertebral column' },
     { term: 'Spinalis cervicis', def: 'the medial-group back muscle running from the ligamentum nuchae and the seventh cervical vertebra to the axis; it extends the vertebral column' },
     { fact: true, term: 'The muscles that move the head',
-      def: 'the sternocleidomastoid, splenius capitis, semispinalis capitis, scalenes and longissimus capitis' }
+      def: 'the sternocleidomastoid, splenius capitis, semispinalis capitis, scalenes and longissimus capitis' },
   ],
   questions: [
     { q: 'Which muscle is inserted on the coronoid process of the mandible?',
@@ -7261,10 +7243,9 @@ window.DECKS = [
     { q: 'Which of these is a medial-group erector spinae muscle?',
       choices: ['Spinalis thoracis', 'Iliocostalis thoracis',
         'Longissimus thoracis', 'Quadratus lumborum'], answer: 0,
-      why: 'Iliocostalis is the lateral group and longissimus the intermediate. The quadratus lumborum is not part of the erector spinae at all.' }
-  ]
+      why: 'Iliocostalis is the lateral group and longissimus the intermediate. The quadratus lumborum is not part of the erector spinae at all.' },
+  ],
 },
-
 {
   id: 'bio-ch9-7',
   group: 'Chapter 9 — Muscles',
@@ -7278,7 +7259,6 @@ window.DECKS = [
      primary action rather than by position, and those groupings are worth
      holding as sets, so each has its own fact card alongside the individual
      muscles.
-
      Where two muscles share an action, the origin is what separates them —
      infraspinatus and teres minor both rotate the arm laterally, and the two
      extensor carpi radialis muscles are all but interchangeable. The cards
@@ -7374,7 +7354,7 @@ window.DECKS = [
     { fact: true, term: 'The pattern behind radialis and ulnaris in the wrist muscles',
       def: 'the radialis muscles abduct the hand and the ulnaris muscles adduct it, whether they flex or extend the wrist' },
     { fact: true, term: 'Where the flexors and extensors of the hand sit',
-      def: 'the flexors on the anterior side of the forearm, the extensors on the posterior side' }
+      def: 'the flexors on the anterior side of the forearm, the extensors on the posterior side' },
   ],
   questions: [
     { q: 'Which muscle is the primary extensor of the elbow?',
@@ -7401,10 +7381,9 @@ window.DECKS = [
     { q: 'Flexor carpi ulnaris flexes the wrist and:',
       choices: ['Adducts the hand', 'Abducts the hand',
         'Extends the fingers', 'Supinates the forearm'], answer: 0,
-      why: 'Ulnaris muscles adduct and radialis muscles abduct, whichever way they move the wrist. Flexor carpi radialis is the abductor of the pair.' }
-  ]
+      why: 'Ulnaris muscles adduct and radialis muscles abduct, whichever way they move the wrist. Flexor carpi radialis is the abductor of the pair.' },
+  ],
 },
-
 {
   id: 'bio-ch9-8',
   group: 'Chapter 9 — Muscles',
@@ -7457,7 +7436,7 @@ window.DECKS = [
     { fact: true, term: 'The two muscles of the urogenital diaphragm',
       def: 'the deep transversus perinei and the external urethral sphincter' },
     { fact: true, term: 'The nerve supplying the pelvic floor and perineum',
-      def: 'the pudendal nerve, with the single exception of the coccygeus, which takes the S4 and S5 nerves' }
+      def: 'the pudendal nerve, with the single exception of the coccygeus, which takes the S4 and S5 nerves' },
   ],
   questions: [
     { q: 'Which abdominal wall muscle does not rotate the vertebral column?',
@@ -7478,10 +7457,9 @@ window.DECKS = [
     { q: 'The linea alba runs from the:',
       choices: ['Xiphoid process to the pubic symphysis', 'Iliac crest to the lower ribs',
         'Ischial tuberosity to the central tendon', 'Pubic crest to the fifth rib'], answer: 0,
-      why: 'It is the midline connective tissue band that several of the abdominal wall muscles insert on.' }
-  ]
+      why: 'It is the midline connective tissue band that several of the abdominal wall muscles insert on.' },
+  ],
 },
-
 {
   id: 'bio-ch9-9',
   group: 'Chapter 9 — Muscles',
@@ -7495,7 +7473,6 @@ window.DECKS = [
      and minimus share attachments and actions outright, and the three vastus
      muscles differ only in origin — so those cards lead with position, which is
      the only thing that separates them.
-
      The sartorius and rectus femoris sit in the leg table rather than the thigh
      table even though both act on the hip. The book flags them as exceptions,
      and the exception itself is a set card here. */
@@ -7593,7 +7570,7 @@ window.DECKS = [
     { fact: true, term: 'The difference between the gastrocnemius and the soleus',
       def: 'the gastrocnemius crosses the knee joint and can flex it, while the soleus does not' },
     { fact: true, term: 'The three retinacula of the ankle',
-      def: 'the extensor retinacula anteriorly, connecting the tibia and fibula and the calcaneus and fascia of the sole; a flexor retinaculum on the inside between the medial malleolus and the calcaneus; and fibular retinacula connecting the lateral malleolus and the calcaneus' }
+      def: 'the extensor retinacula anteriorly, connecting the tibia and fibula and the calcaneus and fascia of the sole; a flexor retinaculum on the inside between the medial malleolus and the calcaneus; and fibular retinacula connecting the lateral malleolus and the calcaneus' },
   ],
   questions: [
     { q: 'Which is the largest muscle in the body?',
@@ -7619,10 +7596,9 @@ window.DECKS = [
     { q: 'Which member of the quadriceps femoris group also flexes the hip?',
       choices: ['Rectus femoris', 'Vastus lateralis',
         'Vastus medialis', 'Vastus intermedius'], answer: 0,
-      why: 'It is the only one originating on the ilium rather than the femur, so it is the only one that crosses the hip joint.' }
-  ]
+      why: 'It is the only one originating on the ilium rather than the femur, so it is the only one that crosses the hip joint.' },
+  ],
 },
-
 {
   id: 'bio-ch9-10',
   group: 'Chapter 9 — Muscles',
@@ -7659,7 +7635,7 @@ window.DECKS = [
     { fact: true, term: 'How stronger muscles may help arthritis',
       def: 'increased muscle mass alleviates pressure on the joints, which may lessen arthritis pain' },
     { fact: true, term: 'What exercise does for blood vessels',
-      def: 'it maintains their flexibility, which helps keep blood pressure at healthy levels' }
+      def: 'it maintains their flexibility, which helps keep blood pressure at healthy levels' },
   ],
   questions: [
     { q: 'By age eighty, roughly how much muscle mass has atrophied?',
@@ -7670,8 +7646,8 @@ window.DECKS = [
       why: 'It is a cytokine, and it stimulates satellite cells, which act as muscle stem cells. The other three are all real muscle molecules but none of them signals.' },
     { q: 'Strength training is recommended so that the same muscle is worked:',
       choices: ['Not on consecutive days', 'Every day', 'Twice a day', 'Once a month'], answer: 0,
-      why: 'That is the National Institute on Aging guidance, alongside aerobics for oxygen use and endurance.' }
-  ]
+      why: 'That is the National Institute on Aging guidance, alongside aerobics for oxygen use and endurance.' },
+  ],
 },
 /* ---------------------------------------------------------------------------
    DOSAGE CALCULATION
@@ -7768,15 +7744,14 @@ window.DECKS = [
     { drug: 'Digoxin', route: 'PO', round: 2,
       order: { amount: 0.125, unit: 'mg' },
       stock: { amount: 0.25, unit: 'mg', per: 1, form: 'tablet' },
-      why: 'Both numbers are already in milligrams, so nothing needs converting — the decimals make this look harder than it is.' }
-  ]
+      why: 'Both numbers are already in milligrams, so nothing needs converting — the decimals make this look harder than it is.' },
+  ],
 },
-
 {
   id: 'mt5-guide',
   group: 'Chapter 5 — The Cardiovascular System',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-09-09',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -7784,7 +7759,6 @@ window.DECKS = [
   source: 'Chapter 5 — instructor study guide (cardiovascular system)',
   /* Twenty-five lines in the guide, each a description pointing at a term,
      which is the direction this app studies in already.
-
      The guide names LEUKOCYTES twice — once for where they are formed and once
      as the white blood cells — so both halves sit on one card. Two cards
      sharing a term are unanswerable in Recall: whatever is typed is graded
@@ -7814,7 +7788,7 @@ window.DECKS = [
     { term: 'Myelodysplastic syndrome', also: ['MDS'],
       def: 'a cancer in which the bone marrow malfunctions and too few blood cells are produced' },
     { term: 'Blood dyscrasia', def: 'any pathologic condition of the cellular elements of the blood' },
-    { term: 'Hemochromatosis', def: 'iron overload disease, caused by excessive absorption of iron' }
+    { term: 'Hemochromatosis', def: 'iron overload disease, caused by excessive absorption of iron' },
   ],
   questions: [
     { q: 'Which vessels carry blood away from the heart?',
@@ -7834,15 +7808,14 @@ window.DECKS = [
       why: 'A- means without and plast means growth, so nothing is being formed. Sickle cell anemia is a shape problem, not an absence.' },
     { q: 'Iron overload disease is:',
       choices: ['Hemochromatosis', 'Hemolysis', 'Polycythemia', 'Blood dyscrasia'], answer: 0,
-      why: 'Blood dyscrasia is the general term for any pathologic condition of the blood cells, so it is too broad to be the answer here.' }
-  ]
+      why: 'Blood dyscrasia is the general term for any pathologic condition of the blood cells, so it is too broad to be the answer here.' },
+  ],
 },
-
 {
   id: 'mt6-guide',
   group: 'Chapter 6 — The Lymphatic and Immune Systems',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-09-09',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
@@ -7853,7 +7826,6 @@ window.DECKS = [
      descriptions a word apart, and antibody once singular and once plural. Each
      is one card here, since two cards sharing an answer cannot both be reached
      in Recall.
-
      Four of the guide's answers are given as nothing but a common name —
      varicella as "chickenpox", herpes zoster as "shingles", rubella as "German
      measles", candidiasis as "a yeast infection". The common name is kept,
@@ -7936,7 +7908,7 @@ window.DECKS = [
     { term: 'Myosarcoma', def: 'a malignant tumor derived from muscle tissue' },
     { term: 'Lymphoma', def: 'the general term for malignancies of lymphoid tissue' },
     { term: 'Hodgkin lymphoma', def: 'the cancer identified by Reed-Sternberg cells' },
-    { term: 'Non-Hodgkin lymphoma', def: 'every lymphoid malignancy other than the one marked by Reed-Sternberg cells' }
+    { term: 'Non-Hodgkin lymphoma', def: 'every lymphoid malignancy other than the one marked by Reed-Sternberg cells' },
   ],
   questions: [
     { q: 'Which cancer is identified by Reed-Sternberg cells?',
@@ -7964,38 +7936,33 @@ window.DECKS = [
     { q: 'The earliest stage of breast cancer, still inside the milk duct, is:',
       choices: ['Ductal carcinoma in situ', 'Invasive ductal carcinoma',
         'Carcinoma in situ', 'Carcinoma'], answer: 0,
-      why: 'In situ means it has not left its original position. Invasive ductal carcinoma is the same cancer once it has passed outside the duct.' }
-  ]
+      why: 'In situ means it has not left its original position. Invasive ductal carcinoma is the same cancer once it has passed outside the duct.' },
+  ],
 },
-
 {
   id: 'bio-ch9-guide',
   group: 'Chapter 9 — Muscles',
-  retired: true,
   exam: true,
+  retired: true,
   added: '2026-09-10',
   termNo: 1,
   course: 'BIO101 · Anatomy & Physiology 1',
   title: 'Ch. 9 — Muscles: Study Guide Slides',
   source: 'Chapter 9 — posted lecture outline slides',
-  note: "This deck only references the ‘study guide PowerPoint’ from Canvas. Be sure to review the other sections for the whole scope of the material, and review the online workbook for the diagrams, since the lab test asks you to identify muscles visually.",
+  note: 'This deck only references the ‘study guide PowerPoint’ from Canvas. Be sure to review the other sections for the whole scope of the material, and review the online workbook for the diagrams, since the lab test asks you to identify muscles visually.',
   /* Forty slides, and the scope is narrower than the chapter in ways worth
      knowing rather than quietly filling in.
-
      ELEVEN OF THE SLIDES ARE FIGURES WITH NO TEXT — the major muscles, anterior
      and posterior, then facial expression and mastication, the head and
      vertebral column, the pectoral girdle, the arm, the forearm, the leg and the
      foot. They name no individual muscle. Not one is imported here from the
      textbook; the muscles live in Ch. 9.8, and this deck exists to say what the
      slides say. One fact card records which figures were shown.
-
      Smooth muscle is thinner still: slide 26 covers visceral smooth muscle only,
      and multiunit is absent entirely.
-
      TWO LINES CARRY THE INSTRUCTOR'S OWN EMPHASIS, marked with ** in the file —
      the muscle coverings on slide 5, and the first event of contraction on slide
      9. Both are cards.
-
      ONE SLIDE HAS AN ERROR. Slide 33 lists "botulism toxin" among the TMJ
      treatments. Botulism is the illness; the injected substance is botulinum
      toxin. The card says the right thing and its note names the slip. */
@@ -8111,7 +8078,7 @@ window.DECKS = [
 
     /* ---- what the figure slides showed ---- */
     { fact: true, term: 'The major muscle groups by region',
-      def: 'the superficial muscles anterior and posterior, then facial expression and mastication, the head and vertebral column, the pectoral girdle, the arm, the forearm, the leg and the foot' }
+      def: 'the superficial muscles anterior and posterior, then facial expression and mastication, the head and vertebral column, the pectoral girdle, the arm, the forearm, the leg and the foot' },
   ],
   questions: [
     { q: 'Which covering surrounds a whole muscle?',
@@ -8145,10 +8112,9 @@ window.DECKS = [
       why: 'The anaerobic threshold is the shift that creates the debt; this is what repaying it costs.' },
     { q: 'Visceral smooth muscle conducts:',
       choices: ['Peristalsis', 'Tetany', 'Summation', 'Recruitment'], answer: 0,
-      why: 'It is single-unit muscle, so the cells respond as one and the contraction travels as a wave. The other three are skeletal muscle terms.' }
-  ]
+      why: 'It is single-unit muscle, so the cells respond as one and the contraction travels as a wave. The other three are skeletal muscle terms.' },
+  ],
 },
-
 {
   id: 'mp49-test-review-2',
   group: 'Medications',
@@ -8163,7 +8129,6 @@ window.DECKS = [
      then checked against a second transcript of the same session made by AI.
      The hand transcript is the one trusted where they differ; the AI one is
      fuller, and supplies the stems the hand version lost.
-
      WHAT THE SECOND TRANSCRIPT SETTLED:
        - "The appropriate classification" is an agent that reduces mental
          tension and anxiety, which is what makes the answer benzodiazepines.
@@ -8174,7 +8139,6 @@ window.DECKS = [
          lecture notes.
        - Two questions the hand transcript missed entirely: what an ambulatory
          care setting is, and the definition of a prescription.
-
      Wording repaired from the hand transcript: "cogalin" is Coumadin, "anti
      convolution" is anticonvulsant, and "forbidden to administer" is read as
      permitted, which the second transcript confirms. Inventory records go to
@@ -8233,7 +8197,7 @@ window.DECKS = [
     { term: 'Schedule II', def: 'the class of controlled substances with a high potential for abuse' },
     { term: 'Schedule III', def: 'the class of controlled substances carrying low to moderate dependence' },
     { term: 'Schedule IV', def: 'the class of controlled substances whose abuse may lead to dependency' },
-    { term: 'Schedule V', def: 'the class of controlled substances carrying only rare dependency' }
+    { term: 'Schedule V', def: 'the class of controlled substances carrying only rare dependency' },
   ],
   questions: [
     { q: 'What is an ambulatory care setting?',
@@ -8355,8 +8319,8 @@ window.DECKS = [
       why: 'Abuse potential falls as the numbers rise, from Schedule I, not accepted for medical use, down to Schedule V.' },
     { q: 'Which part of the PDR states the possible unfavorable effects a drug may have on a patient?',
       choices: ['Precautions', 'Warnings', 'Adverse reactions', 'Contraindications'], answer: 0,
-      why: 'Warnings give the potential dangers, and adverse reactions list the side effects themselves.' }
-  ]
+      why: 'Warnings give the potential dangers, and adverse reactions list the side effects themselves.' },
+  ],
 },
 {
   id: 'bio-ch14-1',
@@ -8386,7 +8350,7 @@ window.DECKS = [
     { fact: true, term: 'The bloodborne viruses universal precautions single out', def: 'HIV, hepatitis B and hepatitis C' },
     { term: 'Personal protective equipment', also: ['PPE'], def: 'gowns, gloves, goggles and face masks that shield health-care workers from body fluids' },
     { term: 'Engineering controls', def: 'safety equipment such as fume hoods and sharps containers' },
-    { term: 'Work-practice controls', def: 'safe habits such as handwashing before and after procedures' }
+    { term: 'Work-practice controls', def: 'safe habits such as handwashing before and after procedures' },
   ],
   questions: [
     { q: 'Which layer of a centrifuged blood sample holds the white blood cells and platelets?',
@@ -8404,8 +8368,8 @@ window.DECKS = [
       why: 'Goggles are personal protective equipment. Sharps containers and fume hoods are engineering controls.' },
     { q: 'Blood volume is about what percentage of body weight?',
       choices: ['8%', '2%', '15%', '25%'], answer: 0,
-      why: 'That works out to 5 to 6 liters in an average male and 4 to 5 liters in a female.' }
-  ]
+      why: 'That works out to 5 to 6 liters in an average male and 4 to 5 liters in a female.' },
+  ],
 },
 {
   id: 'bio-ch14-2',
@@ -8460,7 +8424,7 @@ window.DECKS = [
     { term: 'Ferritin', def: 'the iron-protein complex in which iron is stored in the liver' },
     { fact: true, term: 'Where worn red blood cells are destroyed', def: 'the spleen and liver, by macrophages' },
     { fact: true, term: 'The products of hemoglobin breakdown',
-      def: 'heme splits into iron and biliverdin, biliverdin becomes bilirubin, and globin becomes amino acids' }
+      def: 'heme splits into iron and biliverdin, biliverdin becomes bilirubin, and globin becomes amino acids' },
   ],
   questions: [
     { q: 'Which hormone stimulates red blood cell production when blood oxygen is low?',
@@ -8484,8 +8448,8 @@ window.DECKS = [
       why: 'The kidneys are the main source of EPO. Intrinsic factor comes from the stomach.' },
     { q: 'Iron is stored in the liver as:',
       choices: ['Ferritin', 'Transferrin', 'Biliverdin', 'Hemoglobin'], answer: 0,
-      why: 'Transferrin is the carrier that takes iron back to the marrow instead.' }
-  ]
+      why: 'Transferrin is the carrier that takes iron back to the marrow instead.' },
+  ],
 },
 {
   id: 'bio-ch14-3',
@@ -8534,7 +8498,7 @@ window.DECKS = [
     { fact: true, term: 'Platelet life span', def: 'about 10 days' },
     { term: 'Thrombocytosis', def: 'an abnormally high platelet count, raising the risk of clots and bleeding' },
     { term: 'Thrombocytopenia', def: 'an abnormally low platelet count, causing easy bleeding and petechiae' },
-    { term: 'Petechiae', def: 'small bruiselike spots on the skin from capillary bleeding' }
+    { term: 'Petechiae', def: 'small bruiselike spots on the skin from capillary bleeding' },
   ],
   questions: [
     { q: 'Which leukocyte is the first to arrive at an infection?',
@@ -8560,8 +8524,8 @@ window.DECKS = [
       why: 'Anything above 10,500 is leukocytosis. Thrombocytosis refers to platelets and polycythemia to red cells.' },
     { q: 'Platelets are fragments of:',
       choices: ['Megakaryocytes', 'Erythroblasts', 'Monocytes', 'Reticulocytes'], answer: 0,
-      why: 'Megakaryocytes push long extensions into marrow capillaries, which tear off as platelets.' }
-  ]
+      why: 'Megakaryocytes push long extensions into marrow capillaries, which tear off as platelets.' },
+  ],
 },
 {
   id: 'bio-ch14-4',
@@ -8593,7 +8557,7 @@ window.DECKS = [
     { term: 'Blood urea nitrogen', also: ['BUN'], def: 'the blood test whose rise can signal kidney disease' },
     { fact: true, term: 'The most abundant plasma electrolytes', def: 'sodium and chloride' },
     { term: 'Bicarbonate', def: 'the plasma electrolyte important in maintaining pH' },
-    { fact: true, term: 'The plasma electrolytes', def: 'sodium, potassium, calcium, magnesium, chloride, bicarbonate, phosphate and sulfate' }
+    { fact: true, term: 'The plasma electrolytes', def: 'sodium, potassium, calcium, magnesium, chloride, bicarbonate, phosphate and sulfate' },
   ],
   questions: [
     { q: 'Which plasma proteins are most responsible for colloid osmotic pressure?',
@@ -8614,8 +8578,8 @@ window.DECKS = [
       why: 'Gamma globulins come from plasma cells in lymphatic tissue. Every other plasma protein is made in the liver.' },
     { q: 'The most abundant component of plasma is:',
       choices: ['Water', 'Proteins', 'Electrolytes', 'Nutrients'], answer: 0,
-      why: 'Plasma is about 92% water. Proteins are the most abundant of the dissolved substances.' }
-  ]
+      why: 'Plasma is about 92% water. Proteins are the most abundant of the dissolved substances.' },
+  ],
 },
 {
   id: 'bio-ch14-5',
@@ -8668,7 +8632,7 @@ window.DECKS = [
     { term: 'Coumadin', also: ['Warfarin'], def: 'the anticoagulant drug that works by blocking vitamin K',
       note: 'Its generic name is warfarin.' },
     { term: 'Hemophilia', def: 'an inherited lack of a clotting factor that causes bleeding' },
-    { term: 'Von Willebrand disease', def: 'a milder inherited bleeding disorder from lacking the plasma protein that helps platelets adhere' }
+    { term: 'Von Willebrand disease', def: 'a milder inherited bleeding disorder from lacking the plasma protein that helps platelets adhere' },
   ],
   questions: [
     { q: 'Which clotting factor starts the intrinsic clotting mechanism?',
@@ -8695,8 +8659,8 @@ window.DECKS = [
       why: 'Plasmin digests the fibrin threads. Thrombin does the opposite, building them.' },
     { q: 'Which is NOT one of the three hemostatic mechanisms?',
       choices: ['Fibrinolysis', 'Vascular spasm', 'Platelet plug formation', 'Coagulation'], answer: 0,
-      why: 'Fibrinolysis removes a clot after bleeding has stopped. It is not part of stopping the bleeding.' }
-  ]
+      why: 'Fibrinolysis removes a clot after bleeding has stopped. It is not part of stopping the bleeding.' },
+  ],
 },
 {
   id: 'bio-ch14-6',
@@ -8733,7 +8697,7 @@ window.DECKS = [
     { term: 'RhoGAM', def: 'the injection of anti-Rh antibodies that keeps an Rh-negative mother from becoming sensitized' },
     { fact: true, term: 'When RhoGAM is given', def: 'at week 28 of pregnancy, and within 72 hours of birth, miscarriage or amniocentesis' },
     { fact: true, term: 'The blood an O-negative recipient can receive', def: 'only O-negative' },
-    { fact: true, term: 'The blood an AB-positive recipient can receive', def: 'any blood type' }
+    { fact: true, term: 'The blood an AB-positive recipient can receive', def: 'any blood type' },
   ],
   questions: [
     { q: 'A person with B antigens and anti-A antibodies has blood type:',
@@ -8759,8 +8723,8 @@ window.DECKS = [
       why: 'An O-negative person has anti-A and anti-B antibodies and can be sensitized to Rh, so only O-negative blood is safe.' },
     { q: 'Which blood type is the universal donor?',
       choices: ['Type O', 'Type AB', 'Type A', 'Type B'], answer: 0,
-      why: 'Its red cells have no A or B antigens for the recipient’s antibodies to attack.' }
-  ]
+      why: 'Its red cells have no A or B antigens for the recipient’s antibodies to attack.' },
+  ],
 },
 {
   id: 'bio-ch16-1',
@@ -8803,7 +8767,7 @@ window.DECKS = [
     { fact: true, term: 'The functions of lymph',
       def: 'absorbing dietary fats, returning small proteins to the blood, and carrying pathogens to lymph nodes' },
     { fact: true, term: 'Why proteins can enter lymphatic capillaries',
-      def: 'their endothelial cells overlap without attaching, forming flaplike valves that open inward' }
+      def: 'their endothelial cells overlap without attaching, forming flaplike valves that open inward' },
   ],
   questions: [
     { q: 'Which duct drains lymph from the right lower limb?',
@@ -8824,8 +8788,8 @@ window.DECKS = [
       why: 'Lymph has no pump, so it depends on contracting skeletal muscles and breathing, both of which increase with exercise.' },
     { q: 'Which is NOT a function of the lymphatic system?',
       choices: ['Producing red blood cells', 'Returning excess tissue fluid to the blood', 'Immunity', 'Absorbing dietary fats'], answer: 0,
-      why: 'Red blood cells come from red bone marrow. The other three are the lymphatic system’s three functions.' }
-  ]
+      why: 'Red blood cells come from red bone marrow. The other three are the lymphatic system’s three functions.' },
+  ],
 },
 {
   id: 'bio-ch16-2',
@@ -8872,7 +8836,7 @@ window.DECKS = [
     { term: 'Red pulp', def: 'the splenic tissue of venous sinuses filled with erythrocytes' },
     { term: 'Venous sinuses', def: 'the blood-filled spaces of the spleen, where old red cells rupture' },
     { fact: true, term: 'The functions of the spleen',
-      def: 'filtering blood, destroying old red blood cells, immune defense, storing blood, and making blood cells in the fetus' }
+      def: 'filtering blood, destroying old red blood cells, immune defense, storing blood, and making blood cells in the fetus' },
   ],
   questions: [
     { q: 'Which vessels carry lymph out of a lymph node?',
@@ -8895,8 +8859,8 @@ window.DECKS = [
       why: 'The other three are the lymphatic organs, each enclosed in a capsule.' },
     { q: 'Which splenic tissue is made of lymphocytes and macrophages near the splenic artery?',
       choices: ['White pulp', 'Red pulp', 'Venous sinuses', 'Germinal centers'], answer: 0,
-      why: 'Red pulp is the venous sinuses and the red blood cells that fill them.' }
-  ]
+      why: 'Red pulp is the venous sinuses and the red blood cells that fill them.' },
+  ],
 },
 {
   id: 'bio-ch16-3',
@@ -8944,7 +8908,7 @@ window.DECKS = [
     { term: 'Interleukin-1', also: ['Endogenous pyrogen', 'IL-1'], def: 'the substance lymphocytes release that raises the temperature set point in the hypothalamus',
       note: 'Also called endogenous pyrogen.' },
     { fact: true, term: 'Why fever helps fight infection',
-      def: 'the liver and spleen hold on to the iron bacteria and fungi need, and phagocytes attack more vigorously' }
+      def: 'the liver and spleen hold on to the iron bacteria and fungi need, and phagocytes attack more vigorously' },
   ],
   questions: [
     { q: 'Which innate defense uses perforins to kill virus-infected cells?',
@@ -8971,8 +8935,8 @@ window.DECKS = [
       why: 'The first line is the mechanical barriers. Fever, phagocytosis and inflammation belong to the second line.' },
     { q: 'Which enzyme in tears destroys bacteria?',
       choices: ['Lysozyme', 'Pepsin', 'Perforin', 'Plasmin'], answer: 0,
-      why: 'Pepsin is the stomach’s protein-splitting enzyme.' }
-  ]
+      why: 'Pepsin is the stomach’s protein-splitting enzyme.' },
+  ],
 },
 {
   id: 'bio-ch16-4',
@@ -9023,7 +8987,7 @@ window.DECKS = [
     { term: 'Precipitation', def: 'antibodies making antigens insoluble' },
     { term: 'Neutralization', def: 'antibodies covering the toxic parts of an antigen' },
     { term: 'Opsonization', def: 'coating of a pathogen that makes it easier to phagocytize' },
-    { fact: true, term: 'The effects of complement activation', def: 'opsonization, chemotaxis, agglutination, lysis and neutralization of viruses' }
+    { fact: true, term: 'The effects of complement activation', def: 'opsonization, chemotaxis, agglutination, lysis and neutralization of viruses' },
   ],
   questions: [
     { q: 'Which T cell is the main target of HIV?',
@@ -9049,8 +9013,8 @@ window.DECKS = [
       why: 'The variable regions sit at the tips of both the heavy and light chains.' },
     { q: 'Coating a pathogen so it is easier to phagocytize is:',
       choices: ['Opsonization', 'Agglutination', 'Precipitation', 'Neutralization'], answer: 0,
-      why: 'Agglutination clumps antigens, precipitation makes them insoluble, and neutralization covers their toxic parts.' }
-  ]
+      why: 'Agglutination clumps antigens, precipitation makes them insoluble, and neutralization covers their toxic parts.' },
+  ],
 },
 {
   id: 'bio-ch16-5',
@@ -9105,7 +9069,7 @@ window.DECKS = [
     { fact: true, term: 'How HIV is not transmitted', def: 'casual contact, shared objects, mosquitoes, sneezing or shared food' },
     { fact: true, term: 'How immunity changes with age',
       def: 'the thymus shrinks, the immune system falls to about 25% of its strength by age 70, lymphocytes become less active, and the antibody response slows' },
-    { fact: true, term: 'How antibody classes shift with age', def: 'IgA and IgG increase while IgM and IgE decrease' }
+    { fact: true, term: 'How antibody classes shift with age', def: 'IgA and IgG increase while IgM and IgE decrease' },
   ],
   questions: [
     { q: 'Antibodies passed to a baby through breast milk give the baby:',
@@ -9135,8 +9099,8 @@ window.DECKS = [
     { q: 'Rheumatic fever is an example of autoimmunity caused by:',
       choices: ['A foreign antigen resembling a self antigen', 'A virus picking up host proteins',
         'Fetal cells persisting in the mother', 'An inherited lack of T cells'], answer: 0,
-      why: 'Heart valve cells resemble strep bacteria, so antibodies against the infection attack the valves too.' }
-  ]
+      why: 'Heart valve cells resemble strep bacteria, so antibodies against the infection attack the valves too.' },
+  ],
 },
 {
   id: 'bio-ch19-guide',
@@ -9148,7 +9112,7 @@ window.DECKS = [
   course: 'BIO101 · Anatomy & Physiology 1',
   title: 'Ch. 19 — Respiratory: Study Guide Slides',
   source: 'Chapter 19 — posted lecture outline slides',
-  note: "This deck is built from the ‘study guide PowerPoint’ from Canvas and the two sets of review slides posted alongside it, so it covers more than the study guide on its own.",
+  note: 'This deck is built from the ‘study guide PowerPoint’ from Canvas and the two sets of review slides posted alongside it, so it covers more than the study guide on its own.',
   cards: [
     { fact: true, term: 'The functions of the respiratory system',
       def: 'bringing oxygen into the body, expelling carbon dioxide, producing vocal sounds, assisting the sense of smell, and helping regulate blood pH' },
@@ -9359,7 +9323,7 @@ window.DECKS = [
     { fact: true, term: 'The aging changes that make breathing take more effort',
       def: 'costal cartilage stiffens, postural changes alter the shape of the thoracic cavity, connective tissue replaces muscle in the bronchioles and hinders dilation, and bronchial walls thin and do not open as much' },
     { fact: true, term: 'What happens to the air sacs with age',
-      def: 'alveolar walls thin and neighboring sacs merge, which decreases the area available for gas exchange' }
+      def: 'alveolar walls thin and neighboring sacs merge, which decreases the area available for gas exchange' },
   ],
   questions: [
     { q: 'Which portion of the pharynx contains the openings to the auditory tubes?',
@@ -9461,8 +9425,8 @@ window.DECKS = [
       why: 'Asbestos fibers also scar the lungs and raise the risk of ordinary lung cancer.' },
     { q: 'Lung cancer develops in about what proportion of smokers?',
       choices: ['20 percent', '5 percent', '50 percent', '75 percent'], answer: 0,
-      why: 'Smoking also causes chronic bronchitis and emphysema well before that point.' }
-  ]
+      why: 'Smoking also causes chronic bronchitis and emphysema well before that point.' },
+  ],
 },
 {
   id: 'bio-ch19-1',
@@ -9530,7 +9494,7 @@ window.DECKS = [
     { fact: true, term: 'What determines the pitch of a vocal sound',
       def: 'the tension on the vocal cords, with greater tension giving a higher pitch' },
     { fact: true, term: 'What determines the loudness of a vocal sound',
-      def: 'the force of the air passing over the vocal cords' }
+      def: 'the force of the air passing over the vocal cords' },
   ],
   questions: [
     { q: 'Which structure cleans, warms and moistens incoming air?',
@@ -9568,8 +9532,8 @@ window.DECKS = [
       why: 'The force of the air sets loudness instead. Longer, thicker cords vibrate more slowly and give a lower pitch.' },
     { q: 'Which structure keeps food and liquid out of the trachea during swallowing?',
       choices: ['The epiglottis', 'The nasal septum', 'The glottis', 'The cricoid cartilage'], answer: 0,
-      why: 'The larynx rises and the epiglottis presses down over the glottis.' }
-  ]
+      why: 'The larynx rises and the epiglottis presses down over the glottis.' },
+  ],
 },
 {
   id: 'bio-ch19-2',
@@ -9626,7 +9590,7 @@ window.DECKS = [
     { term: 'Smoker\'s cough', def: 'the persistent cough that develops when destroyed cilia leave coughing as the only remaining way to clear mucus from the airway' },
     { term: 'Metaplasia', def: 'the replacement of one mature tissue by another, as when chronically irritated airway lining changes from ciliated columnar to stratified squamous' },
     { fact: true, term: 'How cigarette smoke breaks the airway\'s defense',
-      def: 'it paralyzes and then destroys the cilia, so mucus and trapped particles are no longer swept upward and instead accumulate and reach the alveoli' }
+      def: 'it paralyzes and then destroys the cilia, so mucus and trapped particles are no longer swept upward and instead accumulate and reach the alveoli' },
   ],
   questions: [
     { q: 'Which is the correct order of branches in the bronchial tree?',
@@ -9668,8 +9632,8 @@ window.DECKS = [
         'Thinning the cartilage rings of the trachea',
         'Blocking the openings of the paranasal sinuses',
         'Stiffening the vocal cords'], answer: 0,
-      why: 'Once the cilia are gone, coughing is the only way left to clear the airway, and particulates reach the alveoli and stay.' }
-  ]
+      why: 'Once the cilia are gone, coughing is the only way left to clear the airway, and particulates reach the alveoli and stay.' },
+  ],
 },
 {
   id: 'bio-ch19-3',
@@ -9714,7 +9678,7 @@ window.DECKS = [
     { term: 'Pneumothorax', def: 'the entry of air into the space between the pleural membranes, which breaks the surface tension holding them together' },
     { term: 'Atelectasis', def: 'the collapse of a lung or part of one, together with the blood vessels supplying that region' },
     { fact: true, term: 'Why a lung collapses after the chest wall is punctured',
-      def: 'air entering the pleural cavity breaks the surface tension coupling the two membranes, so nothing holds the lung open against its own elastic recoil' }
+      def: 'air entering the pleural cavity breaks the surface tension coupling the two membranes, so nothing holds the lung open against its own elastic recoil' },
   ],
   questions: [
     { q: 'What causes air to move into the lungs during inspiration?',
@@ -9756,8 +9720,8 @@ window.DECKS = [
         'The diaphragm can no longer contract against the chest wall',
         'Surfactant production stops and the alveoli flatten out',
         'The bronchioles constrict and trap air behind them'], answer: 0,
-      why: 'Nothing then holds the lung open against its own elastic recoil, so it collapses.' }
-  ]
+      why: 'Nothing then holds the lung open against its own elastic recoil, so it collapses.' },
+  ],
 },
 {
   id: 'bio-ch19-4',
@@ -9813,7 +9777,7 @@ window.DECKS = [
     { term: 'Asthma', def: 'an obstructive disorder in which bronchiolar smooth muscle constricts, the lining swells and mucus increases, making it harder to breathe out than in' },
     { term: 'Emphysema', def: 'a disorder in which alveolar walls are destroyed and merge into fewer large sacs, cutting the surface area for exchange and destroying the elastic fibers that make passive exhaling possible' },
     { fact: true, term: 'Why expiration is harder than inspiration during an asthma attack',
-      def: 'the airways widen on inspiration and narrow on expiration, so air is trapped behind the constricted bronchioles' }
+      def: 'the airways widen on inspiration and narrow on expiration, so air is trapped behind the constricted bronchioles' },
   ],
   questions: [
     { q: 'Which volume is the air that remains after the most forceful possible expiration?',
@@ -9867,8 +9831,8 @@ window.DECKS = [
         'The alveoli fill with fluid and white blood cells',
         'Bronchiolar smooth muscle constricts',
         'The respiratory membrane thickens with fibrous tissue'], answer: 0,
-      why: 'Losing the elastic fibers also means the lungs can no longer expel air passively.' }
-  ]
+      why: 'Losing the elastic fibers also means the lungs can no longer expel air passively.' },
+  ],
 },
 {
   id: 'bio-ch19-5',
@@ -9926,7 +9890,7 @@ window.DECKS = [
     { fact: true, term: 'What finally forces a breath when holding the breath',
       def: 'the rising carbon dioxide and hydrogen ion levels stimulating the chemoreceptors, not the falling oxygen' },
     { fact: true, term: 'What drives the increase in breathing during exercise',
-      def: 'the cerebral cortex stimulating the respiratory center as it commands the muscles, and proprioceptors in the muscles and joints triggering a reflex, since blood gas levels barely change' }
+      def: 'the cerebral cortex stimulating the respiratory center as it commands the muscles, and proprioceptors in the muscles and joints triggering a reflex, since blood gas levels barely change' },
   ],
   questions: [
     { q: 'Which neurons establish the basic rhythm of breathing?',
@@ -9978,8 +9942,8 @@ window.DECKS = [
       choices: ['The cerebral cortex and proprioceptors in the muscles and joints',
         'A large rise in blood carbon dioxide',
         'A large fall in blood oxygen', 'The inflation reflex'], answer: 0,
-      why: 'Blood gas levels change surprisingly little during exercise, but breathing rate rises sharply.' }
-  ]
+      why: 'Blood gas levels change surprisingly little during exercise, but breathing rate rises sharply.' },
+  ],
 },
 {
   id: 'bio-ch19-6',
@@ -10030,7 +9994,7 @@ window.DECKS = [
     { fact: true, term: 'The treatment for high-altitude pulmonary edema',
       def: 'giving oxygen and descending from the mountain without delay, since exertion worsens it' },
     { fact: true, term: 'The early signs of severe altitude sickness',
-      def: 'sudden severe headache, nausea and vomiting, rapid heart rate and breathing, and a blue cast to the skin often seen first under the fingernails' }
+      def: 'sudden severe headache, nausea and vomiting, rapid heart rate and breathing, and a blue cast to the skin often seen first under the fingernails' },
   ],
   questions: [
     { q: 'The respiratory membrane consists of:',
@@ -10078,8 +10042,8 @@ window.DECKS = [
         'The proportion of carbon dioxide rises sharply',
         'Cold air constricts the bronchioles',
         'Hemoglobin cannot function below a certain temperature'], answer: 0,
-      why: 'Partial pressure depends on both the proportion and the total pressure, and only the total pressure falls.' }
-  ]
+      why: 'Partial pressure depends on both the proportion and the total pressure, and only the total pressure falls.' },
+  ],
 },
 {
   id: 'bio-ch19-7',
@@ -10137,7 +10101,7 @@ window.DECKS = [
     { fact: true, term: 'What happens to vital capacity with age',
       def: 'it peaks by about age forty and may fall by a third by age seventy' },
     { fact: true, term: 'Why an older person may not notice these changes',
-      def: 'someone sedentary or lightly active will not feel the slowed airflow, but unaccustomed exercise reveals it at once' }
+      def: 'someone sedentary or lightly active will not feel the slowed airflow, but unaccustomed exercise reveals it at once' },
   ],
   questions: [
     { q: 'Most oxygen is transported in the blood:',
@@ -10194,8 +10158,8 @@ window.DECKS = [
       why: 'The walls actually thin and neighboring sacs merge, which cuts surface area rather than adding it.' },
     { q: 'Vital capacity reaches its maximum at about:',
       choices: ['Age forty', 'Age twenty', 'Age thirty', 'Age seventy'], answer: 0,
-      why: 'It may drop by a third by age seventy. Maximum minute ventilation starts falling earlier, around age thirty.' }
-  ]
+      why: 'It may drop by a third by age seventy. Maximum minute ventilation starts falling earlier, around age thirty.' },
+  ],
 },
 {
   id: 'mt7-guide',
@@ -10210,14 +10174,12 @@ window.DECKS = [
   /* Fifty-one description/answer pairs, one card each, in the guide's own
      wording with only the grammar smoothed where a sentence was written to
      read forwards ("A/An X is ...") rather than as a definition.
-
      Three answers the guide states more loosely than the chapter does keep the
      guide's wording in the definition, because that is what a question will
      use, and carry the fuller fact in a note: otolaryngologist (the guide stops
      at "the head"), tuberculosis (the guide never says what kind of disease it
      is), and asbestosis (which is a pneumoconiosis, though the guide does not
      name it as one).
-
      The confusable pairs this chapter turns on are all here and are what the
      written questions test: tracheotomy against tracheostomy, thoracotomy
      against thoracentesis, hypoxia against hypoxemia, hemothorax against
@@ -10330,7 +10292,7 @@ window.DECKS = [
     { q: 'Coughing up blood from the lungs is:',
       choices: ['Hemoptysis', 'Epistaxis', 'Hemothorax', 'Cyanosis'], answer: 0,
       why: 'Epistaxis is a nosebleed and hemothorax is blood in the pleural cavity, neither of which is expectorated.' },
-  ]
+  ],
 },
 {
   id: 'mt7-parts',
@@ -10402,7 +10364,7 @@ window.DECKS = [
     { q: '-centesis means:',
       choices: ['Surgical puncture to remove fluid', 'Surgical incision into an organ', 'Surgical removal of a structure', 'Direct visual examination'], answer: 0,
       why: 'Thoracentesis punctures the chest wall to draw fluid off. Cutting it open is a thoracotomy.' },
-  ]
+  ],
 },
 {
   id: 'mt7-structure',
@@ -10474,7 +10436,7 @@ window.DECKS = [
     { q: 'Which is the tissue rather than the secretion?',
       choices: ['Mucous', 'Mucus', 'Phlegm', 'Sputum'], answer: 0,
       why: 'Mucous membrane is the tissue; mucus flows from it. The tissue comes first alphabetically too.' },
-  ]
+  ],
 },
 {
   id: 'mt7-respiration',
@@ -10545,7 +10507,7 @@ window.DECKS = [
     { q: 'SIDS is defined as occurring between what ages?',
       choices: ['1 month and 1 year', 'Birth and 6 months', '6 months and 2 years', 'Birth and 1 month'], answer: 0,
       why: 'Below a month the death would be classed differently, and the risk has largely passed by a year.' },
-  ]
+  ],
 },
 {
   id: 'mt7-pathology',
@@ -10650,7 +10612,7 @@ window.DECKS = [
     { q: 'Stridor is heard:',
       choices: ['On breathing in', 'On breathing out', 'Only during sleep', 'Only after exertion'], answer: 0,
       why: 'It is the harsh high-pitched sound of a blockage, and it is what makes croup recognizable.' },
-  ]
+  ],
 },
 {
   id: 'mt7-procedures',
@@ -10746,16 +10708,16 @@ window.DECKS = [
     { q: 'Hyperbaric oxygen therapy raises chamber pressure up to:',
       choices: ['Three times normal', 'Twice normal', 'Ten times normal', 'Half of normal'], answer: 0,
       why: 'The raised pressure is what lets the lungs and bloodstream absorb far more oxygen than usual.' },
-  ]
+  ],
 },
 {
   id: 'mtref-prefixes',
-  reference: true,
   added: '2026-08-20',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
   title: 'Word Parts — Prefixes',
   source: 'Every prefix taught so far, from all chapters',
+  reference: true,
   cards: [
     { term: 'ab-', def: 'away from, negative, absent' },
     { term: 'ad-', def: 'toward, to, in the direction of' },
@@ -10790,17 +10752,17 @@ window.DECKS = [
     { term: 'super-', def: 'above or excessive' },
     { term: 'supra-', def: 'above or excessive' },
     { term: 'tachy-', def: 'rapid' },
-    { term: 'tri-', def: 'three' }
-  ]
+    { term: 'tri-', def: 'three' },
+  ],
 },
 {
   id: 'mtref-roots',
-  reference: true,
   added: '2026-08-20',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
   title: 'Word Parts — Roots',
   source: 'Every combining form taught so far, from all chapters',
+  reference: true,
   cards: [
     { term: 'abdomin/o', def: 'abdomen' },
     { term: 'aden/o', def: 'gland' },
@@ -10908,17 +10870,17 @@ window.DECKS = [
     { term: 'ungu/o', def: 'nail' },
     { term: 'urtic/o', def: 'rash, hives' },
     { term: 'ventr/o', def: 'belly side of the body' },
-    { term: 'xer/o', def: 'dry' }
-  ]
+    { term: 'xer/o', def: 'dry' },
+  ],
 },
 {
   id: 'mtref-suffixes',
-  reference: true,
   added: '2026-08-20',
   termNo: 1,
   course: 'M159 · Medical Terminology 1',
   title: 'Word Parts — Suffixes',
   source: 'Every suffix taught so far, from all chapters',
+  reference: true,
   cards: [
     { term: '-a', def: 'noun endings (turn the root into a noun)' },
     { term: '-ac', def: 'pertaining to (adjectival suffixes)' },
@@ -10977,8 +10939,8 @@ window.DECKS = [
     { term: '-tics', def: 'pertaining to (as in genetics)' },
     { term: '-um', def: 'noun endings (turn the root into a noun)' },
     { term: '-us', def: 'noun endings (turn the root into a noun)' },
-    { term: '-y', def: 'noun endings (turn the root into a noun)' }
-  ]
+    { term: '-y', def: 'noun endings (turn the root into a noun)' },
+  ],
 },
 {
   id: 'mp-takehome-surgery',
@@ -11088,7 +11050,7 @@ window.DECKS = [
       def: 'the preservative a biopsy specimen is placed into, so it destroys nothing',
       note: 'Specimens go into a ten percent solution.' },
     { fact: true, term: 'Eye protection during laser surgery',
-      def: 'safety glasses, worn by the provider, the medical assistant and the patient' }
+      def: 'safety glasses, worn by the provider, the medical assistant and the patient' },
   ],
   questions: [
     { q: 'Which sterilization technique cleans but does not sterilize?',
@@ -11270,8 +11232,8 @@ window.DECKS = [
       why: 'Cryo- means cold. The tissue is taken to subfreezing temperatures.' },
     { q: 'Which PPE is worn by the provider, the medical assistant and the patient during laser surgery?',
       choices: ['Safety glasses', 'Gowns', 'Masks', 'Gloves'], answer: 0,
-      why: 'The giveaway is that the patient wears it too. A patient does not gown, mask or glove, but every eye in a laser room needs shielding.' }
-  ]
+      why: 'The giveaway is that the patient wears it too. A patient does not gown, mask or glove, but every eye in a laser room needs shielding.' },
+  ],
 },
 {
   id: 'mp-takehome-history',
@@ -11336,7 +11298,7 @@ window.DECKS = [
     { term: 'po', def: 'by mouth' },
     { term: 'WNL', def: 'within normal limits' },
     { term: 'XR', def: 'x-ray' },
-    { term: 'Delta', def: 'change, written as a triangle' }
+    { term: 'Delta', def: 'change, written as a triangle' },
   ],
   questions: [
     { q: 'What best describes the patient\u2019s idea of a successful treatment outcome?',
@@ -11476,8 +11438,8 @@ window.DECKS = [
     { q: 'In SOAP, what does the plan hold?',
       choices: ['The further tests and treatment', 'The vital signs',
         'The symptoms and the patient\u2019s complaint', 'The weighing of the findings'], answer: 0,
-      why: 'The plan is what happens next, which is why it comes last.' }
-  ]
+      why: 'The plan is what happens next, which is why it comes last.' },
+  ],
 },
 /* ─────────────────────────  M160 · MEDICAL TERMINOLOGY 2  ───────────────── */
 
@@ -11729,7 +11691,6 @@ window.DECKS = [
       why: 'That is also why the pain eases with rest, once demand drops back.' },
   ],
 },
-
 {
   id: 'bio201-ch15-3',
   group: 'Chapter 15 — Cardiovascular System',
@@ -11995,7 +11956,6 @@ window.DECKS = [
       why: 'An incompetent valve is the other pattern, where the fault is backflow rather than restricted forward flow.' },
   ],
 },
-
 {
   id: 'bio201-ch15-5',
   group: 'Chapter 15 — Cardiovascular System',
@@ -12234,7 +12194,6 @@ window.DECKS = [
       why: 'Fewer plasma proteins means lower colloid osmotic pressure and less reabsorption at the venular end.' },
   ],
 },
-
 {
   id: 'bio201-ch15-7',
   group: 'Chapter 15 — Cardiovascular System',
@@ -12427,7 +12386,6 @@ window.DECKS = [
       why: 'All veins except those returning from the lungs drain there, so it sets peripheral venous pressure.' },
   ],
 },
-
 {
   id: 'bio201-ch15-8',
   group: 'Chapter 15 — Cardiovascular System',
@@ -12646,7 +12604,6 @@ window.DECKS = [
       why: 'The fibular artery is its own largest branch, running down alongside the fibula.' },
   ],
 },
-
 {
   id: 'bio201-ch15-10',
   group: 'Chapter 15 — Cardiovascular System',
@@ -13029,9 +12986,8 @@ window.DECKS = [
         ] }
       ] }
     ]
-  }
+  },
 },
-
 {
   id: 'bio201-ch15-flow-veins',
   group: 'Chapter 15 — Blood Flow Sequence',
@@ -13109,7 +13065,7 @@ window.DECKS = [
         { n: 'Cardiac veins', t: 'myocardium', d: 'drain the blood that has passed through the capillaries of the myocardium' }
       ] }
     ]
-  }
+  },
 },
 {
   id: 'm101-ch1-role',
@@ -13336,7 +13292,6 @@ window.DECKS = [
       why: 'The same rule governs a dental hygienist, who cannot work with the dentist absent.' },
   ],
 },
-
 {
   id: 'm101-ch1-law',
   group: 'Chapter 1 — The Medical Assistant and the Health Care Team',
@@ -13547,7 +13502,6 @@ window.DECKS = [
       why: 'It is the first part of otorhinolaryngologist.' },
   ],
 },
-
 {
   id: 'm101-ch1-settings',
   group: 'Chapter 1 — The Medical Assistant and the Health Care Team',
@@ -13747,7 +13701,7 @@ window.DECKS = [
     { term: 'High deductible plan',
       def: 'an arrangement in which a large sum, around five thousand dollars, must be paid before any coverage begins' },
     { fact: true, term: 'What a patient pays on a $10,000 procedure with a $2,500 deductible and an 80/20 split',
-      def: 'four thousand dollars, being the deductible plus 20 percent of the remaining seven thousand five hundred' }
+      def: 'four thousand dollars, being the deductible plus 20 percent of the remaining seven thousand five hundred' },
   ],
   questions: [
     { q: 'A deductible is the amount a patient must pay:',
@@ -13811,8 +13765,8 @@ window.DECKS = [
     { q: 'A $10,000 procedure under a plan with a $2,500 deductible and an 80/20 split costs the patient:',
       choices: ['$4,000', '$2,500', '$1,500', '$5,500'],
       answer: 0,
-      why: 'The deductible of $2,500 comes first, then 20 percent of the remaining $7,500, which is $1,500.' }
-  ]
+      why: 'The deductible of $2,500 comes first, then 20 percent of the remaining $7,500, which is $1,500.' },
+  ],
 },
 {
   id: 'm101-mc-plans',
@@ -13862,7 +13816,7 @@ window.DECKS = [
     { fact: true, term: 'A common restriction under a tiered plan',
       def: 'limits on which laboratories and radiology services the patient may use' },
     { fact: true, term: 'The employer size and weekly hours the Affordable Care Act turns on',
-      def: 'fifty employees, and thirty hours a week counted as full time' }
+      def: 'fifty employees, and thirty hours a week counted as full time' },
   ],
   questions: [
     { q: 'Managed care is best described as delivering:',
@@ -13926,8 +13880,8 @@ window.DECKS = [
       choices: ['50 employees and 30 hours a week', '25 employees and 40 hours a week',
                 '100 employees and 35 hours a week', '50 employees and 40 hours a week'],
       answer: 0,
-      why: 'Thirty hours is the point at which some facilities count an employee as full time.' }
-  ]
+      why: 'Thirty hours is the point at which some facilities count an employee as full time.' },
+  ],
 },
 {
   id: 'm101-prof-traits',
@@ -16329,9 +16283,9 @@ window.DECKS = [
 {
   id: 'm101-ch04-communication',
   group: 'Communication — Chapter 4',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'The Communication Process — Sending, Listening & Body Language',
   source: 'Chapter 4 — course notes',
@@ -16507,9 +16461,9 @@ window.DECKS = [
 {
   id: 'm101-ch04-patients',
   group: 'Communication — Chapter 4',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Working with Patients — Adapting, Objective & Subjective',
   source: 'Chapter 4 — course notes',
@@ -16657,9 +16611,9 @@ window.DECKS = [
 {
   id: 'm101-ch04-coping',
   group: 'Communication — Chapter 4',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Grief, Stress & Needs — Defense Mechanisms to Burnout',
   source: 'Chapter 4 — course notes',
@@ -16908,9 +16862,9 @@ window.DECKS = [
 {
   id: 'm101-ch19-calls',
   group: 'Telephone Communications — Chapter 19',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Taking the Call — Personality, Tone & Screening',
   source: 'Chapter 19 — course notes',
@@ -17068,9 +17022,9 @@ window.DECKS = [
 {
   id: 'm101-ch19-records',
   group: 'Telephone Communications — Chapter 19',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Patients & Records — Appointments, Results and HIPAA',
   source: 'Chapter 19 — course notes',
@@ -17225,9 +17179,9 @@ window.DECKS = [
 {
   id: 'm101-ch20-corr',
   group: 'Written Communication — Chapter 20',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Correspondence & Writing — Documents, Proofreading & Referrals',
   source: 'Chapter 20 — course notes',
@@ -17369,9 +17323,9 @@ window.DECKS = [
 {
   id: 'm101-ch20-sending',
   group: 'Written Communication — Chapter 20',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Sending It Out — Email, Envelopes & Postal Services',
   source: 'Chapter 20 — course notes',
@@ -17526,9 +17480,9 @@ window.DECKS = [
 {
   id: 'm101-ch20-business',
   group: 'Written Communication — Chapter 20',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'The Business Letter — Parts, Components & the Four Styles',
   source: 'Chapter 20 — course notes',
@@ -17641,9 +17595,9 @@ window.DECKS = [
 {
   id: 'm101-court-lower',
   group: 'Court System — Law Portion',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Municipal Court — Cases, the Courtroom & Pleas',
   source: 'Court system — course notes',
@@ -17881,9 +17835,9 @@ window.DECKS = [
 {
   id: 'm101-court-special',
   group: 'Court System — Law Portion',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Special Civil Part — Collections, Small Claims & Landlord Tenant',
   source: 'Court system — course notes',
@@ -18041,9 +17995,9 @@ window.DECKS = [
 {
   id: 'm101-court-upper',
   group: 'Court System — Law Portion',
+  current: true,
   added: '2026-12-03',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Superior Court — Divisions & the Family Part',
   source: 'Court system — course notes',
@@ -18180,9 +18134,9 @@ window.DECKS = [
 {
   id: 'm101-ch22-scheduling',
   group: 'Scheduling & Receiving Patients — Chapter 22',
+  current: true,
   added: '2026-12-07',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Preparing the Schedule — Matrix, Hours & Methods',
   source: 'Chapter 22 — course notes',
@@ -18350,9 +18304,9 @@ window.DECKS = [
 {
   id: 'm101-ch22-legal',
   group: 'Scheduling & Receiving Patients — Chapter 22',
+  current: true,
   added: '2026-12-07',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Late, Cancelled & No-Show — The Schedule as a Legal Record',
   source: 'Chapter 22 — course notes',
@@ -18480,9 +18434,9 @@ window.DECKS = [
 {
   id: 'm101-ch22-appointments',
   group: 'Scheduling & Receiving Patients — Chapter 22',
+  current: true,
   added: '2026-12-07',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Creating the Appointment — Complaints, Charts & Codes',
   source: 'Chapter 22 — course notes',
@@ -18619,9 +18573,9 @@ window.DECKS = [
 {
   id: 'm101-ch22-receiving',
   group: 'Scheduling & Receiving Patients — Chapter 22',
+  current: true,
   added: '2026-12-07',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
   title: 'Receiving the Patient — Referrals, Reminders & Privacy',
   source: 'Chapter 22 — course notes',
@@ -18787,11 +18741,11 @@ window.DECKS = [
 {
   id: 'm101-ch22-money',
   group: 'Scheduling & Receiving Patients — Chapter 22',
+  current: true,
   added: '2026-12-07',
   termNo: 2,
-  current: true,
   course: 'M101 · Medical Office Management',
-  title: 'Insurance, Payment & the Truth in Lending Act',
+  title: 'Insurance & Payment — Verification, Plans & the Truth in Lending Act',
   source: 'Chapter 22 — course notes',
   cards: [
     { term: 'assignment of benefits',
@@ -19278,7 +19232,6 @@ window.DECKS = [
       why: 'The stomach has a protective lining and the esophagus does not, which is the whole mechanism.' },
   ],
 },
-
 {
   id: 'm160-ch14-procedures',
   group: 'Chapter 14 — Digestive System and Body Metabolism',
@@ -19465,7 +19418,6 @@ window.DECKS = [
       why: 'They are the esophageal equivalent of the varicose veins that form hemorrhoids.' },
   ],
 },
-
 {
   id: 'm160-ch14-patho2',
   group: 'Chapter 14 — Digestive System and Body Metabolism',
@@ -20658,15 +20610,15 @@ window.DECKS = [
 },
 {
   id: 'm160-ch11-guide',
-  retired: true,
-  exam: true,
   group: 'Chapter 11 — The Cardiovascular System',
+  exam: true,
+  retired: true,
   added: '2026-11-02',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
   title: 'Ch. 11 — Cardiovascular: Study Guide Slides',
   source: 'Chapter 11 — course notes',
-  note: "This deck only covers the terms named on the chapter PowerPoint posted on Canvas. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only covers the terms named on the chapter PowerPoint posted on Canvas. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { fact: true, term: 'What the cardiovascular system does',
       def: 'delivers blood to the body, carrying oxygen and nutrients to it and removing waste and carbon dioxide' },
@@ -22641,15 +22593,15 @@ window.DECKS = [
 },
 {
   id: 'm160-ch15-guide',
-  retired: true,
-  exam: true,
   group: 'Chapter 15 — The Urinary System',
+  exam: true,
+  retired: true,
   added: '2026-11-16',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
   title: 'Ch. 15 — Urinary: Study Guide Slides',
   source: 'Chapter 15 — course notes',
-  note: "This deck only covers the terms named on the chapter PowerPoint posted on Canvas. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only covers the terms named on the chapter PowerPoint posted on Canvas. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { fact: true, term: 'What the urinary system does',
       def: 'maintains water balance in the body and removes waste products' },
@@ -23933,15 +23885,15 @@ window.DECKS = [
 },
 {
   id: 'm160-ch07-guide',
-  retired: true,
-  exam: true,
   group: 'Chapter 7 — The Nervous System',
+  exam: true,
+  retired: true,
   added: '2026-11-23',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
   title: 'Ch. 7 — Nervous System: Study Guide Slides',
   source: 'Chapter 7 — course notes',
-  note: "This deck only covers the terms named on the chapter PowerPoint posted on Canvas. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only covers the terms named on the chapter PowerPoint posted on Canvas. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { fact: true, term: 'What the nervous system directs',
       def: 'all of the human body systems, monitoring both voluntary and involuntary actions' },
@@ -26443,15 +26395,15 @@ window.DECKS = [
 },
 {
   id: 'bio201-ch20-guide',
-  retired: true,
-  exam: true,
   group: 'Chapter 20 — Urinary System',
+  exam: true,
+  retired: true,
   added: '2026-11-17',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
   title: 'Ch. 20 — Urinary: Study Guide Slides',
   source: 'Chapter 20 — course notes',
-  note: "This deck only covers what the chapter study guide names. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only covers what the chapter study guide names. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { fact: true, term: 'The four organs of the urinary system and what each does',
       def: 'kidneys filter blood and form urine, ureters transport urine to the bladder, the urinary bladder collects and stores it, and the urethra conveys it out of the body' },
@@ -26718,12 +26670,11 @@ window.DECKS = [
       why: 'The cause is loss of glomeruli, which removes filtration surface area. A third is how much kidney mass is lost by age 80, which is a different figure.' },
   ],
 },
-
 {
   id: 'bio201-ch20-hw',
-  retired: true,
-  exam: true,
   group: 'Chapter 20 — Urinary System',
+  exam: true,
+  retired: true,
   added: '2026-11-17',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -26929,7 +26880,6 @@ window.DECKS = [
       def: 'identifying triggers with a detailed diary kept at least three months, listing food, drink, weather, seasonal change and stress' },
   ],
 },
-
 {
   id: 'bio201-ch10-2',
   group: 'Chapter 10 — Nervous System I',
@@ -27006,7 +26956,6 @@ window.DECKS = [
       def: 'viral infection can cause repeated bouts of symptoms, and the disease is far commoner in temperate zones, which looks like a pattern of infection' },
   ],
 },
-
 {
   id: 'bio201-ch10-3',
   group: 'Chapter 10 — Nervous System I',
@@ -27091,7 +27040,6 @@ window.DECKS = [
       def: 'neural stem cells, which give rise to neural progenitor cells that can become either neurons or neuroglia' },
   ],
 },
-
 {
   id: 'bio201-ch10-4',
   group: 'Chapter 10 — Nervous System I',
@@ -27174,8 +27122,6 @@ window.DECKS = [
       def: 'it limits how many action potentials can be generated per second, and it ensures conduction runs in only one direction because the membrane upstream is still refractory' },
   ],
 },
-
-
 {
   id: 'bio201-ch10-5',
   group: 'Chapter 10 — Nervous System I',
@@ -27236,7 +27182,6 @@ window.DECKS = [
       def: 'because impulses never reach the brain, so touch and pain are not perceived' },
   ],
 },
-
 {
   id: 'bio201-ch10-6',
   group: 'Chapter 10 — Nervous System I',
@@ -27302,7 +27247,6 @@ window.DECKS = [
       def: 'part of the cell membrane, which then provides material for endocytotic vesicles' },
   ],
 },
-
 {
   id: 'bio201-ch10-7',
   group: 'Chapter 10 — Nervous System I',
@@ -27391,7 +27335,6 @@ window.DECKS = [
       def: 'that the body must make its own opiates, since there was no reason for brain cells to carry receptors for a plant chemical' },
   ],
 },
-
 {
   id: 'bio201-ch10-8',
   group: 'Chapter 10 — Nervous System I',
@@ -27452,18 +27395,17 @@ window.DECKS = [
       def: 'by partially activating the nicotinic receptors, which decreases both the enjoyment of smoking and the craving' },
   ],
 },
-
 {
   id: 'bio201-ch10-guide',
-  exam: true,
   group: 'Chapter 10 — Nervous System I',
   current: true,
+  exam: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
   title: 'Ch. 10 — Nervous System I: Study Guide Slides',
   source: 'Chapter 10 — course notes',
-  note: "This deck only covers what the chapter study guide names. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only covers what the chapter study guide names. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { fact: true, term: 'The six things the nervous system does',
       def: 'sends and receives information, takes sensory input, integrates and processes it, produces motor output, maintains homeostasis, and acts as the centre for thought, learning and memory' },
@@ -27613,7 +27555,6 @@ window.DECKS = [
       def: 'recognising it swiftly is hard, because symptoms may not appear until hours after the violent event' },
   ],
 },
-
 {
   id: 'bio201-ch11-2',
   group: 'Chapter 11 — Nervous System II',
@@ -27678,7 +27619,6 @@ window.DECKS = [
       def: 'it drains fluid away from the cranial cavity and into the digestive tract, where it is either reabsorbed into the blood or excreted' },
   ],
 },
-
 {
   id: 'bio201-ch11-3',
   group: 'Chapter 11 — Nervous System II',
@@ -27753,7 +27693,6 @@ window.DECKS = [
     { term: 'Stroke', also: ['Cerebrovascular accident'], def: 'the event in which brain tissue downstream of a blockage of blood flow dies, with some loss of function possibly resulting' },
   ],
 },
-
 {
   id: 'bio201-ch11-4',
   group: 'Chapter 11 — Nervous System II',
@@ -27837,7 +27776,6 @@ window.DECKS = [
       def: 'sensory areas are responsible for vision, while association areas combine visual images with other sensory experiences' },
   ],
 },
-
 {
   id: 'bio201-ch11-5',
   group: 'Chapter 11 — Nervous System II',
@@ -27924,8 +27862,6 @@ window.DECKS = [
       def: 'two to six times more likely than in other individuals' },
   ],
 },
-
-
 {
   id: 'bio201-ch11-6',
   group: 'Chapter 11 — Nervous System II',
@@ -27981,7 +27917,6 @@ window.DECKS = [
       def: 'smell, from the olfactory receptors' },
   ],
 },
-
 {
   id: 'bio201-ch11-7',
   group: 'Chapter 11 — Nervous System II',
@@ -28051,7 +27986,6 @@ window.DECKS = [
       def: 'through connections with the basal nuclei and the motor cortex it ensures skeletal muscles move together evenly, and it inhibits or enhances certain spinal reflexes' },
   ],
 },
-
 {
   id: 'bio201-ch11-8',
   group: 'Chapter 11 — Nervous System II',
@@ -28134,7 +28068,6 @@ window.DECKS = [
       def: 'drugs that greatly depress brain function as the cause of the pattern' },
   ],
 },
-
 {
   id: 'bio201-ch11-9',
   group: 'Chapter 11 — Nervous System II',
@@ -28244,7 +28177,6 @@ window.DECKS = [
       def: 'the upper inside of the thigh is stroked in males, and contracting muscles elevate the testis on the same side' },
   ],
 },
-
 {
   id: 'bio201-ch11-10',
   group: 'Chapter 11 — Nervous System II',
@@ -28340,8 +28272,6 @@ window.DECKS = [
       def: 'pneumonia, blood clots, low blood pressure, an irregular heartbeat, pressure ulcers, spasticity, and impaired bowel, bladder and sexual function' },
   ],
 },
-
-
 {
   id: 'bio201-ch11-11',
   group: 'Chapter 11 — Nervous System II',
@@ -28450,7 +28380,6 @@ window.DECKS = [
       def: 'the oculomotor, trochlear and abducens, with the trochlear taking the superior oblique, the abducens the lateral rectus and the oculomotor the other four' },
   ],
 },
-
 {
   id: 'bio201-ch11-12',
   group: 'Chapter 11 — Nervous System II',
@@ -28533,7 +28462,6 @@ window.DECKS = [
       def: 'surgery, or avoiding the repetitive hand movements' },
   ],
 },
-
 {
   id: 'bio201-ch11-13',
   group: 'Chapter 11 — Nervous System II',
@@ -28677,7 +28605,6 @@ window.DECKS = [
       def: 'it dilates them, leading to erection' },
   ],
 },
-
 {
   id: 'bio201-ch11-14',
   group: 'Chapter 11 — Nervous System II',
@@ -28738,18 +28665,17 @@ window.DECKS = [
       def: 'daytime sleepiness' },
   ],
 },
-
 {
   id: 'bio201-ch11-guide',
-  exam: true,
   group: 'Chapter 11 — Nervous System II',
   current: true,
+  exam: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
   title: 'Ch. 11 — Nervous System II: Study Guide Slides',
   source: 'Chapter 11 — course notes',
-  note: "This deck only covers what the chapter study guide names. Be sure to review the other sections for the whole scope of the material.",
+  note: 'This deck only covers what the chapter study guide names. Be sure to review the other sections for the whole scope of the material.',
   cards: [
     { fact: true, term: 'What the central nervous system consists of and which part joins the spinal cord',
       def: 'the brain and the spinal cord, joined to each other by the brainstem' },

@@ -114,6 +114,20 @@ self, so an edit that reached past the one you named fails instead of saving.
 `node tools-deck-edit.js counts <id>` prints a deck's totals, and
 `node tools-deck-edit.js check` checks the file's structure.
 
+### Keeping the file tidy
+
+```
+node tools-format-decks.js
+```
+
+Puts every deck's fields in one order, closes every array with a comma, and
+clears stray blank lines and whitespace. It never touches the shape of a card
+or question entry, because roughly half the cards in the file are written on
+one line and half are wrapped and that split tracks who typed them rather than
+anything worth enforcing. It refuses to write if reformatting would change any
+deck's content. The test suite fails if the file isn't formatted, so run it
+after a hand edit.
+
 ## Tests
 
 ```
@@ -222,3 +236,12 @@ Three pieces are not — all anatomical diagrams, all from Wikimedia Commons:
 
 - **`Notes Check.md`** — spots where the source notes disagree with the standard,
   and what the app teaches instead. Worth a read before your next exam.
+- **`tools-deck-edit.js`** — edit one deck from a script without touching the
+  rest of the file. See *Editing a deck from a script* above.
+- **`tools-format-decks.js`** — hold `decks.js` to one format.
+- **`tools-audit-choices.js`** — reads every multiple-choice question, written
+  and generated, and flags the ones answerable without knowing the material:
+  an answer much longer than its distractors, a catch-all option, an answer
+  shaped unlike the rest.
+- **`tools-build-word-part-reference.js`** — regenerates the three standing
+  word-part decks from the chapter decks. Medical terminology only.

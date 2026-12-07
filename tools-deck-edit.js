@@ -187,10 +187,8 @@ function guard(before, after, id, expect) {
   const a = byId(old), b = byId(now);
   for (const key of a.keys()) {
     if (!b.has(key)) throw new Error(`deck ${key} disappeared`);
-    const same = JSON.stringify(a.get(key)) === JSON.stringify(b.get(key));
-    if (key === id) {
-      if (same) throw new Error(`deck ${id} is unchanged, so the edit did nothing`);
-    } else if (!same) {
+    if (key === id) continue;
+    if (JSON.stringify(a.get(key)) !== JSON.stringify(b.get(key))) {
       throw new Error(`deck ${key} changed, and only ${id} was meant to`);
     }
   }
@@ -201,7 +199,11 @@ function guard(before, after, id, expect) {
       throw new Error(`deck ${id} ended with ${got[field]} ${field}, expected ${expect[field]}`);
     }
   }
-  return { was: counts(a.get(id)), now: got };
+  /* An edit that changes the text but not the data is usually a comment or a
+     reflow, which is fine, and sometimes a sign the edit landed somewhere that
+     does not matter. Report it rather than refuse it. */
+  const inert = JSON.stringify(a.get(id)) === JSON.stringify(b.get(id));
+  return { was: counts(a.get(id)), now: got, inert };
 }
 
 /* The one entry point. `change` receives the Deck above. `cards` and
@@ -222,6 +224,7 @@ function edit({ id, change, cards, questions, dry = false, file = FILE }) {
     id, dry, steps: deck.steps,
     cards: `${moved.was.cards} -> ${moved.now.cards}`,
     questions: `${moved.was.questions} -> ${moved.now.questions}`,
+    ...(moved.inert ? { note: 'the text changed but the deck data did not' } : {}),
   };
 }
 

@@ -418,6 +418,20 @@ function suite(s, label, srcCss) {
     check(`[${label}] no study guide leads a chapter that has been put away`,
           !orphanPinned.length, orphanPinned.join('\n      '));
 
+    /* The same mistake one step earlier: retiring a chapter means dropping
+       `current` from EVERY deck in it, and the decks of one chapter are a long
+       run of near-identical objects, so missing one is easy and looks like
+       nothing. A chapter is either being studied or it is not. If a chapter
+       ever genuinely splits - half of it current, half put away - this is the
+       check to delete, but until then a mixed group is a slip. */
+    const halfPut = Object.entries(byGroup)
+      .filter(([, ds]) => ds.some(d => d.current) && !ds.every(d => d.current))
+      .map(([g, ds]) => `"${g}": ${ds.filter(d => !d.current).map(d => d.id).join(', ')} ` +
+                        `${ds.filter(d => !d.current).length === 1 ? 'is' : 'are'} not current, ` +
+                        `the rest of the chapter is`);
+    check(`[${label}] a chapter is current or put away, not half of each`,
+          !halfPut.length, halfPut.join('\n      '));
+
     /* Every deck must still be reachable — folded is fine, dropped is not.
        This is the check that catches a filtering slip turning "collapse" into
        "lose". Since finished chapters moved into the archive, reachable now
@@ -4523,6 +4537,80 @@ themes(srcHtml, 'source');
   const off = byText.findIndex((id, i) => id !== byParse[i]);
   check('tools-deck-edit.js reads decks in file order', off === -1,
         off === -1 ? '' : `position ${off} is ${byText[off]} by text and ${byParse[off]} by parse`);
+}
+
+/* The editor's whole job is refusing an anchor that is not in the deck being
+   edited, which is how seven court questions once landed in an M160 study
+   guide. Prove it refuses, rather than trusting that it does. Every edit here
+   is a dry run, and the last check confirms the file on disk never moved. */
+{
+  const { edit, index, counts, parse: parseDecks } = require('../tools-deck-edit.js');
+  const all = index(decksSrc);
+  const mine = all[0], other = all[1];
+  const sig = fs.readFileSync(path.join(ROOT, 'decks.js'));
+
+  const refuses = (name, fn, want) => {
+    let msg = null;
+    try { fn(); } catch (e) { msg = e.message; }
+    check(`tools-deck-edit.js refuses ${name}`, msg !== null && msg.includes(want),
+          msg === null ? 'it allowed it' : `said: ${msg}`);
+  };
+
+  /* An anchor that is unique in decks.js but belongs to another deck. */
+  refuses('an anchor from another deck', () => edit({
+    id: mine.id,
+    change: d => d.after(`  id: '${other.id}',`, 'x'),
+    dry: true,
+  }), `is not in deck ${mine.id}`);
+
+  /* An anchor that repeats inside the deck names nothing in particular. */
+  refuses('an anchor that appears twice', () => edit({
+    id: mine.id,
+    change: d => d.after('term:', 'x'),
+    dry: true,
+  }), `in deck ${mine.id}`);
+
+  /* A declared total that the edit does not reach. */
+  const was = counts(parseDecks(decksSrc).find(d => d.id === mine.id));
+  refuses('a total it did not reach', () => edit({
+    id: mine.id,
+    change: d => d.cards("    { term: 'Scratch', def: 'test' },\n"),
+    cards: was.cards + 99,
+    dry: true,
+  }), `expected ${was.cards + 99}`);
+
+  refuses('a change that changes nothing', () => edit({
+    id: mine.id, change: () => {}, dry: true,
+  }), `left deck ${mine.id} alone`);
+
+  /* And it does do the work when the edit is sound. */
+  let ok = null;
+  try {
+    ok = edit({
+      id: mine.id,
+      change: d => d.cards("    { term: 'Scratch', def: 'test' },\n"),
+      cards: was.cards + 1,
+      dry: true,
+    });
+  } catch (e) { ok = { cards: `threw: ${e.message}` }; }
+  check('tools-deck-edit.js adds a card to the deck it was given',
+        ok.cards === `${was.cards} -> ${was.cards + 1}`, `reported ${ok.cards}`);
+
+  check('tools-deck-edit.js wrote nothing on a dry run',
+        fs.readFileSync(path.join(ROOT, 'decks.js')).equals(sig), 'decks.js moved');
+}
+
+/* decks.js is written by hand over months, so it drifts: the flags landed in
+   three different places, a third of the arrays closed without a comma, one
+   deck was written with JSON-quoted keys. None of it changes what the app
+   does, which is why it went unnoticed. Hold the file to one shape here so it
+   cannot drift again. */
+{
+  const { format, complaints } = require('../tools-format-decks.js');
+  check('decks.js is in house format', format(decksSrc) === decksSrc,
+        'run node tools-format-decks.js');
+  const notes = complaints(decksSrc);
+  check('no deck needs a hand fix', notes.length === 0, notes.join('\n      '));
 }
 
 /* The bundle is what actually gets served — test it too, and confirm it is not
