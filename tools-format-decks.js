@@ -159,7 +159,24 @@ function complaints(src) {
       out.push(`${d.id}: no cards, steps or flow`);
     }
   }
-  return out;
+
+  /* Every apostrophe in the deck text is the typographic one. A straight one
+     is not wrong to read, but it needs either a backslash or double quotes to
+     sit in a single-quoted file, and that is how two spellings of the same
+     possessive ended up side by side - 'Baker\'s cyst' two lines from
+     'Baker's dozen'. Not auto-fixed: this tool asserts it never alters a
+     deck's content, and curling a quote alters it. */
+  const straight = [];
+  const walk = (v, id) => {
+    if (typeof v === 'string') {
+      if (v.includes("'")) straight.push(`${id}: straight apostrophe in "${v.slice(0, 60)}"`);
+      return;
+    }
+    if (Array.isArray(v)) return v.forEach(x => walk(x, id));
+    if (v && typeof v === 'object') return Object.values(v).forEach(x => walk(x, id));
+  };
+  for (const d of parse(src)) walk(d, d.id);
+  return out.concat(straight);
 }
 
 function format(src) {
