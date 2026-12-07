@@ -4507,6 +4507,24 @@ themes(srcHtml, 'source');
         `build.ps1 would report ${counted}, decks actually hold ${actual} — update the regex in build.ps1 AND here`);
 }
 
+/* tools-deck-edit.js keeps an edit inside one deck by finding deck boundaries
+   in the raw text: a deck object is the only thing written at zero indent.
+   That is a formatting assumption, and if it ever stops holding the tool would
+   go on splicing against a wrong range instead of failing. Check here that the
+   text scan still finds the same decks, in the same order, as evaluating the
+   file does. */
+{
+  const { index } = require('../tools-deck-edit.js');
+  const byText = index(decksSrc).map(d => d.id);
+  const byParse = boot(decksSrc, srcInline[0], 'index').DECKS.map(d => d.id);
+  check('tools-deck-edit.js finds every deck in decks.js',
+        byText.length === byParse.length,
+        `text scan found ${byText.length}, parsing found ${byParse.length}`);
+  const off = byText.findIndex((id, i) => id !== byParse[i]);
+  check('tools-deck-edit.js reads decks in file order', off === -1,
+        off === -1 ? '' : `position ${off} is ${byText[off]} by text and ${byParse[off]} by parse`);
+}
+
 /* The bundle is what actually gets served — test it too, and confirm it is not
    stale, since forgetting to run build.ps1 would silently ship old code. */
 const bundlePath = path.join(ROOT, 'docs', 'index.html');

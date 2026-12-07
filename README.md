@@ -87,6 +87,33 @@ A few things that make the generated questions better:
 
 Just tell me the chapter and I can add it for you.
 
+### Editing a deck from a script
+
+`decks.js` is one 268-deck file, so a script that finds its place by searching
+the whole file can find a line that reads the way it expects and belongs to
+another course. Use **`tools-deck-edit.js`**, which confines every search to the
+deck you name:
+
+```js
+const { edit } = require('./tools-deck-edit.js');
+
+edit({
+  id: 'm101-court-lower',
+  change: d => {
+    d.cards("    { fact: true, term: 'Equity', def: 'fairness' },\n");
+    d.questions("    { q: '...', choices: ['a', 'b', 'c', 'd'], answer: 0 },\n");
+  },
+  cards: 66, questions: 25,     // what the deck must hold when it's done
+});
+```
+
+A search string that isn't in that deck, or appears in it twice, is an error
+rather than a guess, and `cards`/`questions` are the totals the deck has to end
+up with. Afterwards it re-reads the file and compares every deck with its old
+self, so an edit that reached past the one you named fails instead of saving.
+`node tools-deck-edit.js counts <id>` prints a deck's totals, and
+`node tools-deck-edit.js check` checks the file's structure.
+
 ## Tests
 
 ```
