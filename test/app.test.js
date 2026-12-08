@@ -4613,6 +4613,32 @@ themes(srcHtml, 'source');
   check('no deck needs a hand fix', notes.length === 0, notes.join('\n      '));
 }
 
+/* The word-part reference is generated, and the generator has to be re-runnable
+   without consequence - adding a chapter means running it again, and anything
+   it changes on a no-op run is noise hiding the real diff.
+
+   Both halves of this went unnoticed for months. The generator appended the
+   three decks at the end of the array instead of returning them to where it
+   found them, so every run moved them from the middle of the file to the bottom
+   and shifted 158 decks; and it emitted its own field order, which the
+   formatter disagreed with, so a rebuild left decks.js failing its own format
+   check. The content check below already existed and passed throughout, because
+   neither fault touched a card.
+
+   build() takes the text and returns the text, writing nothing, so this asserts
+   the whole thing against the committed file without a temp copy. */
+{
+  const { build } = require('../tools-build-word-part-reference.js');
+  let rebuilt = null, err = null;
+  try { rebuilt = build(decksSrc).text; } catch (e) { err = e.message; }
+  check('the word-part generator still runs', !err, err);
+  if (rebuilt !== null) {
+    check('rebuilding the word-part reference changes nothing',
+          rebuilt === decksSrc,
+          'run node tools-build-word-part-reference.js — decks.js and the generator disagree');
+  }
+}
+
 /* The bundle is what actually gets served — test it too, and confirm it is not
    stale, since forgetting to run build.ps1 would silently ship old code. */
 const bundlePath = path.join(ROOT, 'docs', 'index.html');

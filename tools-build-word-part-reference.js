@@ -13,15 +13,16 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+/* The formatter owns field order and spacing, so this tool hands its output
+   over rather than trying to match house style by hand. It used to guess, and
+   it guessed wrong: it emitted `reference: true` second, the formatter puts
+   non-spine fields after `source`, and so a rebuild left decks.js failing its
+   own format check. One of them has to be the authority and it is not this
+   file. */
+const { format } = require('./tools-format-decks.js');
 /* Relative to this file, so the tool travels with the folder rather than
    depending on one machine's absolute path. */
 const FILE = path.join(__dirname, 'decks.js');
-
-const raw = fs.readFileSync(FILE, 'utf8');
-const NL = raw.includes('\r\n') ? '\r\n' : '\n';
-const ctx = { window: {} };
-vm.createContext(ctx);
-vm.runInContext(raw, ctx);
 
 const REF_IDS = ['mtref-prefixes', 'mtref-roots', 'mtref-suffixes'];
 
@@ -138,7 +139,10 @@ function termOfCourse(DECKS) {
   return Math.max(...terms);
 }
 
-function renderDeck(kind, entries, termNo) {
+/* Field order here is not house style and does not need to be - format() moves
+   `reference` below `source` on the way out. What this has to get right is the
+   content and the card order. */
+function renderDeck(kind, entries, termNo, NL) {
   const m = META[kind];
   const rows = entries
     .filter(e => e.kind === kind)
@@ -160,18 +164,6 @@ function renderDeck(kind, entries, termNo) {
   ].join(NL);
 }
 
-/* --------------------------------------------------------------------- main */
-const found = harvest(ctx.window.DECKS);
-const stale = auditOverrides(found);
-if (stale.length) throw new Error('override no longer resolves a real conflict: ' + stale.join(', '));
-
-const { entries, conflicts } = resolve(found);
-console.log('parts harvested :', entries.length);
-for (const k of ['prefix', 'root', 'suffix'])
-  console.log(`  ${k.padEnd(7)}: ${entries.filter(e => e.kind === k).length}`);
-console.log('hand-resolved   :', Object.keys(OVERRIDE).length);
-console.log('unresolved      :', conflicts.length, conflicts.map(c => c.part).join(' ') || '(none)');
-
 /* Strip any previous run before inserting, so this is safe to re-run.
 
    This is the part that bit. It used to find the deck by searching BACKWARDS
@@ -188,7 +180,7 @@ console.log('unresolved      :', conflicts.length, conflicts.map(c => c.part).jo
 
    Anchoring on the whole opening line instead removes the backwards search, so
    nothing depends on a brace that a previous pass may already have eaten. */
-function stripDeck(text, id) {
+function stripDeck(text, id, NL) {
   const head = `{${NL}  id: '${id}',`;
   const open = text.indexOf(head);
   if (open < 0) return text;                       /* not present yet */
@@ -199,14 +191,6 @@ function stripDeck(text, id) {
   if (text.startsWith(NL, after)) after += NL.length;
   return text.slice(0, open) + text.slice(after);
 }
-
-let s = raw;
-for (const id of REF_IDS) s = stripDeck(s, id);
-
-const termNo = termOfCourse(ctx.window.DECKS);
-const block = ['prefix', 'root', 'suffix'].map(k => renderDeck(k, entries, termNo)).join(NL);
-const end = s.lastIndexOf('];');
-s = s.slice(0, end) + block + NL + s.slice(end);
 
 /* Prove the result before it reaches disk. The old version validated only
    AFTER writing, so the first thing it did on a bad edit was destroy the file
@@ -221,45 +205,105 @@ function parseOrThrow(text, label) {
   return decks;
 }
 
-const before = parseOrThrow(raw, 'the file as read');
-const after = parseOrThrow(s, 'the rewritten file');
+/* --------------------------------------------------------------------- build */
+/* Takes the text of decks.js and returns the text it should be, so the suite
+   can assert that rebuilding changes nothing without writing to the real file.
+   Nothing here touches disk. */
+function build(raw) {
+  const NL = raw.includes('\r\n') ? '\r\n' : '\n';
+  const before = parseOrThrow(raw, 'the file as read');
 
-const ids = after.map(d => d.id);
-const dupes = ids.filter((x, i) => ids.indexOf(x) !== i);
-if (dupes.length) throw new Error('duplicate deck ids after rewrite: ' + [...new Set(dupes)].join(', '));
+  const found = harvest(before);
+  const stale = auditOverrides(found);
+  if (stale.length) throw new Error('override no longer resolves a real conflict: ' + stale.join(', '));
+  const { entries, conflicts } = resolve(found);
+  const termNo = termOfCourse(before);
 
-/* Every deck that was there before, other than the three being replaced, has
-   to still be there with the same number of cards. This is the check that would
-   have caught mt4-guide losing its tail. */
-/* Not every deck has cards — the dosage deck carries `dose` instead. */
-const nCards = d => (d.cards || []).length;
-const kept = new Map(before.filter(d => !REF_IDS.includes(d.id)).map(d => [d.id, nCards(d)]));
-for (const [id, n] of kept) {
-  const now = after.find(d => d.id === id);
-  if (!now) throw new Error(`rewrite lost deck ${id}`);
-  if (nCards(now) !== n) throw new Error(`rewrite changed ${id}: ${n} cards before, ${nCards(now)} after`);
+  /* Put the block back where it was standing, not at the end of the array.
+
+     Appending was the second thing this tool got wrong. The three decks sit
+     about two fifths of the way down decks.js, and `lastIndexOf('];')` moved
+     them to the bottom on every run, which reported a 466-line diff and shifted
+     158 decks' positions for a rebuild that changed no data at all. A diff that
+     size hides a real one. Deck order in the file does not reach the app, which
+     sorts by `added` and by course, so this is about the file staying readable
+     and its diffs staying honest.
+
+     The offset is read before any stripping. Every deck removed sits at or
+     after the first one, so the text in front of it is untouched and the offset
+     still points at the same place afterwards. */
+  const anchor = raw.indexOf(`{${NL}  id: '${REF_IDS[0]}',`);
+  let s = raw;
+  for (const id of REF_IDS) s = stripDeck(s, id, NL);
+
+  const block = ['prefix', 'root', 'suffix']
+    .map(k => renderDeck(k, entries, termNo, NL)).join(NL);
+  /* First build of all: there is nothing to sit beside, so append. */
+  const at = anchor < 0 ? s.lastIndexOf('];') : anchor;
+  s = s.slice(0, at) + block + NL + s.slice(at);
+
+  /* House style is the formatter's call, not this file's. */
+  s = format(s);
+
+  const after = parseOrThrow(s, 'the rewritten file');
+
+  const ids = after.map(d => d.id);
+  const dupes = ids.filter((x, i) => ids.indexOf(x) !== i);
+  if (dupes.length) throw new Error('duplicate deck ids after rewrite: ' + [...new Set(dupes)].join(', '));
+
+  /* Every deck that was there before, other than the three being replaced, has
+     to still be there with the same number of cards. This is the check that
+     would have caught mt4-guide losing its tail. */
+  /* Not every deck has cards — the dosage deck carries `dose` instead. */
+  const nCards = d => (d.cards || []).length;
+  const kept = new Map(before.filter(d => !REF_IDS.includes(d.id)).map(d => [d.id, nCards(d)]));
+  for (const [id, n] of kept) {
+    const now = after.find(d => d.id === id);
+    if (!now) throw new Error(`rewrite lost deck ${id}`);
+    if (nCards(now) !== n) throw new Error(`rewrite changed ${id}: ${n} cards before, ${nCards(now)} after`);
+  }
+  if (after.length !== kept.size + REF_IDS.length)
+    throw new Error(`expected ${kept.size + REF_IDS.length} decks, got ${after.length}`);
+
+  /* Every part harvested reached the reference exactly once. */
+  let total = 0;
+  const per = {};
+  for (const id of REF_IDS) {
+    const d = after.find(x => x.id === id);
+    if (!d) throw new Error('missing ' + id);
+    if (d.cards.some(x => !x || !x.term || !x.def)) throw new Error('bad card in ' + id);
+    if (!d.reference) throw new Error('reference flag missing on ' + id);
+    const dupe = d.cards.map(x => x.term).filter((t, i, a) => a.indexOf(t) !== i);
+    if (dupe.length) throw new Error('duplicate parts in ' + id + ': ' + dupe.join(', '));
+    per[id] = d.cards.length;
+    total += d.cards.length;
+  }
+  if (total !== entries.length) throw new Error('emitted ' + total + ' but harvested ' + entries.length);
+
+  return { text: s, entries, conflicts, kept: kept.size, per, total };
 }
-if (after.length !== kept.size + REF_IDS.length)
-  throw new Error(`expected ${kept.size + REF_IDS.length} decks, got ${after.length}`);
 
-fs.writeFileSync(FILE, s);
-console.log(`untouched decks intact : ${kept.size}`);
+module.exports = { build, harvest, resolve, isPart, kindOf, OVERRIDE, REF_IDS, FILE };
 
-/* ----------------------------------------------------------------- validate */
-const c2 = { window: {} };
-vm.createContext(c2);
-vm.runInContext(fs.readFileSync(FILE, 'utf8'), c2);
-let total = 0;
-for (const id of REF_IDS) {
-  const d = c2.window.DECKS.find(x => x.id === id);
-  if (!d) throw new Error('missing ' + id);
-  if (d.cards.some(x => !x || !x.term || !x.def)) throw new Error('bad card in ' + id);
-  if (!d.reference) throw new Error('reference flag missing on ' + id);
-  const dupes = d.cards.map(x => x.term).filter((t, i, a) => a.indexOf(t) !== i);
-  if (dupes.length) throw new Error('duplicate parts in ' + id + ': ' + dupes.join(', '));
-  total += d.cards.length;
-  console.log(`${id}: ${d.cards.length} cards`);
+/* ----------------------------------------------------------------------- cli */
+if (require.main === module) {
+  const raw = fs.readFileSync(FILE, 'utf8');
+  const r = build(raw);
+
+  console.log('parts harvested :', r.entries.length);
+  for (const k of ['prefix', 'root', 'suffix'])
+    console.log(`  ${k.padEnd(7)}: ${r.entries.filter(e => e.kind === k).length}`);
+  console.log('hand-resolved   :', Object.keys(OVERRIDE).length);
+  console.log('unresolved      :', r.conflicts.length, r.conflicts.map(c => c.part).join(' ') || '(none)');
+  console.log(`untouched decks intact : ${r.kept}`);
+  for (const id of REF_IDS) console.log(`${id}: ${r.per[id]} cards`);
+  console.log('reference total :', r.total);
+  console.log('every harvested part is present exactly once');
+
+  if (r.text === raw) {
+    console.log('\ndecks.js already holds this reference, nothing written');
+  } else {
+    fs.writeFileSync(FILE, r.text);
+    console.log('\ndecks.js rewritten');
+  }
 }
-console.log('reference total :', total);
-if (total !== entries.length) throw new Error('emitted ' + total + ' but harvested ' + entries.length);
-console.log('every harvested part is present exactly once');

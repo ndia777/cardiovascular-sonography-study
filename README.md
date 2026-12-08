@@ -128,6 +128,11 @@ anything worth enforcing. It refuses to write if reformatting would change any
 deck's content. The test suite fails if the file isn't formatted, so run it
 after a hand edit.
 
+Anything else that rewrites `decks.js` from a script hands its output to this
+tool rather than matching house style by hand, which is what
+`tools-build-word-part-reference.js` does. Two spellings of tidy drift apart;
+one does not.
+
 ## Tests
 
 ```
@@ -244,4 +249,8 @@ Three pieces are not — all anatomical diagrams, all from Wikimedia Commons:
   an answer much longer than its distractors, a catch-all option, an answer
   shaped unlike the rest.
 - **`tools-build-word-part-reference.js`** — regenerates the three standing
-  word-part decks from the chapter decks. Medical terminology only.
+  word-part decks from the chapter decks. Medical terminology only. Safe to
+  re-run at any time: it puts the decks back where it found them, hands the
+  result to the formatter, and writes nothing when there is nothing to change.
+  The suite rebuilds it on every run and fails if the output and `decks.js`
+  disagree, so adding a chapter and forgetting to re-run this is caught.
