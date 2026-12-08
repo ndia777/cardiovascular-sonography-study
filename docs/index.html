@@ -307,9 +307,15 @@
      being looked for: the name is simply on screen the whole way down.
 
      Neither idea is new here. The archive drawer parks its term and chapter
-     headings the same way, and `table.browse tr.secthead` is this exact
-     recipe — card2 fill, hairline above, accent bar down the left. The shelf
-     was the one long list in the app that had no sticky heading.
+     headings the same way, and `table.browse tr.secthead` is built from the
+     same parts. The shelf was the one long list in the app that had no sticky
+     heading.
+
+     Those two carry an accent bar down the left edge as well. This one does
+     not, by his call: the bar earns its place in a narrow drawer where a
+     heading has little else to separate it from the rows under it, and it
+     reads as clutter across the full width of the page, where the fill alone
+     is already unmistakable.
 
      The bleed is why --wrapx exists: the band reaches the wrap's edges rather
      than lining up with the card grid, so it reads as the page changing
@@ -320,7 +326,6 @@
     background:var(--card2);
     border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
-    box-shadow:inset 3px 0 0 var(--accent);
     display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
   /* The class name is the section header — it has to outrank the chapter
      heading beneath it, which is full-contrast. Larger, brighter, heavier.
