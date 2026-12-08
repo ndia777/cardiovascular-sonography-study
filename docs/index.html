@@ -163,7 +163,10 @@
       radial-gradient(ellipse 150% 95% at 50% 100%, var(--bg2) 0%, var(--bg) 62%),
       var(--bg);
   }
-  .wrap{max-width:900px;margin:0 auto;padding:20px 18px 80px}
+  /* --wrapx is the side padding, named because the course band bleeds out by
+     exactly this much to reach the wrap's edges. Kept as one value so the two
+     cannot drift apart at a breakpoint. */
+  .wrap{--wrapx:18px;max-width:900px;margin:0 auto;padding:20px var(--wrapx) 80px}
   a{color:var(--accent)}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
@@ -287,12 +290,43 @@
      heading says which term it came from. */
   .termtag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
     color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:2px 8px}
-  .coursehead{margin:30px 0 12px;padding-top:18px;
+  /* ---- the course band ----
+
+     A course break used to be `border-top:1px solid var(--line)` and nothing
+     else — which is the exact weight and colour of the border around every deck
+     card. At eight decks that hairline was the only line on the page and it
+     read instantly. At the fifty-three the term now carries it is one edge
+     among two hundred, so the break stopped being findable and the only way to
+     tell one class from another was to read the deck titles. The separator did
+     not get weaker; the noise got louder.
+
+     So the break is a filled band now. A band is a different KIND of mark from
+     a hairline, not a heavier one, and a grid of cards cannot accidentally
+     make one, so it survives any number of them. And it sticks to the top of
+     the viewport, which is the half that answers "which class am I in" without
+     being looked for: the name is simply on screen the whole way down.
+
+     Neither idea is new here. The archive drawer parks its term and chapter
+     headings the same way, and `table.browse tr.secthead` is this exact
+     recipe — card2 fill, hairline above, accent bar down the left. The shelf
+     was the one long list in the app that had no sticky heading.
+
+     The bleed is why --wrapx exists: the band reaches the wrap's edges rather
+     than lining up with the card grid, so it reads as the page changing
+     subject rather than as another row of content. */
+  .coursehead{position:sticky;top:0;z-index:3;
+    margin:46px calc(var(--wrapx) * -1) 14px;
+    padding:11px var(--wrapx) 10px;
+    background:var(--card2);
     border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    box-shadow:inset 3px 0 0 var(--accent);
     display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
   /* The class name is the section header — it has to outrank the chapter
-     heading beneath it, which is full-contrast. Larger, brighter, heavier. */
-  .cname{font-size:15.5px;letter-spacing:.04em;text-transform:uppercase;
+     heading beneath it, which is full-contrast. Larger, brighter, heavier.
+     It was 15.5px against the chapter heading's 14.5px, one pixel of
+     difference, so the two levels read as one. */
+  .cname{font-size:19px;letter-spacing:.03em;text-transform:uppercase;
     color:var(--text);font-weight:700;
     font-family:"Red Hat Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   .pastbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-left:auto}
@@ -1222,7 +1256,7 @@
   .missed div b{color:var(--good);font-weight:600}
 
   @media(max-width:560px){
-    .wrap{padding:16px 13px 70px}
+    .wrap{--wrapx:13px;padding:16px var(--wrapx) 70px}
     .fc .term{font-size:24px} .fc .def{font-size:17px}
     .matchgrid{gap:8px} .mitem{font-size:13px;padding:10px}
     .q{font-size:17px}
