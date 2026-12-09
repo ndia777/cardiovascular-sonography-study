@@ -290,48 +290,52 @@
      heading says which term it came from. */
   .termtag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
     color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:2px 8px}
-  /* ---- the course band ----
+  /* ---- the course heading ----
 
      A course break used to be `border-top:1px solid var(--line)` and nothing
-     else — which is the exact weight and colour of the border around every deck
-     card. At eight decks that hairline was the only line on the page and it
-     read instantly. At the fifty-three the term now carries it is one edge
-     among two hundred, so the break stopped being findable and the only way to
-     tell one class from another was to read the deck titles. The separator did
-     not get weaker; the noise got louder.
+     else — the exact weight and colour of the border around every deck card.
+     At eight decks that hairline was the only line on the page and it read
+     instantly. At the fifty-three the term now carries it is one edge among
+     two hundred, so the break stopped being findable and the only way to tell
+     one class from another was to read the deck titles.
 
-     So the break is a filled band now. A band is a different KIND of mark from
-     a hairline, not a heavier one, and a grid of cards cannot accidentally
-     make one, so it survives any number of them. And it sticks to the top of
-     the viewport, which is the half that answers "which class am I in" without
-     being looked for: the name is simply on screen the whole way down.
+     The fix is that it parks at the top of the viewport. That is the half
+     that answers "which class am I in" without being looked for: the name is
+     simply on screen the whole way down, so no mark has to be loud enough to
+     be hunted for. The archive drawer and the browse table already do this;
+     the shelf was the one long list in the app that did not.
 
-     Neither idea is new here. The archive drawer parks its term and chapter
-     headings the same way, and `table.browse tr.secthead` is built from the
-     same parts. The shelf was the one long list in the app that had no sticky
-     heading.
+     It was tried as a filled band as well, in --card2, and that was wrong
+     twice over: --card2 is the deck card's own hover tint, so a slab of it
+     reads as one enormous deck button, and the slab was more furniture than
+     a heading needs once stickiness is carrying the meaning. So there is no
+     fill. A rule underneath, and the page showing through.
 
-     Those two carry an accent bar down the left edge as well. This one does
-     not, by his call: the bar earns its place in a narrow drawer where a
-     heading has little else to separate it from the rows under it, and it
-     reads as clutter across the full width of the page, where the fill alone
-     is already unmistakable.
+     Except while it is parked, where it has to be opaque or the cards would
+     scroll through the lettering. It cannot simply carry --bg for that: the
+     page is not flat. body::before paints a FIXED bloom that lifts the lower
+     stretch of the viewport toward --bg2, so a solid --bg strip would vanish
+     at the top of the screen and show as a dark patch anywhere below it.
 
-     The bleed is why --wrapx exists: the band reaches the wrap's edges rather
-     than lining up with the card grid, so it reads as the page changing
-     subject rather than as another row of content. */
+     Hence .stuck, set from script. Transparent is always right while the
+     heading is in the flow, and --bg is always right once it is parked,
+     because the top of the viewport sits past the bloom's 62% stop and is
+     --bg exactly. The two states each get the one value that disappears.
+
+     The bleed is why --wrapx exists: the opaque strip has to reach the wrap's
+     edges, or a card would show past the end of it while sliding under. */
   .coursehead{position:sticky;top:0;z-index:3;
     margin:46px calc(var(--wrapx) * -1) 14px;
     padding:11px var(--wrapx) 10px;
-    background:var(--card2);
-    border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
     display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
-  /* The class name is the section header — it has to outrank the chapter
-     heading beneath it, which is full-contrast. Larger, brighter, heavier.
-     It was 15.5px against the chapter heading's 14.5px, one pixel of
-     difference, so the two levels read as one. */
-  .cname{font-size:19px;letter-spacing:.03em;text-transform:uppercase;
+  .coursehead.stuck{background:var(--bg)}
+  /* The class name outranks the chapter heading beneath it on weight and
+     colour — full contrast and 700 against a dimmed 600 — so it does not have
+     to do it on size as well. It went to 19px when the heading was a band and
+     read as a headline; parked at the top of the page it only has to be a
+     label, and 16px against the chapter's 14.5px is enough. */
+  .cname{font-size:16px;letter-spacing:.03em;text-transform:uppercase;
     color:var(--text);font-weight:700;
     font-family:"Red Hat Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   .pastbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-left:auto}
@@ -2198,6 +2202,32 @@ const standing = d => !!d.reference && !d.retired;
    existed still lands in Term 1 rather than vanishing. */
 let TERM_NOW = Number(window.CURRENT_TERM) || 1;
 const termOf = d => Number(d.termNo) || 1;
+/* Marks each course heading while it is parked at the top of the viewport, so
+   the stylesheet can give it an opaque background for exactly that moment and
+   leave it transparent the rest of the time. See the .coursehead rule for why
+   it cannot just carry a colour: the page has a fixed bloom behind it, so one
+   value is right at the top and wrong further down.
+
+   A sticky element pinned at top:0 reports a client rect top of 0, so there is
+   nothing to measure but that. Every heading above the current one is pinned
+   there too and also marked; they are covered by the last one, which is opaque,
+   so it costs nothing to be right about all of them.
+
+   Reads only, behind a frame, and re-run after every render because the shelf
+   is rebuilt on each keystroke of the search box. */
+let stickQueued = false;
+function markStuck(){
+  if (stickQueued) return;
+  stickQueued = true;
+  requestAnimationFrame(() => {
+    stickQueued = false;
+    document.querySelectorAll('.coursehead').forEach(h =>
+      h.classList.toggle('stuck', h.getBoundingClientRect().top <= 0.5));
+  });
+}
+addEventListener('scroll', markStuck, { passive: true });
+addEventListener('resize', markStuck);
+
 const pastTerms = () => [...new Set(DECKS.map(termOf))].filter(t => t < TERM_NOW).sort((a, b) => b - a);
 const coursesInTerm = t => [...new Set(DECKS.filter(d => termOf(d) === t).map(d => d.course))].sort();
 
@@ -2493,6 +2523,7 @@ function screenHome(){
   if (archive) html += archiveHtml(archive);
 
   app.innerHTML = html;
+  markStuck();
   const box = document.getElementById('search');
   box.oninput = e => { session = { q: e.target.value }; const pos = e.target.selectionStart; screenHome();
     const b = document.getElementById('search'); b.focus(); b.setSelectionRange(pos, pos); };
