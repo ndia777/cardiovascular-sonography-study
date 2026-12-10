@@ -16283,7 +16283,6 @@ window.DECKS = [
 {
   id: 'm101-ch04-communication',
   group: 'Communication — Chapter 4',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -16461,7 +16460,6 @@ window.DECKS = [
 {
   id: 'm101-ch04-patients',
   group: 'Communication — Chapter 4',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -16611,7 +16609,6 @@ window.DECKS = [
 {
   id: 'm101-ch04-coping',
   group: 'Communication — Chapter 4',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -16862,7 +16859,6 @@ window.DECKS = [
 {
   id: 'm101-ch19-calls',
   group: 'Telephone Communications — Chapter 19',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17022,7 +17018,6 @@ window.DECKS = [
 {
   id: 'm101-ch19-records',
   group: 'Telephone Communications — Chapter 19',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17179,7 +17174,6 @@ window.DECKS = [
 {
   id: 'm101-ch20-corr',
   group: 'Written Communication — Chapter 20',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17323,7 +17317,6 @@ window.DECKS = [
 {
   id: 'm101-ch20-sending',
   group: 'Written Communication — Chapter 20',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17480,7 +17473,6 @@ window.DECKS = [
 {
   id: 'm101-ch20-business',
   group: 'Written Communication — Chapter 20',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17595,7 +17587,6 @@ window.DECKS = [
 {
   id: 'm101-court-lower',
   group: 'Court System — Law Portion',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17835,7 +17826,6 @@ window.DECKS = [
 {
   id: 'm101-court-special',
   group: 'Court System — Law Portion',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -17995,7 +17985,6 @@ window.DECKS = [
 {
   id: 'm101-court-upper',
   group: 'Court System — Law Portion',
-  current: true,
   added: '2026-12-03',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -18134,7 +18123,6 @@ window.DECKS = [
 {
   id: 'm101-ch22-scheduling',
   group: 'Scheduling & Receiving Patients — Chapter 22',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -18304,7 +18292,6 @@ window.DECKS = [
 {
   id: 'm101-ch22-legal',
   group: 'Scheduling & Receiving Patients — Chapter 22',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -18434,7 +18421,6 @@ window.DECKS = [
 {
   id: 'm101-ch22-appointments',
   group: 'Scheduling & Receiving Patients — Chapter 22',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -18573,7 +18559,6 @@ window.DECKS = [
 {
   id: 'm101-ch22-receiving',
   group: 'Scheduling & Receiving Patients — Chapter 22',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -18741,7 +18726,6 @@ window.DECKS = [
 {
   id: 'm101-ch22-money',
   group: 'Scheduling & Receiving Patients — Chapter 22',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M101 · Medical Office Management',
