@@ -32811,19 +32811,47 @@ const vesselHit = (typed, name) => {
 /* reading it: every vessel printed, the landmarks in the accent colour */
 const flowChart = d => chartLines(d, n => (flowMajor(n) ? `<b>${esc(n.n)}</b>` : esc(n.n)));
 
-/* What a deck is counted in. Four kinds of deck, one label each, in one place
-   so the home list, the archive row and the deck header cannot disagree. */
-const deckSize = d => d.cards.length ? `${d.cards.length} terms`
-  : (d.dose || []).length ? `${d.dose.length} problems`
-  : d.flow ? `${flowNodes(d).length} vessels`
-  : `${d.steps.length} steps`;
-
 /* Not every card is a term with a definition. Some are a topic paired with a
    fact, list, or sequence ("Parts of ATP", "Order of chest placement"). Those
    are marked `fact: true`: fine to flip through or match, but useless in Recall,
    which shows the definition and asks you to type the term — you would have to
    type the question. Recall and reverse multiple choice skip them. */
 const recallable = d => d.cards.filter(c => !c.fact);
+
+/* What a deck is counted in. Four kinds of deck, one label each, in one place
+   so the home list, the archive row and the deck header cannot disagree.
+
+   A card deck gets TWO numbers, because one deck holds two kinds of thing and
+   a single total was naming the wrong one. "25 terms" counted every card, but
+   Recall can only ask a card that HAS a term to type, so it would offer five
+   and the label looked broken. Someone studying from the app asked about it,
+   which is how it came to light. It was not a small discrepancy: across the
+   shelf 37% of cards can never appear in Recall, and three decks advertised
+   two dozen terms while offering the mode not at all.
+
+   So `terms` is what Recall will ask, and every other item in the deck counts
+   as a question, because a question is the only way you ever meet it — a fact
+   card becomes a multiple choice question posed as its own topic, and the
+   written ones are questions already.
+
+   This is a LABEL and nothing more. `fact: true` is untouched underneath, no
+   mode changes what it serves, and the two numbers still sum to everything
+   the deck holds. */
+const deckSize = d => {
+  if (!d.cards.length)
+    return (d.dose || []).length ? `${d.dose.length} problems`
+      : d.flow ? `${flowNodes(d).length} vessels`
+      : `${d.steps.length} steps`;
+  const t = recallable(d).length;
+  const q = (d.cards.length - t) + (d.questions || []).length;
+  /* A deck can be all of one kind — a study guide is every bit a question, a
+     vocabulary deck every bit a term — so drop the empty half instead of
+     printing "0 terms" beside it. */
+  return [
+    t ? `${t} term${t === 1 ? '' : 's'}` : '',
+    q ? `${q} question${q === 1 ? '' : 's'}` : '',
+  ].filter(Boolean).join(' · ');
+};
 
 /* ---------- storage ---------- */
 const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
