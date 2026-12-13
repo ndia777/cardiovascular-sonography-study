@@ -1428,7 +1428,30 @@ const flowChart = d => chartLines(d, n => (flowMajor(n) ? `<b>${esc(n.n)}</b>` :
    are marked `fact: true`: fine to flip through or match, but useless in Recall,
    which shows the definition and asks you to type the term — you would have to
    type the question. Recall and reverse multiple choice skip them. */
-const recallable = d => d.cards.filter(c => !c.fact);
+/* Some answers are not a word you know, they are a sentence you transcribe.
+   "Turning your back to the sterile field" and "Power of attorney for
+   financial matters" are not spelling tests, and typing forty characters
+   teaches nothing the fourth word did not.
+
+   The rule is on WORDS first and length second, because length alone throws
+   out the wrong things: "parasympathetic nervous system" and
+   "Pseudostratified columnar epithelium" are long, but they are exactly the
+   vocabulary a terminology student is meant to be able to spell. A long
+   PHRASE is a description; a long single or double word is a term. So a card
+   leaves Recall only when its shortest accepted answer runs to four words AND
+   28 characters, which is 27 cards across the whole shelf.
+
+   They are not lost. They stay in Flashcards, Match and multiple choice,
+   where picking the right phrase from four is the honest form of the
+   question, and the deck label counts them under questions rather than
+   terms. */
+const RECALL_MAX_WORDS = 4, RECALL_MAX_CHARS = 28;
+const typeable = card => alternatives(card).concat(shortForm(card) || [])
+  .some(a => normalize(a).length &&
+    (a.trim().split(/\s+/).length < RECALL_MAX_WORDS ||
+     normalize(a).length < RECALL_MAX_CHARS));
+
+const recallable = d => d.cards.filter(c => !c.fact && typeable(c));
 
 /* What a deck is counted in. Four kinds of deck, one label each, in one place
    so the home list, the archive row and the deck header cannot disagree.
@@ -2744,8 +2767,21 @@ const normalize = s => String(s)
    accept. Keeping aliases out of `term` matters: the term is what gets DISPLAYED
    in flashcards, matching and the review sheet, and "Free surface, apical
    surface, the exposed side..." reads as a card that cannot make up its mind. */
+/* A term that DISPLAYS its own abbreviation must accept it. normalize()
+   strips bracketed text out of the expected answer, so without this the card
+   shows "health maintenance organization (HMO)", you type HMO, and the app
+   marks it wrong — the app refusing a name it is printing on the card. It hit
+   39 cards, HMO, PPO, EPO, CPT, ICD, HCPCS and DEA among them.
+
+   Only an abbreviation-shaped bracket counts: it must start with a capital
+   and hold capitals, digits or the odd slash or hyphen. A descriptive gloss
+   like "ventricular repolarization (relaxation)" is not another name for the
+   card and is left alone. */
+const ABBREV_IN_BRACKETS = /\(([A-Z][A-Z0-9&/\u2019'-]{1,11})\)/g;
+
 const alternatives = card =>
-  [card.term, ...card.term.split(/,| or /i), ...(card.also || [])]
+  [card.term, ...card.term.split(/,| or /i), ...(card.also || []),
+   ...[...card.term.matchAll(ABBREV_IN_BRACKETS)].map(m => m[1])]
     .map(s => s.trim()).filter(Boolean);
 
 /* A term ending in a category word that its own definition ALREADY supplies is
@@ -2763,6 +2799,18 @@ const shortForm = card => {
   const stem = m[1].toLowerCase().slice(0, 5);
   if (!card.def.toLowerCase().includes(stem)) return null;
   return card.term.slice(0, m.index).trim();
+};
+
+/* Recall says "type the term" and says nothing about the aliases, so a card
+   like "syndrome of inappropriate antidiuretic hormone" reads as forty-six
+   characters of transcription even though SIADH has always been accepted.
+   He hit exactly that card. Where a materially shorter answer counts, the
+   prompt now says so. It gives nothing away: knowing an abbreviation exists
+   is not knowing the term, and the abbreviation itself is never shown. */
+const hasShortForm = card => {
+  const full = normalize(card.term).length;
+  return alternatives(card).concat(shortForm(card) || [])
+    .some(a => { const n = normalize(a).length; return n > 0 && n <= 12 && n * 2 < full; });
 };
 
 /* 'exact' | 'wrong'. Every letter must be right — there is deliberately no typo
@@ -2912,7 +2960,8 @@ function runRecall(d){
     }${defHtml(c.def)}</div>
     ${traceOf(c) ? traceSvg(traceOf(c)) : ''}
     <input class="search" id="recall" autocomplete="off" autocapitalize="off" spellcheck="false"
-      placeholder="${askFor(c) ? `Type the ${esc(askFor(c))}…` : 'Type the term…'}" value="${esc(s.typed)}" ${v ? 'disabled' : ''}
+      placeholder="${(askFor(c) ? `Type the ${esc(askFor(c))}` : 'Type the term')
+        + (hasShortForm(c) ? ', or its abbreviation…' : '…')}" value="${esc(s.typed)}" ${v ? 'disabled' : ''}
       style="${v ? `border-color:${tone}` : ''}">
     ${v ? `
       <div class="why" style="border-left-color:${tone}">

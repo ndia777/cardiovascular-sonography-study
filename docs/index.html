@@ -10617,7 +10617,7 @@ window.DECKS = [
     { term: 'Pneumonia', def: 'a lung infection in which the air sacs swell with edema and become abnormally permeable, letting fluids and white blood cells in and cutting the surface available for gas exchange' },
     { term: 'Tuberculosis', def: 'a bacterial lung infection in which dense connective tissue walls off the infection sites, destroying lung tissue and thickening the respiratory membrane' },
     { term: 'Atelectasis', def: 'the collapse of a lung, in which the blood vessels collapse along with it and the air sacs beyond an obstruction close down' },
-    { term: 'Acute respiratory distress syndrome', def: 'a form of lung collapse in which the air sacs close, blood vessels and airways narrow, and oxygen delivery is severely impaired' },
+    { term: 'Acute respiratory distress syndrome', also: ['ARDS'], def: 'a form of lung collapse in which the air sacs close, blood vessels and airways narrow, and oxygen delivery is severely impaired' },
     { fact: true, term: 'The two methods of oxygen transport in the blood',
       def: '98 to 99 percent enters red blood cells and binds hemoglobin, and the other 1 to 2 percent dissolves in the plasma' },
     { fact: true, term: 'How oxygen binds to hemoglobin',
@@ -11303,7 +11303,7 @@ window.DECKS = [
     { term: 'Pneumonia', def: 'an infection in which the alveolar linings swell and leak, so fluid and white blood cells fill the air sacs and reduce the surface available for exchange' },
     { term: 'Tubercles', def: 'the walls of fibrous connective tissue that form around sites of infection in the lungs, containing the bacteria but thickening the barrier gases must cross' },
     { term: 'Tuberculosis', def: 'a bacterial lung infection that destroys tissue and lays down fibrous connective tissue, cutting surface area and thickening the exchange barrier' },
-    { term: 'Acute respiratory distress syndrome', def: 'a severe collapse of the air sacs brought on by infection, shock, trauma, near drowning or drugs that suppress surfactant, fatal about 60 percent of the time' },
+    { term: 'Acute respiratory distress syndrome', also: ['ARDS'], def: 'a severe collapse of the air sacs brought on by infection, shock, trauma, near drowning or drugs that suppress surfactant, fatal about 60 percent of the time' },
     { term: 'High-altitude pulmonary edema', def: 'the filling of the air sacs with fluid at elevation, when low oxygen constricts pulmonary vessels and shunts blood at high pressure through the rest' },
     { term: 'Hypoxia', def: 'a deficiency of oxygen reaching the tissues' },
     { fact: true, term: 'Why the proportion of oxygen in the air is unchanged at high altitude but breathing is still harder',
@@ -29318,7 +29318,7 @@ window.DECKS = [
       def: 'marijuana, alcohol and certain other drugs such as benzodiazepines' },
     { term: 'Insomnia', def: 'the sleep disorder of being unable to fall asleep or remain asleep, affecting about ten percent of the population' },
     { term: 'Narcolepsy', def: 'the sleep disorder in which abnormal REM sleep causes extreme daytime sleepiness, beginning between the ages of fifteen and twenty-five' },
-    { term: 'Obstructive sleep apnea syndrome', def: 'the sleep disorder in which the upper airway collapses repeatedly during sleep and blocks breathing, producing snoring and daytime sleepiness' },
+    { term: 'Obstructive sleep apnea syndrome', also: ['OSA'], def: 'the sleep disorder in which the upper airway collapses repeatedly during sleep and blocks breathing, producing snoring and daytime sleepiness' },
     { term: 'Parasomnias', def: 'the sleep disorders of sleepwalking, sleeptalking and night terrors, affecting fewer than five percent of children' },
     { term: 'Restless legs syndrome', def: 'the sleep disorder of brief repetitive leg jerks during sleep, with leg pain that forces the person to get up several times a night' },
     { term: 'Fatal familial insomnia', def: 'the very rare sleep disorder abolishing both slow-wave and REM sleep, with emotional instability, hallucinations, stupor, coma and death within thirteen months of onset' },
@@ -30228,7 +30228,7 @@ window.DECKS = [
       def: 'the various electronic record systems being able to talk to each other' },
     { term: 'meaningful use',
       def: 'the earlier name in the HITECH Act for what is now called interoperability' },
-    { term: 'Medicare Promoting Interoperability Program',
+    { term: 'Medicare Promoting Interoperability Program', also: ['PI Program'],
       def: 'the federal programme, formerly called meaningful use, that sets the standards an electronic record must meet' },
     { term: 'problem-oriented medical record',
       def: 'a record in which each medical condition is given a number, reused every time the patient returns with that condition' },
@@ -30236,11 +30236,11 @@ window.DECKS = [
       def: 'a primary care provider' },
     { term: 'source-oriented medical record',
       def: 'a record in which information is filed by its source, so lab results sit in the lab section' },
-    { term: 'subjective objective assessment plan',
+    { term: 'subjective objective assessment plan', also: ['SOAP'],
       def: 'the charting format recording what cannot be verified, what can, the diagnosis, and the care plan' },
     { fact: true, term: 'What the A and the P stand for in SOAP',
       def: 'assessment, meaning the diagnosis, and plan, meaning the care plan' },
-    { term: 'history physical impression plan',
+    { term: 'history physical impression plan', also: ['HPIP'],
       def: 'a charting format recording the history, the physical findings, the impression formed and the plan' },
     { fact: true, term: 'What the letters of CHEDDAR stand for',
       def: 'chief complaint, history, examination, details, drugs and dosages, assessment, and return visit' },
@@ -32614,7 +32614,7 @@ window.DECKS = [
       def: 'monthly' },
     { fact: true, term: 'The bottom line that accounting tells the provider',
       def: 'whether the practice is making a profit or losing money' },
-    { term: 'generally accepted accounting principles',
+    { term: 'generally accepted accounting principles', also: ['GAAP'],
       def: 'the common rules a practice must keep its books by instead of inventing its own' },
     { term: 'operating information',
       def: 'the day-to-day information needed to run the office' },
@@ -32906,7 +32906,30 @@ const flowChart = d => chartLines(d, n => (flowMajor(n) ? `<b>${esc(n.n)}</b>` :
    are marked `fact: true`: fine to flip through or match, but useless in Recall,
    which shows the definition and asks you to type the term — you would have to
    type the question. Recall and reverse multiple choice skip them. */
-const recallable = d => d.cards.filter(c => !c.fact);
+/* Some answers are not a word you know, they are a sentence you transcribe.
+   "Turning your back to the sterile field" and "Power of attorney for
+   financial matters" are not spelling tests, and typing forty characters
+   teaches nothing the fourth word did not.
+
+   The rule is on WORDS first and length second, because length alone throws
+   out the wrong things: "parasympathetic nervous system" and
+   "Pseudostratified columnar epithelium" are long, but they are exactly the
+   vocabulary a terminology student is meant to be able to spell. A long
+   PHRASE is a description; a long single or double word is a term. So a card
+   leaves Recall only when its shortest accepted answer runs to four words AND
+   28 characters, which is 27 cards across the whole shelf.
+
+   They are not lost. They stay in Flashcards, Match and multiple choice,
+   where picking the right phrase from four is the honest form of the
+   question, and the deck label counts them under questions rather than
+   terms. */
+const RECALL_MAX_WORDS = 4, RECALL_MAX_CHARS = 28;
+const typeable = card => alternatives(card).concat(shortForm(card) || [])
+  .some(a => normalize(a).length &&
+    (a.trim().split(/\s+/).length < RECALL_MAX_WORDS ||
+     normalize(a).length < RECALL_MAX_CHARS));
+
+const recallable = d => d.cards.filter(c => !c.fact && typeable(c));
 
 /* What a deck is counted in. Four kinds of deck, one label each, in one place
    so the home list, the archive row and the deck header cannot disagree.
@@ -34222,8 +34245,21 @@ const normalize = s => String(s)
    accept. Keeping aliases out of `term` matters: the term is what gets DISPLAYED
    in flashcards, matching and the review sheet, and "Free surface, apical
    surface, the exposed side..." reads as a card that cannot make up its mind. */
+/* A term that DISPLAYS its own abbreviation must accept it. normalize()
+   strips bracketed text out of the expected answer, so without this the card
+   shows "health maintenance organization (HMO)", you type HMO, and the app
+   marks it wrong — the app refusing a name it is printing on the card. It hit
+   39 cards, HMO, PPO, EPO, CPT, ICD, HCPCS and DEA among them.
+
+   Only an abbreviation-shaped bracket counts: it must start with a capital
+   and hold capitals, digits or the odd slash or hyphen. A descriptive gloss
+   like "ventricular repolarization (relaxation)" is not another name for the
+   card and is left alone. */
+const ABBREV_IN_BRACKETS = /\(([A-Z][A-Z0-9&/\u2019'-]{1,11})\)/g;
+
 const alternatives = card =>
-  [card.term, ...card.term.split(/,| or /i), ...(card.also || [])]
+  [card.term, ...card.term.split(/,| or /i), ...(card.also || []),
+   ...[...card.term.matchAll(ABBREV_IN_BRACKETS)].map(m => m[1])]
     .map(s => s.trim()).filter(Boolean);
 
 /* A term ending in a category word that its own definition ALREADY supplies is
@@ -34241,6 +34277,18 @@ const shortForm = card => {
   const stem = m[1].toLowerCase().slice(0, 5);
   if (!card.def.toLowerCase().includes(stem)) return null;
   return card.term.slice(0, m.index).trim();
+};
+
+/* Recall says "type the term" and says nothing about the aliases, so a card
+   like "syndrome of inappropriate antidiuretic hormone" reads as forty-six
+   characters of transcription even though SIADH has always been accepted.
+   He hit exactly that card. Where a materially shorter answer counts, the
+   prompt now says so. It gives nothing away: knowing an abbreviation exists
+   is not knowing the term, and the abbreviation itself is never shown. */
+const hasShortForm = card => {
+  const full = normalize(card.term).length;
+  return alternatives(card).concat(shortForm(card) || [])
+    .some(a => { const n = normalize(a).length; return n > 0 && n <= 12 && n * 2 < full; });
 };
 
 /* 'exact' | 'wrong'. Every letter must be right — there is deliberately no typo
@@ -34390,7 +34438,8 @@ function runRecall(d){
     }${defHtml(c.def)}</div>
     ${traceOf(c) ? traceSvg(traceOf(c)) : ''}
     <input class="search" id="recall" autocomplete="off" autocapitalize="off" spellcheck="false"
-      placeholder="${askFor(c) ? `Type the ${esc(askFor(c))}…` : 'Type the term…'}" value="${esc(s.typed)}" ${v ? 'disabled' : ''}
+      placeholder="${(askFor(c) ? `Type the ${esc(askFor(c))}` : 'Type the term')
+        + (hasShortForm(c) ? ', or its abbreviation…' : '…')}" value="${esc(s.typed)}" ${v ? 'disabled' : ''}
       style="${v ? `border-color:${tone}` : ''}">
     ${v ? `
       <div class="why" style="border-left-color:${tone}">
