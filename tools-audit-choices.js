@@ -181,9 +181,43 @@ function audit(q, add, source){
     }
   }
 
-  const longest = Math.max(...others.map(words));
-  if (words(ans) >= 2 * longest && words(ans) - longest >= 3)
-    add('outlier', `answer is ${words(ans)} words, longest distractor ${longest}`);
+  /* Length is a tell in both directions. An answer that dwarfs its distractors
+     is the classic one, and it was all this checked for years. A DISTRACTOR
+     that dwarfs everything else is the same failure wearing the other hat: it
+     reads as foreign and gets struck out unread, which narrows a four-way
+     question to a three-way one without the reader knowing anything. That is
+     how "What does glycolysis mean?" came to offer a 21-word comparison of two
+     combining forms beside three six-word definitions.
+
+     The generator now enforces this line itself, so a generated flag here means
+     the length band in autoQuestions has drifted. A written flag is a question
+     to even out by hand. */
+  /* Both comparisons are against the ANSWER, which is the line the generator's
+     own length band draws, so a generated flag here means that band has
+     drifted rather than that the lint and the engine simply disagree.
+     Comparing the longest option with the SHORTEST instead was tried and is
+     wrong: two distractors may sit at opposite ends of a band the answer is
+     comfortably inside, and flagging that called out 5,475 perfectly level
+     sets. */
+  const otherLens = others.map(words);
+  const longest = otherLens.length ? Math.max(...otherLens) : 0;
+  const mine = words(ans);
+  if (mine >= 2 * longest && mine - longest >= 3)
+    add('outlier', `answer is ${mine} words, longest distractor ${longest}`);
+  /* GENERATED ONLY, for the same reason the catch-all check is written only.
+     The engine now guarantees this, so a flag here means the length band in
+     autoQuestions has drifted and it should read zero.
+     Over the written pass it produced 149 flags and they were noise of one
+     kind: a short correct answer beside longer ones, which is most of the
+     yes/no and pick-the-code questions in the app. "Must a provider accept
+     Medicaid patients?" answers "No" against "Only if they accept Medicare",
+     and the honest repair would be padding a one-word answer to even the list
+     up, which is the opposite of what these questions should do. Where the
+     ANSWER is the long one the tell is real whoever wrote it, so that half
+     above still runs over both. */
+  else if (source === 'generated' && longest >= 2 * mine && longest - mine >= 3)
+    add('outlier', `a distractor is ${longest} words against a ${mine}-word answer: ` +
+                   `"${plain(others[otherLens.indexOf(longest)])}"`);
 }
 
 /* ── run both sources ────────────────────────────────────────────────────── */

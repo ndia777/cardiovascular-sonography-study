@@ -3747,6 +3747,38 @@ const answerKind = def =>
   : CONJ_RE.test(def) ||
     (COMMENT_RE.test(def) && String(def).trim().split(/\s+/).length > 3) ? 'joined'
   : 'phrase';
+/* LENGTH is the fourth thing a reader can judge without knowing any of the
+   material, after the shape of a figure, the kind of term and the kind of
+   statement. An option three times the length of the answer and eight words
+   longer is visibly foreign and gets struck out unread: "What does glycolysis
+   mean?" was offered "gluc/o is glucose, the sugar carried in the blood, and
+   glyc/o is glycogen, the stored form of it in liver and muscle" against "the
+   conversion of glycogen to glucose", and two of the four choices could be
+   discarded without knowing a word of it.
+
+   Both bounds are needed. The ratio alone throws away honest pairs at the short
+   end, where "gland" against "the pancreas" is 1 word against 2 and reads
+   perfectly level; the floor alone lets a 40-word definition sit beside a
+   28-word one, which is fine, while still catching the 6-against-21 case.
+
+   Twice and three words is deliberately the same line tools-audit-choices.js
+   draws for an outlier, so the generator now satisfies that lint by
+   construction rather than being measured against it afterwards. Both sides of
+   it reach zero — the answer is never the long option, and no decoy is either.
+   Looser settings were tried: 3x/8 left 60 lopsided answers and 2162 lopsided
+   decoys standing, which is most of the problem. The cost of closing it is 291
+   forward questions out of 9,996, no deck emptied, and the worst-hit deck in
+   any current course keeping 84% of its questions.
+
+   What gets measured differs by direction. Here it is the definitions, which
+   are what the reader is choosing between; the reverse question shows TERMS,
+   so there it is their own names that have to match. Both use this pair. */
+const defWords = s => String(s).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+const LEN_RATIO = 2, LEN_FLOOR = 3;
+const sameLength = (a, b) => {
+  const hi = Math.max(a, b), lo = Math.min(a, b);
+  return hi - lo < LEN_FLOOR || hi < LEN_RATIO * lo;
+};
 function autoQuestions(d){
   const out = [];
   d.cards.forEach(card => {
@@ -3780,7 +3812,9 @@ function autoQuestions(d){
     const clean = unclashed.filter(c => hasFigure(c.def) === shape &&
                                         answerKind(c.def) === says);
     const kind = termKind(card.term);
-    const kin = clean.filter(c => termKind(c.term) === kind);
+    const answerLen = defWords(card.def);
+    const kin = clean.filter(c => termKind(c.term) === kind &&
+                                  sameLength(defWords(c.def), answerLen));
 
     /* Each question carries its source card so the quiz can avoid asking the
        same card twice — see runQuiz. */
@@ -3822,7 +3856,16 @@ function autoQuestions(d){
        cycle, Normal sinus rhythm and Unipolar leads. A figure INSIDE a name —
        "Chapter 7", "Title 7", "12-lead ECG" — is part of the name and no clue
        at all, so it is left alone. */
-    const revKin = unclashed.filter(c => !c.fact && termKind(c.term) === kind);
+    /* Length tells on this side too, and here it is the TERMS being compared,
+       so it is their own word counts that matter rather than their definitions'.
+       "Which term means ...?" offering Thyroiditis against Naturally acquired
+       passive immunity hands over which one belongs to a one-line meaning.
+       Nothing can be reworded to fix that — a term is its name — so the only
+       repair is to pick siblings of the same weight. It costs 15 questions out
+       of 5,959 and takes the lopsided sets on this side to zero. */
+    const termLen = defWords(card.term);
+    const revKin = unclashed.filter(c => !c.fact && termKind(c.term) === kind &&
+                                         sameLength(defWords(c.term), termLen));
     if (!card.fact && unclashed.length === d.cards.length - 1 && revKin.length >= 3){
       /* Ranked on definitions even though the choices are terms: two terms are
          related when what they MEAN is related, which their names often do not

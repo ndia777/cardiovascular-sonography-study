@@ -25384,10 +25384,6 @@ window.DECKS = [
     { term: 'pancreat/o', def: 'pancreas' },
     { term: 'parathyroid/o', def: 'parathyroid' },
     { term: 'thyr/o, thyroid/o', def: 'thyroid gland' },
-    { fact: true, term: 'The two forms that are one letter apart',
-      def: 'gluc/o is glucose, the sugar carried in the blood, and glyc/o is glycogen, the stored form of it in liver and muscle' },
-    { fact: true, term: 'How many combining forms this system has',
-      def: 'eight, which is half what the nervous system carried' },
     { term: 'pancreatitis', def: 'inflammation of the pancreas' },
     { term: 'thyroiditis', def: 'inflammation of the thyroid' },
     { term: 'adenopathy', def: 'disease of a gland, or of a lymph node' },
@@ -25400,10 +25396,6 @@ window.DECKS = [
     { term: 'gonadotropin', def: 'a hormone that aids growth of the sex glands' },
     { term: 'thyrotoxic', def: 'having excessive amounts of thyroid hormone' },
     { term: 'parathyroidectomy', def: 'excision of the parathyroid glands' },
-    { fact: true, term: 'The three sugar terms in order of what they do',
-      def: 'glucogenesis makes glucose, glycogenesis makes glycogen, and glycolysis breaks glycogen back down into glucose' },
-    { fact: true, term: 'The two built terms that are a disease in another form',
-      def: 'thyrotoxic is the adjective behind thyrotoxicosis, one of the names for an overactive thyroid, and adrenomegaly is the enlargement that an overactive adrenal gland produces' },
   ],
   questions: [
     { q: 'glyc/o means:',
@@ -25442,6 +25434,11 @@ window.DECKS = [
       choices: ['Gonadotropin', 'Gonadocorticoid', 'Glucocorticoid', 'Corticosteroid'],
       answer: 0,
       why: '-tropin is a hormone that stimulates. The gonadocorticoids are the androgens the adrenal cortex makes.' },
+    { q: 'Glycogen differs from glucose in that glycogen is:',
+      choices: ['The stored form, held in liver and muscle', 'The circulating form, carried in the blood',
+                'The form excreted by the kidney', 'The form held in the pancreas'],
+      answer: 0,
+      why: 'Glucose is the sugar in the blood. Glycogen is what the liver and muscle keep it as.' },
   ],
 },
 {
@@ -25799,10 +25796,8 @@ window.DECKS = [
       def: 'it is ductless and it secretes a hormone' },
     { fact: true, term: 'Which other system the thymus belongs to',
       def: 'the immune system' },
-    { fact: true, term: 'The stated complication of removing the thyroid',
+    { fact: true, term: 'The complication of removing the thyroid',
       def: 'the parathyroids come out with it, so calcium regulation is lost along with metabolic regulation' },
-    { fact: true, term: 'The iodine thread through this chapter',
-      def: 'thyroxine and triiodothyronine need dietary iodine, a lack of it causes a goiter, radioactive iodine uptake measures how fast the gland takes iodine up, and radioactive iodine therapy uses that same appetite to kill a thyroid tumor' },
   ],
   questions: [
     { q: 'The two lobes of the thyroid are joined by the:',
@@ -25825,7 +25820,7 @@ window.DECKS = [
       choices: ['Ductless and secretes a hormone', 'Found in the neck', 'Controlled by the pituitary', 'Part of the immune system'],
       answer: 0,
       why: 'It is part of the immune system too, but that is not what makes it endocrine.' },
-    { q: 'The stated complication of a thyroidectomy is that:',
+    { q: 'The complication of a thyroidectomy is that:',
       choices: ['The parathyroids come out with it', 'The larynx is removed with it', 'The thymus is damaged', 'Iodine can no longer be absorbed'],
       answer: 0,
       why: 'Which means losing calcium regulation on top of metabolic regulation.' },
@@ -26035,9 +26030,8 @@ window.DECKS = [
       def: 'with medication or surgery' },
     { fact: true, term: 'How hyposecretion is treated',
       def: 'with hormone supplements' },
-    { fact: true, term: 'The rule behind every treatment in this chapter',
-      def: 'too much comes out, take it away, and too little comes out, put it back',
-      note: 'Every treatment named follows that, so a treatment question is answerable from the direction alone.' },
+    { fact: true, term: 'The rule behind treating any secretion disorder',
+      def: 'too much comes out, take it away, and too little comes out, put it back' },
     { term: 'acromegaly',
       def: 'abnormal enlargement of the nose, ears, jaws and fingers, appearing after childhood' },
     { fact: true, term: 'What causes acromegaly',
@@ -26299,8 +26293,6 @@ window.DECKS = [
       def: 'the body uses stored fat to replace glucose, and that is what makes the ketone bodies' },
     { fact: true, term: 'How the three -pathy complications of diabetes sort out',
       def: 'nephr/o is the kidney, neur/o is the nerve and retin/o is the retina, so the same suffix sits on three different roots' },
-    { fact: true, term: 'How common cancer is in this system',
-      def: 'cancers occur commonly in the endocrine system' },
     { fact: true, term: 'How thyroid cancer is treated',
       def: 'by removing the gland and supplementing with a synthetic version of the hormones then missing' },
     { fact: true, term: 'The outlook for pancreatic cancer',
@@ -26522,10 +26514,6 @@ window.DECKS = [
     { term: 'MSH', def: 'melanocyte-stimulating hormone, which drives melanin production' },
     { term: 'PTH', def: 'parathyroid hormone, which raises blood calcium' },
     { term: 'STH', def: 'somatotrophic hormone, which is another name for growth hormone' },
-    { fact: true, term: 'The two abbreviations that name the same disease from opposite sides',
-      def: 'IDDM is the type that has no insulin of its own, and NIDDM is the type that has insulin but responds to it poorly' },
-    { fact: true, term: 'Which two abbreviations are the same hormone under different names',
-      def: 'GH and STH, growth hormone and somatotrophic hormone' },
   ],
   questions: [
     { q: 'ADH stands for:',
@@ -29126,7 +29114,7 @@ window.DECKS = [
     { term: 'Long-term potentiation', def: 'the mechanism in which very rapid repeated stimulation of the same neurons increases the number of postsynaptic neurotransmitter receptors and physically changes the synapse to make transmission more effective' },
     { fact: true, term: 'The two mechanisms that establish long-term memory',
       def: 'new synaptic connections through increased branching of axons and dendrites, and long-term potentiation' },
-    { fact: true, term: 'The two requirements of long-term memory that those mechanisms fulfil',
+    { fact: true, term: 'The two requirements of long-term memory',
       def: 'enough synapses form to encode an almost limitless number of memories, and a certain pattern of synapses can persist for years' },
     { fact: true, term: 'How many neurons the cortex holds and how many links they form',
       def: 'ten billion neurons, each able to make tens of thousands of synaptic connections, forming sixty trillion links' },
@@ -30351,7 +30339,7 @@ window.DECKS = [
       choices: ['the prior level of the condition', 'the first visit to the practice', 'the lowest recorded vital sign', 'the minimum data set required by HIPAA'],
       answer: 0,
       why: 'It gives the current finding something to be compared against.' },
-    { q: 'Which is NOT one of the stated reasons to keep good medical records?',
+    { q: 'Which is NOT a reason to keep good medical records?',
       choices: ['Supporting a higher fee schedule', 'Patient care', 'Licensing issues', 'Defence in a malpractice action'],
       answer: 0,
       why: 'Care, licensing, malpractice defence and fee disputes are the four.' },
@@ -35225,6 +35213,38 @@ const answerKind = def =>
   : CONJ_RE.test(def) ||
     (COMMENT_RE.test(def) && String(def).trim().split(/\s+/).length > 3) ? 'joined'
   : 'phrase';
+/* LENGTH is the fourth thing a reader can judge without knowing any of the
+   material, after the shape of a figure, the kind of term and the kind of
+   statement. An option three times the length of the answer and eight words
+   longer is visibly foreign and gets struck out unread: "What does glycolysis
+   mean?" was offered "gluc/o is glucose, the sugar carried in the blood, and
+   glyc/o is glycogen, the stored form of it in liver and muscle" against "the
+   conversion of glycogen to glucose", and two of the four choices could be
+   discarded without knowing a word of it.
+
+   Both bounds are needed. The ratio alone throws away honest pairs at the short
+   end, where "gland" against "the pancreas" is 1 word against 2 and reads
+   perfectly level; the floor alone lets a 40-word definition sit beside a
+   28-word one, which is fine, while still catching the 6-against-21 case.
+
+   Twice and three words is deliberately the same line tools-audit-choices.js
+   draws for an outlier, so the generator now satisfies that lint by
+   construction rather than being measured against it afterwards. Both sides of
+   it reach zero — the answer is never the long option, and no decoy is either.
+   Looser settings were tried: 3x/8 left 60 lopsided answers and 2162 lopsided
+   decoys standing, which is most of the problem. The cost of closing it is 291
+   forward questions out of 9,996, no deck emptied, and the worst-hit deck in
+   any current course keeping 84% of its questions.
+
+   What gets measured differs by direction. Here it is the definitions, which
+   are what the reader is choosing between; the reverse question shows TERMS,
+   so there it is their own names that have to match. Both use this pair. */
+const defWords = s => String(s).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+const LEN_RATIO = 2, LEN_FLOOR = 3;
+const sameLength = (a, b) => {
+  const hi = Math.max(a, b), lo = Math.min(a, b);
+  return hi - lo < LEN_FLOOR || hi < LEN_RATIO * lo;
+};
 function autoQuestions(d){
   const out = [];
   d.cards.forEach(card => {
@@ -35258,7 +35278,9 @@ function autoQuestions(d){
     const clean = unclashed.filter(c => hasFigure(c.def) === shape &&
                                         answerKind(c.def) === says);
     const kind = termKind(card.term);
-    const kin = clean.filter(c => termKind(c.term) === kind);
+    const answerLen = defWords(card.def);
+    const kin = clean.filter(c => termKind(c.term) === kind &&
+                                  sameLength(defWords(c.def), answerLen));
 
     /* Each question carries its source card so the quiz can avoid asking the
        same card twice — see runQuiz. */
@@ -35300,7 +35322,16 @@ function autoQuestions(d){
        cycle, Normal sinus rhythm and Unipolar leads. A figure INSIDE a name —
        "Chapter 7", "Title 7", "12-lead ECG" — is part of the name and no clue
        at all, so it is left alone. */
-    const revKin = unclashed.filter(c => !c.fact && termKind(c.term) === kind);
+    /* Length tells on this side too, and here it is the TERMS being compared,
+       so it is their own word counts that matter rather than their definitions'.
+       "Which term means ...?" offering Thyroiditis against Naturally acquired
+       passive immunity hands over which one belongs to a one-line meaning.
+       Nothing can be reworded to fix that — a term is its name — so the only
+       repair is to pick siblings of the same weight. It costs 15 questions out
+       of 5,959 and takes the lopsided sets on this side to zero. */
+    const termLen = defWords(card.term);
+    const revKin = unclashed.filter(c => !c.fact && termKind(c.term) === kind &&
+                                         sameLength(defWords(c.term), termLen));
     if (!card.fact && unclashed.length === d.cards.length - 1 && revKin.length >= 3){
       /* Ranked on definitions even though the choices are terms: two terms are
          related when what they MEAN is related, which their names often do not
