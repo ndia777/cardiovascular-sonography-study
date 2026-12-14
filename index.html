@@ -275,8 +275,10 @@
   .termlabel{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
     color:var(--dim);font-weight:600;
     font-family:"Red Hat Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  /* The label already provides the gap, so the rule tucks straight under it. */
-  .toprow + .coursehead{margin-top:7px}
+  /* The label already provides the gap, so the rule tucks straight under it.
+     The padding sits on the section rather than on the band, because the band
+     has no vertical margins of its own any more — see .coursegap. */
+  .toprow + .course{padding-top:7px}
   /* On a wide screen the controls live beside the title, so this copy is idle. */
   .toprow .tools{display:none;margin-left:auto}
   /* Finished terms, at the foot of the page. Quiet on purpose: this is a way
@@ -324,12 +326,29 @@
 
      The bleed is why --wrapx exists: the opaque strip has to reach the wrap's
      edges, or a card would show past the end of it while sliding under. */
+  /* A band sticks within its own section, so the section is what ends its stay
+     at the top — and sticky clamps against the CONTENT box, after the band's own
+     bottom margin. Both of those are easy to lose space to. Put the 46px between
+     courses in the section's padding and the clamp stops 46px early; leave the
+     band a 14px bottom margin and it stops 14px earlier still. Either way the
+     outgoing band is gone before the incoming one arrives and the top of the page
+     reads blank mid-scroll, which is its own kind of mess.
+
+     So the gap goes INSIDE the section, as a spacer block of its own, and the
+     band's bottom margin moves to whatever follows it. The sections are then
+     flush and the band's clamp lands exactly where the next band begins, so one
+     pushes the other off in a single motion with nothing between them. The page
+     measures the same as before: the 46px and the 14px both still exist, they are
+     just owned by boxes that sticky counts. */
+  .coursegap{height:46px}
+  .course:last-of-type .coursegap{display:none}
   .coursehead{position:sticky;top:0;z-index:3;
-    margin:46px calc(var(--wrapx) * -1) 14px;
+    margin:0 calc(var(--wrapx) * -1);
     padding:11px var(--wrapx) 10px;
     border-bottom:1px solid var(--line);
     display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
   .coursehead.stuck{background:var(--bg)}
+  .coursehead + *{margin-top:14px}
   /* The class name outranks the chapter heading beneath it on weight and
      colour — full contrast and 700 against a dimmed 600 — so it does not have
      to do it on size as well. It went to 19px when the heading was a band and
@@ -2511,6 +2530,15 @@ function screenHome(){
     const cTerm = termOf(list.find(d => d.course === c) || {});
     const termTag = cTerm !== TERM_NOW ? `<span class="termtag">Term ${cTerm}</span>` : '';
 
+    /* Each course is its own section, and that is what keeps the bands tidy.
+       Sticky siblings in one long column all park at top:0 and pile up there —
+       the arriving band slides over the parked one and you read two class names
+       at once. Bounding each band to its own section makes that section's bottom
+       edge push its band out as the next one arrives, which is the handoff a
+       printed page would give you. The gap between courses is a .coursegap block
+       at the foot of each section rather than a margin on the band below, so the
+       sections stay flush and the swap has no dead stretch in the middle of it. */
+    html += `<section class="course">`;
     html += `<div class="coursehead"><span class="cname">${esc(c)}</span>${termTag}${
       refChips || earlier ? `<span class="pastbar">${refChips}${earlier}</span>` : ''}</div>`;
 
@@ -2555,6 +2583,11 @@ function screenHome(){
        cannot show you what it found is not a search. */
     if (q) panels.forEach(p => { html += panelHtml(p); });
     refPanels.forEach(p => { html += panelHtml(p); });
+    /* The gap to the next course, as a block of the section rather than a margin
+       or padding on anything: padding sits outside the content box sticky clamps
+       against, a margin collapses, and the last real block can be a closed
+       reference panel that is display:none. A spacer is none of those things. */
+    html += `<div class="coursegap"></div></section>`;
   });
 
   /* Finished terms sit at the foot of the page as one chip each, the way a
