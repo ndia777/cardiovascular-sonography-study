@@ -24033,7 +24033,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-parts',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24108,7 +24107,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-structure',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24192,7 +24190,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-hormones',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24344,7 +24341,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-pituitary',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24423,7 +24419,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-thyroid',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24501,7 +24496,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-adrenal',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24589,7 +24583,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-diagnostic',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24675,7 +24668,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-pathology',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24773,7 +24765,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-patho2',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -24875,7 +24866,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-patho3',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -25034,7 +25024,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-surgical',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -25087,7 +25076,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-pharm',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -25152,7 +25140,6 @@ window.DECKS = [
 {
   id: 'm160-ch09-abbrev',
   group: 'Chapter 9 — The Endocrine System',
-  current: true,
   added: '2026-12-07',
   termNo: 2,
   course: 'M160 · Medical Terminology 2',
@@ -26797,7 +26784,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-1',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -26855,7 +26841,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-2',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -26931,7 +26916,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-3',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27015,7 +26999,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-4',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27097,7 +27080,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-5',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27157,7 +27139,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-6',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27222,7 +27203,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-7',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27310,7 +27290,6 @@ window.DECKS = [
 {
   id: 'bio201-ch10-8',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27370,8 +27349,8 @@ window.DECKS = [
 {
   id: 'bio201-ch10-guide',
   group: 'Chapter 10 — Nervous System I',
-  current: true,
   exam: true,
+  retired: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27444,7 +27423,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-1',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27530,7 +27508,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-2',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27594,7 +27571,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-3',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27668,7 +27644,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-4',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27751,7 +27726,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-5',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27837,7 +27811,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-6',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27892,7 +27865,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-7',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -27961,7 +27933,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-8',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28043,7 +28014,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-9',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28152,7 +28122,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-10',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28247,7 +28216,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-11',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28355,7 +28323,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-12',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28437,7 +28404,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-13',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28580,7 +28546,6 @@ window.DECKS = [
 {
   id: 'bio201-ch11-14',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
@@ -28640,8 +28605,8 @@ window.DECKS = [
 {
   id: 'bio201-ch11-guide',
   group: 'Chapter 11 — Nervous System II',
-  current: true,
   exam: true,
+  retired: true,
   added: '2026-12-01',
   termNo: 2,
   course: 'BIO201 · Anatomy & Physiology 2',
