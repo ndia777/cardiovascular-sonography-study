@@ -2110,6 +2110,32 @@ function suite(s, label, srcCss) {
 
   /* generated questions must have four genuinely distinct choices, and a quiz
      must never ask about the same card twice */
+  /* ---------------------------------------------------------------------
+     NOT DONE YET, and the biggest win left in this file's runtime.
+
+     These rounds exist to catch shuffle-dependent faults: a pairing that is
+     only wrong on some draws shows up over forty tries and not over one. But
+     only the SHUFFLE needs to vary. autoQuestions recomputes the deterministic
+     work on every round as well, hasFigure, termKind, answerKind and defWords
+     for every card against every other card, and that is what the forty is
+     actually multiplying.
+
+     Hoisting that per-card work out of the loop, or memoising it per deck,
+     should take the biggest single bite out of the suite. Measure before
+     promising a number.
+
+     Context for whoever picks this up. He asked on 2026-12-16 whether the
+     suite should simply skip retired decks, since they do not change. The
+     answer was no: the decks are the corpus the ENGINE is tested against, not
+     the thing under test, so a change like the length band is only safe
+     because it was measured over all of them. Retired decks are also still
+     read, through global search and the Earlier drawer. Make it faster, do not
+     make it cover less. A --current flag for the inner loop, with CI running
+     everything, is the fallback if speed alone is not enough.
+
+     Baseline to beat, measured in CI: 3m32s before the length band, 8m21s
+     with it uncached, and whatever the defWords cache brings it back to.
+     --------------------------------------------------------------------- */
   const ROUNDS = 40;
   let generated = 0, dupChoice = 0, interchangeable = 0, badShape = 0, sample = '';
   let quizzes = 0, quizRepeats = 0;

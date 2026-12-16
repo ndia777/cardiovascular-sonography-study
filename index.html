@@ -3773,7 +3773,21 @@ const answerKind = def =>
    What gets measured differs by direction. Here it is the definitions, which
    are what the reader is choosing between; the reverse question shows TERMS,
    so there it is their own names that have to match. Both use this pair. */
-const defWords = s => String(s).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+/* Cached for the same reason contentWords above is, and it was a real mistake
+   not to do it from the start. This runs once per candidate per card, so it is
+   quadratic in the size of a deck, and the suite calls the generator about
+   seventy-five times over every deck. Leaving it uncached roughly DOUBLED CI,
+   from 4m58s to 8m21s on the push that introduced it. Same definitions, same
+   answer, every time: measure once. */
+const WORDLEN = new Map();
+const defWords = s => {
+  let n = WORDLEN.get(s);
+  if (n === undefined){
+    n = String(s).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+    WORDLEN.set(s, n);
+  }
+  return n;
+};
 const LEN_RATIO = 2, LEN_FLOOR = 3;
 const sameLength = (a, b) => {
   const hi = Math.max(a, b), lo = Math.min(a, b);
