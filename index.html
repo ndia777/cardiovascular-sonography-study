@@ -218,22 +218,29 @@
   /* ---- the palette menu ----
      Same fixed panel as the QR code. It scrolls rather than running off the
      bottom of a phone, and every row carries the theme's own colours. */
-  .tourbar{position:absolute;top:calc(100% + 11px);right:0;z-index:55;
-    width:max-content;max-width:min(330px,78vw);text-align:left;font-weight:400;
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:11px 13px 10px;box-shadow:0 12px 32px rgba(0,0,0,.30);
-    font-size:13px;line-height:1.45;color:var(--dim);cursor:default}
-  .tourbar b{color:var(--text);font-weight:600}
+  /* ---- the first-visit pointer ----
+     One line under the Theme button, on a first visit only. It is wrapped
+     around THAT button rather than dropped at the end of the row, so the
+     notch is centred on it in every layout and whichever other buttons happen
+     to be present — Palette is there under two styles and absent under the
+     third, which would otherwise move the target by a whole button. */
+  .skinwrap{position:relative;display:inline-flex}
+  .tourbar{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);
+    z-index:55;width:max-content;max-width:min(240px,70vw);font-weight:500;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:6px 8px 6px 11px;box-shadow:0 8px 20px rgba(0,0,0,.26);
+    font-size:12.5px;line-height:1.3;color:var(--text);cursor:default;
+    display:flex;align-items:center;gap:6px;white-space:nowrap}
   /* Two triangles, the second one pixel lower, so the notch has the panel's
      own border around it rather than a floating block of card colour. */
   .tourbar::before,.tourbar::after{content:"";position:absolute;bottom:100%;
-    right:17px;border:7px solid transparent}
+    left:50%;margin-left:-6px;border:6px solid transparent}
   .tourbar::before{border-bottom-color:var(--line)}
   .tourbar::after{margin-bottom:-1px;border-bottom-color:var(--card)}
-  .tourgot{margin-top:9px;font:inherit;font-size:12px;color:var(--text);
-    background:var(--card2);border:1px solid var(--line);border-radius:8px;
-    padding:5px 11px;cursor:pointer}
-  @media (hover: hover){ .tourgot:hover{border-color:var(--accent)} }
+  /* Small, because it is the way out of a note and not the point of it. */
+  .tourgot{font:inherit;font-size:15px;line-height:1;color:var(--dim);
+    background:none;border:0;padding:2px 4px;cursor:pointer;flex:none}
+  @media (hover: hover){ .tourgot:hover{color:var(--text)} }
   .palpop{position:fixed;top:60px;right:20px;z-index:60;display:none;width:252px;
     max-height:min(76vh,580px);overflow-y:auto;overscroll-behavior:contain;
     background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -2606,6 +2613,10 @@ function toggleSkinMenu(){
   if (el.classList.contains('open')){ el.classList.remove('open'); return; }
   /* One panel at a time: both are fixed to the same corner. */
   closePal(); closeQR();
+  /* This is the button the pointer points at, so opening it answers the
+     pointer. render() redraws the header without it; the panel is reopened
+     after, because render() does not know one was on its way up. */
+  if (tourOn){ tourSeen(); render(); }
   drawSkinMenu();
   el.classList.add('open');
 }
@@ -2697,17 +2708,19 @@ const PAL_ICON =
 const TOUR = 'cvs-seen-tour';
 let tourOn = false;
 try { tourOn = !localStorage.getItem(TOUR); } catch (e) { tourOn = false; }
+/* One line, and only about the thing that is actually new. An earlier version
+   explained Palette and the light/dark button too, which made it a paragraph
+   floating in the corner — and the copy had to describe a toggle, so in dark
+   mode it read "Light brings it back up", which is not a sentence anybody
+   says. The buttons are all in the same corner; somebody who has looked at
+   one has seen the rest. */
 function tourHint(){
   if (!tourOn) return '';
-  const night = theme === 'dark';
-  return `<div class="tourbar" role="note">
-      <b>Theme</b> sets the page style${palList().length ? ' and <b>Palette</b> its colours' : ''}.
-      <b>${night ? 'Light' : 'Dark'}</b> ${night ? 'brings it back up' : 'switches to night'}.
-      <button type="button" class="tourgot" onclick="endTour()">Got it</button>
-    </div>`;
+  return `<div class="tourbar" role="note">Try new themes!<button type="button"
+      class="tourgot" onclick="endTour()" aria-label="Dismiss">&times;</button></div>`;
 }
-/* Seen is seen. Using one of the buttons counts, which is why toggleTheme
-   calls this: being told about a control you have just used is noise. */
+/* Seen is seen. Opening the Theme menu counts, and so does flipping the mode:
+   being told about a control you have just used is noise. */
 function tourSeen(){
   if (!tourOn) return;
   tourOn = false;
@@ -3287,9 +3300,9 @@ function screenHome(){
       <div class="tools">
         <button class="iconbtn sbtn${searchOpen?' on':''}" onclick="toggleSearch()" title="Search decks or terms">${SEARCH_ICON}<span class="btxt"> Search</span></button>
         <button class="iconbtn qrbtn" onclick="toggleQR()" title="Share this study guide">▦<span class="btxt"> Share</span></button>
-        <button class="iconbtn skinbtn${skinOpen()?' on':''}" onclick="toggleSkinMenu()" title="Page style">${SKIN_ICON}<span class="btxt"> Theme</span></button>${palList().length ? `
+        <span class="skinwrap"><button class="iconbtn skinbtn${skinOpen()?' on':''}" onclick="toggleSkinMenu()" title="Page style">${SKIN_ICON}<span class="btxt"> Theme</span></button>${tourHint()}</span>${palList().length ? `
         <button class="iconbtn palbtn${palOpen()?' on':''}" onclick="togglePalette()" title="Colours">${PAL_ICON}<span class="btxt"> Palette</span></button>` : ''}
-        <button class="iconbtn" onclick="toggleTheme()" title="${theme==='dark'?'Light mode':'Dark mode'}">${theme==='dark'?'☀':'☾'}<span class="btxt">${theme==='dark'?' Light':' Dark'}</span></button>${tourHint()}
+        <button class="iconbtn" onclick="toggleTheme()" title="${theme==='dark'?'Light mode':'Dark mode'}">${theme==='dark'?'☀':'☾'}<span class="btxt">${theme==='dark'?' Light':' Dark'}</span></button>
       </div>`;
   let html = `
     <header class="top">
