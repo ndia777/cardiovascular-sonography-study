@@ -648,8 +648,27 @@
   /* No box: the arrow and the word are enough, and a bordered button up here
      shouted louder than the page title it sits beside. */
   .back{color:var(--dim);font-size:13px;margin-bottom:14px;display:inline-block;
-    border:0;background:none;padding:0;transition:color .15s ease}
+    border:0;background:none;padding:0;transition:color .15s ease;position:relative}
   @media (hover: hover){ .back:hover{color:var(--text)} }
+  /* The only way out of a deck, and on a phone it was a 19px-tall target
+     sitting against the top edge of the screen. Apple asks for 44pt and is
+     right to: a miss here does nothing visible, so it reads as the button
+     being broken rather than as a near miss.
+
+     Grown with a pseudo-element rather than with padding, because padding
+     would move the text and this button is floated beside a wrapping title
+     on a phone — the box has to stay exactly where it is. The box is a child
+     of the button, so taps on it reach the button. It covers nothing
+     interactive: above is the wrap's own top padding, below is the gap before
+     the title, and the title is text.
+
+     Centred at a fixed 44px rather than inset by a fixed amount, so it is 44
+     whatever the style does to the type — Shelf sets this smaller than the
+     other two and a symmetric inset landed it at 43. top:50% resolves against
+     the button, and translateY(-50%) against the box's own height, so the two
+     together centre it without either needing to know that height. */
+  .back::after{content:"";position:absolute;left:-10px;right:-10px;
+    top:50%;transform:translateY(-50%);height:44px}
   h2.title{font-size:23px;margin:0 0 4px;letter-spacing:-.01em}
   .srcline{color:var(--dim);font-size:12.5px;margin-bottom:22px;word-break:break-word}
   /* The deck page header matches its card: the prefix as an accent label, the
@@ -1810,7 +1829,11 @@ html:where([data-skin="plane"])[data-mode="dark"] section.course[data-c="m160"],
    The three title elements share a background and matching side padding, so
    they read as a single plane without a wrapper to put them in — which there
    is none of, since they are siblings of the mode list. */
-:where(html[data-skin="plane"]) .back{font-size:12.5px;margin-bottom:18px}
+/* Ink, not --dim. This is the only way out of a deck, and at --dim on Plane's
+   ground it measured 4.73:1 — the faintest thing in any of the three styles,
+   over the control you most need to find. A quiet page can afford a quiet
+   label; it cannot afford a quiet exit. */
+:where(html[data-skin="plane"]) .back{font-size:12.5px;margin-bottom:18px;color:var(--ink)}
 @media (hover: hover){ :where(html[data-skin="plane"]) .back:hover{color:var(--ink)} }
 html:where([data-skin="plane"])[data-screen="deck"] .titlepre,html:where([data-skin="plane"])[data-screen="deck"] .title,html:where([data-skin="plane"])[data-screen="deck"] .srcline{background:var(--plane);color:var(--on)}
 html:where([data-skin="plane"])[data-screen="deck"] .titlepre{padding:28px 18px 0;margin:0;font-size:11px;
@@ -37904,8 +37927,18 @@ function go(screen, deck, mode){
   view = { screen, deck, mode };
   session = null;
   archive = null;
+  /* Twice, and the second one is the one that counts. Scrolling before
+     render() scrolls the page you are leaving: the new screen is usually
+     shorter, so the browser clamps that offset against the OLD height and can
+     leave the new one part-way down with its back button off the top. Doing it
+     again afterwards asks the layout that is actually on screen.
+
+     It also settles a flick. On a touch screen a tap during momentum leaves
+     the scroll still moving, and a reset issued before the content changes can
+     be overtaken by the inertia that follows it. */
   window.scrollTo(0, 0);
   render();
+  window.scrollTo(0, 0);
 }
 
 /* ---------- score colour ----------
