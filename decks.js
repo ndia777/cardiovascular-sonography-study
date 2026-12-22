@@ -32212,7 +32212,6 @@ window.DECKS = [
 {
   id: 'm101-ch23-ownership',
   group: 'The Medical Record — Chapter 23',
-  current: true,
   added: '2026-12-09',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -32366,7 +32365,6 @@ window.DECKS = [
 {
   id: 'm101-ch23-content',
   group: 'The Medical Record — Chapter 23',
-  current: true,
   added: '2026-12-09',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -32530,7 +32528,6 @@ window.DECKS = [
 {
   id: 'm101-ch23-filing',
   group: 'The Medical Record — Chapter 23',
-  current: true,
   added: '2026-12-09',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -32664,7 +32661,6 @@ window.DECKS = [
 {
   id: 'm101-ch24-basics',
   group: 'Health Insurance — Chapter 24',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -32814,7 +32810,6 @@ window.DECKS = [
 {
   id: 'm101-ch24-plans',
   group: 'Health Insurance — Chapter 24',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -32970,7 +32965,6 @@ window.DECKS = [
 {
   id: 'm101-ch24-medicare',
   group: 'Health Insurance — Chapter 24',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -33160,7 +33154,6 @@ window.DECKS = [
 {
   id: 'm101-ch24-government',
   group: 'Health Insurance — Chapter 24',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -33294,7 +33287,6 @@ window.DECKS = [
 {
   id: 'm101-ch24-coordination',
   group: 'Health Insurance — Chapter 24',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -33464,7 +33456,6 @@ window.DECKS = [
 {
   id: 'm101-ch25-systems',
   group: 'Procedural & Diagnostic Coding — Chapter 25',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -33620,7 +33611,6 @@ window.DECKS = [
 {
   id: 'm101-ch25-em',
   group: 'Procedural & Diagnostic Coding — Chapter 25',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -33774,7 +33764,6 @@ window.DECKS = [
 {
   id: 'm101-ch25-icd',
   group: 'Procedural & Diagnostic Coding — Chapter 25',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -33952,7 +33941,6 @@ window.DECKS = [
 {
   id: 'm101-ch25-fraud',
   group: 'Procedural & Diagnostic Coding — Chapter 25',
-  current: true,
   added: '2026-12-10',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34078,7 +34066,6 @@ window.DECKS = [
 {
   id: 'm101-ch26-revenue',
   group: 'Patient Accounts — Chapter 26',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34172,7 +34159,6 @@ window.DECKS = [
 {
   id: 'm101-ch26-books',
   group: 'Patient Accounts — Chapter 26',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34322,7 +34308,6 @@ window.DECKS = [
 {
   id: 'm101-ch26-patientmoney',
   group: 'Patient Accounts — Chapter 26',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34434,7 +34419,6 @@ window.DECKS = [
 {
   id: 'm101-ch29-accounts',
   group: 'Banking Procedures — Chapter 29',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34514,7 +34498,6 @@ window.DECKS = [
 {
   id: 'm101-ch29-checks',
   group: 'Banking Procedures — Chapter 29',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34606,7 +34589,6 @@ window.DECKS = [
 {
   id: 'm101-ch29-deposits',
   group: 'Banking Procedures — Chapter 29',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34702,7 +34684,6 @@ window.DECKS = [
 {
   id: 'm101-ch30-payables',
   group: 'Accounts Payable & Accounting — Chapter 30',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34776,7 +34757,6 @@ window.DECKS = [
 {
   id: 'm101-ch30-methods',
   group: 'Accounts Payable & Accounting — Chapter 30',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
@@ -34872,7 +34852,6 @@ window.DECKS = [
 {
   id: 'm101-ch30-ratios',
   group: 'Accounts Payable & Accounting — Chapter 30',
-  current: true,
   added: '2026-12-12',
   termNo: 2,
   course: 'M101 · Medical Office Management',
