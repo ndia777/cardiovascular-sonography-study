@@ -626,6 +626,11 @@
     color:var(--accent);margin-bottom:2px;line-height:1.3;
     font-family:"Red Hat Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   .deck .meta{font-size:12.5px;color:var(--dim)}
+  /* How many cards in this deck the search matched. A class rather than the
+     inline colour it used to carry: an inline style is the one thing a style
+     sheet cannot reach, so on a direction that paints the deck tile itself
+     this count had no way to step out of the signal colour. */
+  .deck .meta .hits{color:var(--accent)}
   .badges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
   /* No fill on any badge. A filled chip reads as a button, and a row of them
      under every deck was the loudest thing on the page — the scores especially,
@@ -974,6 +979,20 @@
   .why{margin-top:16px;padding:13px 15px;border-radius:10px;background:var(--card2);
     border-left:3px solid var(--accent);font-size:14px;line-height:1.55;color:var(--text)}
   .why b{color:var(--accent)}
+  /* The verdict panel's own four colours. Every one of these was an inline
+     style until now, which worked while there was one background in the app
+     and stopped working the moment a direction began painting the panel
+     itself — an inline colour is the one thing a style sheet cannot argue
+     with. The tone rides on the panel as --tone instead, so the verdict word
+     reads it from CSS and a direction can answer.
+
+     .ans is the answer itself, and it is deliberately NOT the signal colour:
+     .why b would otherwise make the thing you are trying to learn the same
+     hue as the word "Correct" above it. */
+  .why b.verdict{color:var(--tone,var(--accent))}
+  .why b.said{color:var(--bad)}
+  .why b.twin{color:var(--good)}
+  .why b.ans{color:var(--text)}
   /* The button that carries you forward takes the progress colour rather than
      the accent: green-teal for go, the way a green light reads. */
   .next{margin-top:18px;width:100%;padding:14px;border-radius:10px;background:var(--now);
@@ -1965,7 +1984,26 @@ html:where([data-skin="plane"])[data-screen="deck"] .srcline{padding:13px 18px 2
   font-size:clamp(19px,2.1vw,23px);font-weight:400;line-height:1.38;letter-spacing:-.012em}
 :where(html[data-skin="plane"]) .q b{color:inherit;font-weight:500}
 :where(html[data-skin="plane"]) .q em{color:inherit}
+/* Every coloured lead-in takes the plane's ink, for the same reason .q b does
+   one line up, and the reason is sharper here than anywhere else in the file.
+   On a card the accent is emphasis and nothing else, so .asks, .eg, .lead and
+   .qhi can all borrow it. Here the accent IS a class — #d49b2d is BIO201 — and
+   there is no second meaning left for it to carry. Set on a course plane it
+   did not merely read off-key, it disappeared: "Which valve —" measured
+   1.00:1 on BIO201 after dark, lead-in and plane being the identical hex, so
+   the prompt that names what Recall is asking for was simply not on the screen.
+   BIO101's violet by day was 1.03:1 and M160's sage 1.15:1.
+
+   .asks keeps the .78 it already had. Weight and that opacity are what set a
+   lead-in apart from the prose after it — the plane keeps the colour.
+
+   The search count is its own line on purpose. :is() takes the specificity of
+   its WIDEST arm, so folding .deck .meta .hits in here would have lifted the
+   whole set to three classes and quietly outranked .phasesay .eg, which is
+   two and sits on paper where the accent is fine. */
+:where(html[data-skin="plane"]) :is(.asks,.eg,.lead,.qhi){color:inherit;font-weight:500}
 :where(html[data-skin="plane"]) .asks{opacity:.78}
+:where(html[data-skin="plane"]) .deck .meta .hits{color:inherit;font-weight:500}
 :where(html[data-skin="plane"]) .choices{gap:var(--mortar)}
 :where(html[data-skin="plane"]) .choice{background:var(--paper);border:0;padding:16px 18px;font-weight:400}
 :where(html[data-skin="plane"]) .choice .k{background:var(--ground);color:var(--ink);font-weight:400}
@@ -1988,6 +2026,15 @@ html:where([data-skin="plane"])[data-screen="deck"] .srcline{padding:13px 18px 2
   border-left:var(--mortar) solid var(--line);font-size:14.5px;line-height:1.55}
 :where(html[data-skin="plane"]) .why[style*="--good"]{background:var(--plane);color:var(--on);border-left-width:0;padding-left:26px}
 :where(html[data-skin="plane"]) .why[style*="--bad"]{background:var(--paper);color:var(--ink)}
+/* The good panel IS a course plane, so everything standing on it takes that
+   plane's ink — the same argument as the lead-ins above, and the green tick
+   was the worst case in the app: var(--good) on BIO201's amber measured
+   1.00:1 after dark, identical luminance, the word simply gone. The answer
+   term was nearly as bad at 2.04:1, because .ans is set in the PAGE's --text
+   and a course plane is not the page.
+   Only the good panel is touched. The wrong panel stays paper, so its red
+   verdict and the red echo of what you typed are untouched. */
+:where(html[data-skin="plane"]) .why[style*="--good"] :is(b,.note,.dwork,.lead,.eg){color:inherit}
 :where(html[data-skin="plane"]) .why b{color:inherit;font-weight:500}
 :where(html[data-skin="plane"]) .note{color:inherit;opacity:.74}
 :where(html[data-skin="plane"]) .next{background:var(--plane);color:var(--on);font-weight:400;font-size:16px;
@@ -40058,7 +40105,7 @@ function screenHome(){
         : d.cards.filter(x => (x.term+' '+x.def).toLowerCase().includes(q)).length;
       return `<button class="deck ${d.exam && !d.retired ? 'exam' : ''}${d.reference ? ' ref' : ''}" data-c="${courseKey(d.course)}" style="--w:${deckWeight(d)}" onclick="go('deck','${d.id}')">
         ${titleParts(d.title)}
-        <div class="meta">${deckSize(d)}${hits ? ` · <span style="color:var(--accent)">${hits} match${hits>1?'es':''}</span>` : ''}</div>
+        <div class="meta">${deckSize(d)}${hits ? ` · <span class="hits">${hits} match${hits>1?'es':''}</span>` : ''}</div>
         ${badgeRow(`
           ${d.exam ? `<span class="badge exam${d.retired ? ' past' : ''}">Study guide</span>` : ''}
           ${d.reference ? `<span class="badge ref">Reference</span>` : ''}
@@ -40634,13 +40681,13 @@ function runRecall(d){
         + (hasShortForm(c) ? ', or its abbreviation…' : '…')}" value="${esc(s.typed)}" ${v ? 'disabled' : ''}
       style="${v ? `border-color:${tone}` : ''}">
     ${v ? `
-      <div class="why" style="border-left-color:${tone}">
-        <b style="color:${tone}">${v === 'wrong' ? '✗ Not quite' : '✓ Correct'}</b><br>
+      <div class="why" style="--tone:${tone};border-left-color:var(--tone)">
+        <b class="verdict">${v === 'wrong' ? '✗ Not quite' : '✓ Correct'}</b><br>
         ${v === 'wrong' && s.typed.trim()
-          ? `You typed: <b style="color:var(--bad)">${esc(s.typed.trim())}</b><br>` : ''}
+          ? `You typed: <b class="said">${esc(s.typed.trim())}</b><br>` : ''}
         ${v === 'twin'
-          ? `<b style="color:var(--good)">${esc(s.typed.trim())}</b> carries the same meaning, so it counts.<br>` : ''}
-        Answer: <b style="color:var(--text)">${esc(c.term)}</b>
+          ? `<b class="twin">${esc(s.typed.trim())}</b> carries the same meaning, so it counts.<br>` : ''}
+        Answer: <b class="ans">${esc(c.term)}</b>
         ${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}
       </div>
       <button class="next" onclick="nextRecall()">
@@ -42690,8 +42737,8 @@ function runTF(d){
       <button class="tf ${done && q.answer === false ? 'correct' : ''} ${done && s.picked === false && !right ? 'wrong' : ''}"
         ${done ? 'disabled' : ''} onclick="answerTF(false)">False</button>
     </div>
-    ${done ? `<div class="why" style="border-left-color:${right ? 'var(--good)' : 'var(--bad)'}">
-        <b style="color:${right ? 'var(--good)' : 'var(--bad)'}">${right ? '✓ Correct' : '✗ Not quite'}</b><br>
+    ${done ? `<div class="why" style="--tone:${right ? 'var(--good)' : 'var(--bad)'};border-left-color:var(--tone)">
+        <b class="verdict">${right ? '✓ Correct' : '✗ Not quite'}</b><br>
         ${q.answer
           ? `That is the definition of <b>${esc(q.card.term)}</b>.`
           : `That is the definition of <b>${esc(q.actually)}</b>. <b>${esc(q.card.term)}</b> means ${esc(q.card.def)}`}
@@ -44046,7 +44093,7 @@ function runDose(d){
     const past = s.past[i] || {};
     const missed = g.prompts.filter(x => !past[x.key]).length;
     const tone = missed ? 'var(--bad)' : 'var(--good)';
-    return `<div class="why" style="border-left-color:${tone}"><b style="color:${tone}">${
+    return `<div class="why" style="--tone:${tone};border-left-color:var(--tone)"><b class="verdict">${
       missed ? '✗' : '✓'} ${esc(g.title)}</b>${
       g.prompts.map(x => `<span class="dwork">${esc(x.work || `${doseNum(x.val)} ${x.unit}`)}</span>`).join('')
     }</div>`;
@@ -44054,8 +44101,8 @@ function runDose(d){
 
   let body = '';
   if (done){
-    body = `<div class="why" style="border-left-color:var(--good)">
-        <b style="color:var(--good)">Solved</b>
+    body = `<div class="why" style="--tone:var(--good);border-left-color:var(--tone)">
+        <b class="verdict">Solved</b>
         <span class="dwork">${esc(doseForm(plan.answer, p.stock.form))}</span>
         ${p.why ? `<span class="note">${esc(p.why)}</span>` : ''}</div>
       <button class="next" onclick="nextDoseProblem()">${
@@ -44083,8 +44130,8 @@ function runDose(d){
   const feedback = !s.res ? '' : (() => {
     const bad = stage.prompts.filter(pr => !s.res[pr.key]);
     const tone = bad.length ? 'var(--bad)' : 'var(--good)';
-    return `<div class="why" style="border-left-color:${tone}">
-      <b style="color:${tone}">${bad.length ? '✗ Not right' : '✓ Correct'}</b>
+    return `<div class="why" style="--tone:${tone};border-left-color:var(--tone)">
+      <b class="verdict">${bad.length ? '✗ Not right' : '✓ Correct'}</b>
       ${s.res.mismatch ? '<br>D and H are not in the same unit, so the division does not hold.' : ''}
       ${bad.map(pr => `<span class="dwork">${esc(pr.work || `${doseNum(pr.val)} ${pr.unit}`)}</span>`).join('')}
       </div>
